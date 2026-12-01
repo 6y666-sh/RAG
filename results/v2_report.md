@@ -1,0 +1,43 @@
+# v2 accuracy upgrade: wider first stage + LLM reranker
+
+Plan: `docs/superpowers/plans/2026-12-01-rerank-v2.md`. Eval set `data/eval_v2.json` (tune 36 / val 38),
+docling chunks, contract filter on (`+cf`) in every variant. Code: `pipeline/retrieve_v2.py` (Fusion3,
+rewrite_query, llm_rerank, V2Pipeline), `pipeline/run_v2.py` (runner → `results/v2_grid.json`,
+per-question ranks in `results/v2_questions.json`).
+
+**Keep rule (per stage):** tune MRR@5 must improve by >= 0.01 over the best pipeline so far and val MRR@5
+must not drop.
+
+Column notes:
+- `recall@pool` = share of questions whose gold-hitting chunk is inside the bge rerank pool (tune / val).
+- `sec/q` = mean seconds per query with warm embeddings but **cold rerank and LLM caches**: measured
+  first-stage time + stored bge-reranker compute time of the pairs used (~0.7 s/pair on this CPU) + stored
+  LLM `duration_ms` of the calls used. Mean of tune and val.
+- `LLM cost` = sum of the stored `total_cost_usd` of the LLM calls the variant uses on tune+val (what a
+  run with empty caches costs). Actual spend is reported separately at the end.
+
+Bias caveat (not fixed): eval golds were drafted by claude-opus-5-5 and verified by claude-sonnet-5-5, the
+same model families used as the Stage B/C LLMs, which may favour them.
+
+## Stage A: first-stage fusion and pool size (no LLM)
+
+`fusion3` = RRF(k=60, top-100 each) over BM25 (entries with score <= 0 excluded), DenseE5, DenseBGEM3.
+`hybrid` = v1 2-way RRF (BM25 + E5). All reranked by cached bge-reranker-v2-m3.
+
+| variant | tune MRR@5 | tune Hit@1 | tune Hit@5 | val MRR@5 | val Hit@1 | val Hit@5 | recall@pool t/v | sec/q | LLM cost |
+|---|---|---|---|---|---|---|---|---|---|
+| `hybrid_rerank_p30+cf` (v1 baseline, reproduced) | 0.9037 | 0.8333 | 1.0000 | 0.9000 | 0.8684 | 0.9474 | 1.000/0.947 | 20.95 | $0 |
+| `fusion3_rerank_p30+cf` | 0.8981 | 0.8333 | 0.9722 | 0.9395 | 0.8947 | 1.0000 | 0.972/1.000 | 21.12 | $0 |
+| `fusion3_rerank_p50+cf` | 0.9014 | 0.8333 | 1.0000 | 0.9395 | 0.8947 | 1.0000 | 1.000/1.000 | 38.77 | $0 |
+| `hybrid_rerank_p50+cf` | 0.9037 | 0.8333 | 1.0000 | 0.9000 | 0.8684 | 0.9474 | 1.000/0.947 | 34.98 | $0 |
+
+Per-question changes vs baseline:
+- fusion3 brings both lay-language val misses into the pool and they rerank well: **q067** miss → rank 2
+  (pool rank 30 of 30), **q087** miss → rank 1 (pool rank 29). Both enter only at the very bottom of a
+  30-pool.
+- fusion3_p30 loses tune **q195** (rank 5 → out of pool); with pool 50 it is back but **q072** drops 3 → 4.
+- hybrid_p50 is identical to hybrid_p30 on every question (the extra 20 candidates never outrank the top-30).
+
+**Decision: DROP Stage A.** Best tune gain is fusion3_p50 at −0.0023 (fusion3_p30 −0.0056; hybrid_p50
+0.0000), all below the +0.01 threshold, even though fusion3 gains +0.0395 on val. Best pipeline so far
+stays `hybrid_rerank_p30+cf`.

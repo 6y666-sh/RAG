@@ -1,0 +1,4458 @@
+{
+  "hybrid_rerank_p30+cf|tune": [
+    {
+      "id": "q023",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00158",
+        "docling-00132",
+        "docling-00131",
+        "docling-00056",
+        "docling-00073"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00031",
+        "docling-00197",
+        "docling-00030",
+        "docling-00196",
+        "docling-00205"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00454",
+        "docling-00453",
+        "docling-00451",
+        "docling-00450",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q047",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00450",
+        "docling-00451",
+        "docling-00454",
+        "docling-00460",
+        "docling-00461"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q049",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00570",
+        "docling-00569",
+        "docling-00264",
+        "docling-00340",
+        "docling-00424"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q066",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00517",
+        "docling-00512",
+        "docling-00518",
+        "docling-00516",
+        "docling-00515"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q072",
+      "rank": 3,
+      "bge_rank": 3,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00102",
+        "docling-00233",
+        "docling-00229",
+        "docling-00202",
+        "docling-00105"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q073",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00529",
+        "docling-00525",
+        "docling-00537",
+        "docling-00534"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q079",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00054",
+        "docling-00268",
+        "docling-00345",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q084",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00221",
+        "docling-00285",
+        "docling-00232",
+        "docling-00231"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q088",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00661",
+        "docling-00699",
+        "docling-00751",
+        "docling-00752",
+        "docling-00662"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q090",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00711",
+        "docling-00718",
+        "docling-00712",
+        "docling-00713",
+        "docling-00714"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q095",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00689",
+        "docling-00098",
+        "docling-00305",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q110",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00028",
+        "docling-00439",
+        "docling-00191",
+        "docling-00026"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q111",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00691",
+        "docling-00690",
+        "docling-00692",
+        "docling-00689",
+        "docling-00664"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q116",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00161",
+        "docling-00470",
+        "docling-00485",
+        "docling-00109",
+        "docling-00486"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q124",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00118",
+        "docling-00144",
+        "docling-00171",
+        "docling-00141",
+        "docling-00289"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q138",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00041",
+        "docling-00148",
+        "docling-00198",
+        "docling-00149",
+        "docling-00259"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q139",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00184",
+        "docling-00139",
+        "docling-00021",
+        "docling-00140",
+        "docling-00561"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q143",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00669",
+        "docling-00670",
+        "docling-00668",
+        "docling-00680",
+        "docling-00660"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q147",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00079",
+        "docling-00031",
+        "docling-00094",
+        "docling-00200",
+        "docling-00197"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q149",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00619",
+        "docling-00648",
+        "docling-00545",
+        "docling-00463",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q161",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00263",
+        "docling-00423",
+        "docling-00339",
+        "docling-00154",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q162",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00165",
+        "docling-00164",
+        "docling-00148",
+        "docling-00269",
+        "docling-00346"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q163",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00478",
+        "docling-00480",
+        "docling-00477",
+        "docling-00473",
+        "docling-00474"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q170",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00198",
+        "docling-00152",
+        "docling-00154",
+        "docling-00463",
+        "docling-00281"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q177",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00680",
+        "docling-00679",
+        "docling-00668",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q181",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00650",
+        "docling-00647",
+        "docling-00648",
+        "docling-00081",
+        "docling-00649"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q182",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 6,
+      "chunk_ids": [
+        "docling-00388",
+        "docling-00102",
+        "docling-00307",
+        "docling-00380",
+        "docling-00094"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q187",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00587",
+        "docling-00597",
+        "docling-00586",
+        "docling-00548",
+        "docling-00544"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q192",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00490",
+        "docling-00503",
+        "docling-00495",
+        "docling-00496",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q195",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 10,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00412",
+        "docling-00329",
+        "docling-00253",
+        "docling-00174"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q202",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00067",
+        "docling-00250",
+        "docling-00326",
+        "docling-00409"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q205",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00668",
+        "docling-00669",
+        "docling-00098",
+        "docling-00386",
+        "docling-00227"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q220",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00466",
+        "docling-00467",
+        "docling-00468",
+        "docling-00470",
+        "docling-00471"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q234",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00156",
+        "docling-00162",
+        "docling-00163",
+        "docling-00137",
+        "docling-00054"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "hybrid_rerank_p30+cf|val": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00376"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00185",
+        "docling-00589"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00185",
+        "docling-00045"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 9,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 25,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00558",
+        "docling-00122",
+        "docling-00561"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "bge_rank": null,
+      "pool_rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00500",
+        "docling-00499",
+        "docling-00251",
+        "docling-00327"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "bge_rank": null,
+      "pool_rank": null,
+      "chunk_ids": [
+        "docling-00571",
+        "docling-00186",
+        "docling-00130",
+        "docling-00062",
+        "docling-00075"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00200"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 28,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00173",
+        "docling-00177",
+        "docling-00331",
+        "docling-00145"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00046"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00155"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 13,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00108",
+        "docling-00402",
+        "docling-00124"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00496",
+        "docling-00497"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 27,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00198",
+        "docling-00460",
+        "docling-00130",
+        "docling-00062"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00404"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00459"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 14,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00123",
+        "docling-00244",
+        "docling-00401",
+        "docling-00049"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00443",
+        "docling-00404"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00021",
+        "docling-00047"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00476"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00205",
+        "docling-00445",
+        "docling-00276"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00269"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00506",
+        "docling-00463",
+        "docling-00260"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "fusion3_rerank_p30+cf|tune": [
+    {
+      "id": "q023",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00158",
+        "docling-00132",
+        "docling-00131",
+        "docling-00056",
+        "docling-00073"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00031",
+        "docling-00197",
+        "docling-00030",
+        "docling-00196",
+        "docling-00205"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00454",
+        "docling-00453",
+        "docling-00451",
+        "docling-00450",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q047",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00450",
+        "docling-00451",
+        "docling-00454",
+        "docling-00460",
+        "docling-00459"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q049",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00570",
+        "docling-00569",
+        "docling-00264",
+        "docling-00340",
+        "docling-00424"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q066",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00517",
+        "docling-00512",
+        "docling-00518",
+        "docling-00516",
+        "docling-00515"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q072",
+      "rank": 3,
+      "bge_rank": 3,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00102",
+        "docling-00233",
+        "docling-00229",
+        "docling-00202",
+        "docling-00285"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q073",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00529",
+        "docling-00525",
+        "docling-00537",
+        "docling-00534"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q079",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00054",
+        "docling-00268",
+        "docling-00345",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q084",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00221",
+        "docling-00285",
+        "docling-00232",
+        "docling-00231"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q088",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00661",
+        "docling-00699",
+        "docling-00751",
+        "docling-00752",
+        "docling-00662"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q090",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00711",
+        "docling-00718",
+        "docling-00712",
+        "docling-00713",
+        "docling-00714"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q095",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00689",
+        "docling-00098",
+        "docling-00305",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q110",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00197",
+        "docling-00028",
+        "docling-00439",
+        "docling-00191"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q111",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00691",
+        "docling-00690",
+        "docling-00692",
+        "docling-00689",
+        "docling-00664"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q116",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00161",
+        "docling-00470",
+        "docling-00165",
+        "docling-00485",
+        "docling-00109"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q124",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00118",
+        "docling-00144",
+        "docling-00171",
+        "docling-00141",
+        "docling-00289"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q138",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00041",
+        "docling-00148",
+        "docling-00198",
+        "docling-00494",
+        "docling-00149"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q139",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00184",
+        "docling-00139",
+        "docling-00189",
+        "docling-00021",
+        "docling-00140"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q143",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00669",
+        "docling-00670",
+        "docling-00668",
+        "docling-00680",
+        "docling-00660"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q147",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00079",
+        "docling-00031",
+        "docling-00094",
+        "docling-00200",
+        "docling-00197"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q149",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00619",
+        "docling-00648",
+        "docling-00545",
+        "docling-00649",
+        "docling-00463"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q161",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00263",
+        "docling-00423",
+        "docling-00339",
+        "docling-00154",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q162",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00165",
+        "docling-00054",
+        "docling-00164",
+        "docling-00148",
+        "docling-00269"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q163",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00478",
+        "docling-00480",
+        "docling-00477",
+        "docling-00473",
+        "docling-00474"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q170",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00198",
+        "docling-00152",
+        "docling-00119",
+        "docling-00154",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q177",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00680",
+        "docling-00679",
+        "docling-00668",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q181",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00650",
+        "docling-00647",
+        "docling-00502",
+        "docling-00648",
+        "docling-00081"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q182",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00388",
+        "docling-00102",
+        "docling-00307",
+        "docling-00380",
+        "docling-00094"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q187",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00587",
+        "docling-00597",
+        "docling-00586",
+        "docling-00548",
+        "docling-00544"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q192",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00490",
+        "docling-00503",
+        "docling-00495",
+        "docling-00496",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q195",
+      "rank": null,
+      "bge_rank": null,
+      "pool_rank": null,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00412",
+        "docling-00329",
+        "docling-00253",
+        "docling-00061"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q202",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00067",
+        "docling-00250",
+        "docling-00326",
+        "docling-00409"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q205",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00668",
+        "docling-00669",
+        "docling-00098",
+        "docling-00386",
+        "docling-00751"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q220",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00466",
+        "docling-00467",
+        "docling-00468",
+        "docling-00470",
+        "docling-00471"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q234",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00156",
+        "docling-00162",
+        "docling-00161",
+        "docling-00163",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "fusion3_rerank_p30+cf|val": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00376"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00049",
+        "docling-00116"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00133",
+        "docling-00185"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00004",
+        "docling-00188",
+        "docling-00187",
+        "docling-00116"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00558",
+        "docling-00455",
+        "docling-00122"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q067",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 30,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00157",
+        "docling-00500",
+        "docling-00499",
+        "docling-00251"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q087",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 29,
+      "chunk_ids": [
+        "docling-00190",
+        "docling-00044",
+        "docling-00571",
+        "docling-00186",
+        "docling-00130"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00628"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00173",
+        "docling-00255",
+        "docling-00177",
+        "docling-00331"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00046"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00155"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 12,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00108",
+        "docling-00402",
+        "docling-00124"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00069",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00496",
+        "docling-00497"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00240",
+        "docling-00316",
+        "docling-00121",
+        "docling-00398"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00404"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00459"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 14,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00123",
+        "docling-00244",
+        "docling-00401",
+        "docling-00049"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00444",
+        "docling-00443"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00021",
+        "docling-00047"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00476"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00205",
+        "docling-00445",
+        "docling-00276"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00267",
+        "docling-00344",
+        "docling-00428",
+        "docling-00531",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "hybrid_rerank_p50+cf|tune": [
+    {
+      "id": "q023",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00158",
+        "docling-00132",
+        "docling-00131",
+        "docling-00056",
+        "docling-00073"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00031",
+        "docling-00197",
+        "docling-00030",
+        "docling-00196",
+        "docling-00205"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00454",
+        "docling-00453",
+        "docling-00451",
+        "docling-00450",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q047",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00450",
+        "docling-00451",
+        "docling-00454",
+        "docling-00460",
+        "docling-00459"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q049",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00570",
+        "docling-00569",
+        "docling-00264",
+        "docling-00340",
+        "docling-00424"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q066",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00517",
+        "docling-00512",
+        "docling-00518",
+        "docling-00516",
+        "docling-00515"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q072",
+      "rank": 3,
+      "bge_rank": 3,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00102",
+        "docling-00233",
+        "docling-00229",
+        "docling-00202",
+        "docling-00105"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q073",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00529",
+        "docling-00525",
+        "docling-00537",
+        "docling-00534"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q079",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00054",
+        "docling-00268",
+        "docling-00345",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q084",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00221",
+        "docling-00285",
+        "docling-00232",
+        "docling-00231"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q088",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00661",
+        "docling-00699",
+        "docling-00751",
+        "docling-00752",
+        "docling-00662"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q090",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00711",
+        "docling-00718",
+        "docling-00712",
+        "docling-00713",
+        "docling-00714"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q095",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00689",
+        "docling-00098",
+        "docling-00305",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q110",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00031",
+        "docling-00030",
+        "docling-00196",
+        "docling-00197"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q111",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00691",
+        "docling-00690",
+        "docling-00692",
+        "docling-00689",
+        "docling-00664"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q116",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00161",
+        "docling-00470",
+        "docling-00165",
+        "docling-00485",
+        "docling-00484"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q124",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00118",
+        "docling-00144",
+        "docling-00171",
+        "docling-00141",
+        "docling-00289"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q138",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00041",
+        "docling-00148",
+        "docling-00198",
+        "docling-00149",
+        "docling-00259"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q139",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00184",
+        "docling-00139",
+        "docling-00189",
+        "docling-00021",
+        "docling-00140"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q143",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00669",
+        "docling-00670",
+        "docling-00668",
+        "docling-00680",
+        "docling-00660"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q147",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00079",
+        "docling-00031",
+        "docling-00094",
+        "docling-00200",
+        "docling-00197"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q149",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00619",
+        "docling-00648",
+        "docling-00545",
+        "docling-00649",
+        "docling-00463"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q161",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00263",
+        "docling-00423",
+        "docling-00339",
+        "docling-00154",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q162",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00165",
+        "docling-00054",
+        "docling-00164",
+        "docling-00148",
+        "docling-00269"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q163",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00478",
+        "docling-00480",
+        "docling-00477",
+        "docling-00473",
+        "docling-00474"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q170",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00198",
+        "docling-00152",
+        "docling-00119",
+        "docling-00154",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q177",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00680",
+        "docling-00679",
+        "docling-00668",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q181",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00650",
+        "docling-00647",
+        "docling-00648",
+        "docling-00081",
+        "docling-00649"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q182",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 6,
+      "chunk_ids": [
+        "docling-00388",
+        "docling-00102",
+        "docling-00307",
+        "docling-00380",
+        "docling-00094"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q187",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00587",
+        "docling-00597",
+        "docling-00586",
+        "docling-00548",
+        "docling-00544"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q192",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00490",
+        "docling-00503",
+        "docling-00495",
+        "docling-00496",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q195",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 10,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00412",
+        "docling-00329",
+        "docling-00253",
+        "docling-00174"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q202",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00067",
+        "docling-00250",
+        "docling-00326",
+        "docling-00409"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q205",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00668",
+        "docling-00669",
+        "docling-00098",
+        "docling-00386",
+        "docling-00751"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q220",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00466",
+        "docling-00467",
+        "docling-00468",
+        "docling-00470",
+        "docling-00471"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q234",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00156",
+        "docling-00162",
+        "docling-00161",
+        "docling-00163",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "hybrid_rerank_p50+cf|val": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00376"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00024",
+        "docling-00187",
+        "docling-00008"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00185",
+        "docling-00045"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 9,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 25,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00558",
+        "docling-00559",
+        "docling-00455"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "bge_rank": null,
+      "pool_rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00500",
+        "docling-00499",
+        "docling-00251",
+        "docling-00327"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "bge_rank": null,
+      "pool_rank": null,
+      "chunk_ids": [
+        "docling-00571",
+        "docling-00186",
+        "docling-00130",
+        "docling-00561",
+        "docling-00062"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 28,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00173",
+        "docling-00255",
+        "docling-00177",
+        "docling-00331"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00046"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00155"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 13,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00108",
+        "docling-00402",
+        "docling-00124"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00496",
+        "docling-00497"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 27,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00398",
+        "docling-00198",
+        "docling-00460",
+        "docling-00152"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00404"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00459"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 14,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00123",
+        "docling-00244",
+        "docling-00401",
+        "docling-00049"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00444",
+        "docling-00443"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00024",
+        "docling-00021"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00476"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00205",
+        "docling-00445",
+        "docling-00276"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00506",
+        "docling-00463",
+        "docling-00260"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "fusion3_rerank_p50+cf|tune": [
+    {
+      "id": "q023",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00158",
+        "docling-00132",
+        "docling-00131",
+        "docling-00056",
+        "docling-00073"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00031",
+        "docling-00197",
+        "docling-00030",
+        "docling-00196",
+        "docling-00205"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00454",
+        "docling-00453",
+        "docling-00451",
+        "docling-00450",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q047",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00450",
+        "docling-00451",
+        "docling-00454",
+        "docling-00460",
+        "docling-00459"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q049",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00570",
+        "docling-00569",
+        "docling-00264",
+        "docling-00340",
+        "docling-00424"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q066",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00517",
+        "docling-00512",
+        "docling-00518",
+        "docling-00516",
+        "docling-00515"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q072",
+      "rank": 4,
+      "bge_rank": 4,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00230",
+        "docling-00102",
+        "docling-00233",
+        "docling-00229",
+        "docling-00202"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q073",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00529",
+        "docling-00525",
+        "docling-00537",
+        "docling-00534"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q079",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00054",
+        "docling-00268",
+        "docling-00345",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q084",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00221",
+        "docling-00285",
+        "docling-00232",
+        "docling-00231"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q088",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00661",
+        "docling-00699",
+        "docling-00751",
+        "docling-00752",
+        "docling-00662"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q090",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00711",
+        "docling-00718",
+        "docling-00712",
+        "docling-00713",
+        "docling-00714"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q095",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00689",
+        "docling-00098",
+        "docling-00305",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q110",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00278",
+        "docling-00031",
+        "docling-00030",
+        "docling-00196",
+        "docling-00197"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q111",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00691",
+        "docling-00690",
+        "docling-00692",
+        "docling-00689",
+        "docling-00664"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q116",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00161",
+        "docling-00470",
+        "docling-00165",
+        "docling-00485",
+        "docling-00484"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q124",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00118",
+        "docling-00123",
+        "docling-00144",
+        "docling-00171",
+        "docling-00141"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q138",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00041",
+        "docling-00148",
+        "docling-00198",
+        "docling-00494",
+        "docling-00149"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q139",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00184",
+        "docling-00139",
+        "docling-00189",
+        "docling-00021",
+        "docling-00140"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q143",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00669",
+        "docling-00670",
+        "docling-00668",
+        "docling-00680",
+        "docling-00659"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q147",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00079",
+        "docling-00031",
+        "docling-00094",
+        "docling-00200",
+        "docling-00197"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q149",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00619",
+        "docling-00648",
+        "docling-00545",
+        "docling-00649",
+        "docling-00463"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q161",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00263",
+        "docling-00423",
+        "docling-00339",
+        "docling-00154",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q162",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00165",
+        "docling-00054",
+        "docling-00164",
+        "docling-00179",
+        "docling-00148"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q163",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00478",
+        "docling-00480",
+        "docling-00477",
+        "docling-00473",
+        "docling-00474"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q170",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00198",
+        "docling-00152",
+        "docling-00119",
+        "docling-00154",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q177",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00680",
+        "docling-00679",
+        "docling-00668",
+        "docling-00227",
+        "docling-00386"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q181",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00650",
+        "docling-00647",
+        "docling-00502",
+        "docling-00648",
+        "docling-00081"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q182",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00388",
+        "docling-00102",
+        "docling-00307",
+        "docling-00380",
+        "docling-00094"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q187",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00587",
+        "docling-00597",
+        "docling-00586",
+        "docling-00548",
+        "docling-00544"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q192",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00490",
+        "docling-00503",
+        "docling-00495",
+        "docling-00496",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q195",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 31,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00412",
+        "docling-00329",
+        "docling-00253",
+        "docling-00174"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q202",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00067",
+        "docling-00250",
+        "docling-00326",
+        "docling-00409"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q205",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00668",
+        "docling-00669",
+        "docling-00098",
+        "docling-00386",
+        "docling-00751"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q220",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00466",
+        "docling-00467",
+        "docling-00468",
+        "docling-00470",
+        "docling-00471"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q234",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00156",
+        "docling-00162",
+        "docling-00161",
+        "docling-00163",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ],
+  "fusion3_rerank_p50+cf|val": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00376"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00049",
+        "docling-00116"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00133",
+        "docling-00185"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00558",
+        "docling-00559",
+        "docling-00121"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q067",
+      "rank": 2,
+      "bge_rank": 2,
+      "pool_rank": 30,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00157",
+        "docling-00500",
+        "docling-00499",
+        "docling-00251"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q087",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 29,
+      "chunk_ids": [
+        "docling-00190",
+        "docling-00044",
+        "docling-00571",
+        "docling-00186",
+        "docling-00130"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00173",
+        "docling-00255",
+        "docling-00177",
+        "docling-00331"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00046"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00155"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 12,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00108",
+        "docling-00402",
+        "docling-00124"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00069",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00496",
+        "docling-00497"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00240",
+        "docling-00316",
+        "docling-00121",
+        "docling-00398"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "bge_rank": 5,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00404"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00459"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 14,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00123",
+        "docling-00244",
+        "docling-00401",
+        "docling-00049"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00444",
+        "docling-00443"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00024",
+        "docling-00021"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00476"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00205",
+        "docling-00445",
+        "docling-00276"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00267",
+        "docling-00344",
+        "docling-00428",
+        "docling-00531",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": null
+    }
+  ]
+}

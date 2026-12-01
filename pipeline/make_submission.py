@@ -6,6 +6,8 @@
 - contexts = 순위 순서의 청크 전문(헤더 줄 포함) 정확히 5개. id·question·순서는 템플릿 그대로.
 - 쓰기 전에 기존 out 파일을 <stem>_v1_backup<suffix>로 한 번만 복사해 둔다.
 - 재실행: 재정렬 점수 캐시(data/cache/rerank/)가 있어 이미 계산한 질문은 즉시 끝난다.
+- v2: --selection results/selection_v2.json ({"pipeline": "v2", ...}) 이면 retrieve_v2 파이프라인으로
+  만든다(LLM 호출은 data/cache/llm_*/ 캐시; 먼저 병렬로 채운다). 다른 selection은 v1 경로 그대로.
 - CLI: python -m pipeline.make_submission [--template ...] [--out ...] [--selection ...]
 """
 from __future__ import annotations
@@ -94,8 +96,44 @@ def _write_atomic(path: Path, obj) -> None:
     os.replace(tmp, path)
 
 
+def _prefetch_llm(pipe, items, names, cf, workers: int = 6) -> None:
+    from pipeline import retrieve_v2
+    queries = [(it["question"], question_contract(it["question"], names) if cf else None) for it in items]
+    retrieve_v2.prefetch_llm(pipe, queries, workers=workers, log=_log)
+
+
+def build_submission_v2(template_path: str, out_path: str, sel: dict) -> None:
+    """selection_v2.json({"pipeline": "v2", parser, first_stage, pool, rewrite, llm, top_n,
+    contract_filter})로 만든다. LLM 호출은 먼저 병렬로 캐시에 채운 뒤 순서대로 검색한다."""
+    from pipeline import retrieve_v2
+    cfg = retrieve_v2.V2Config.from_dict(sel)
+    template = _load(template_path)
+    items = template["results"]
+    _log(f"[submit] v2 pipeline={cfg.name()} parser={sel.get('parser', 'docling')} questions={len(items)}")
+    chunks = run_grid.get_chunks(sel.get("parser", "docling"))
+    names = run_grid.contract_names(chunks)
+    pipe = retrieve_v2.get_pipeline(sel)
+    t0 = time.perf_counter()
+    _prefetch_llm(pipe, items, names, cfg.contract_filter)
+    results = []
+    for i, it in enumerate(items, 1):
+        contract = question_contract(it["question"], names) if cfg.contract_filter else None
+        out = pipe.search(it["question"], TOP_K, contract)
+        results.append({"id": it["id"], "question": it["question"], "contexts": [c.text for c in out]})
+        if i % 25 == 0 or i == len(items):
+            _log(f"[submit] {i}/{len(items)} elapsed={time.perf_counter() - t0:.0f}s")
+    sub = {"results": results}
+    check_submission(sub, template)
+    out = Path(out_path)
+    _backup(out)
+    _write_atomic(out, sub)
+    _log(f"[submit] wrote {out} in {time.perf_counter() - t0:.0f}s")
+
+
 def build_submission(template_path: str, out_path: str, selection_path: str = str(SELECTION)) -> None:
     sel = _load(selection_path)
+    if sel.get("pipeline") == "v2":
+        return build_submission_v2(template_path, out_path, sel)
     parser, retriever, cf = run_grid.parse_config(
         run_grid.config_name(sel["parser"], sel["retriever"], bool(sel.get("contract_filter"))))
     name = run_grid.config_name(parser, retriever, cf)

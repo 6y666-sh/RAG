@@ -1,0 +1,48 @@
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[v2] fusion3_rerank_p30+cf                    tune mrr5=0.8981 hit1=0.8333 hit5=0.9722 recall_pool=0.972 sec/q=22.06 llm=$0.00 spent_total=$1.09 (run 203s)
+[v2] fusion3_rerank_p30+cf                    val  mrr5=0.9395 hit1=0.8947 hit5=1.0000 recall_pool=1.000 sec/q=20.18 llm=$0.00 spent_total=$1.09 (run 170s)
+[v2] hybrid_rerank_p50+cf                     tune mrr5=0.9037 hit1=0.8333 hit5=1.0000 recall_pool=1.000 sec/q=35.40 llm=$0.00 spent_total=$1.09 (run 369s)
+[v2] hybrid_rerank_p50+cf                     val  mrr5=0.9000 hit1=0.8684 hit5=0.9474 recall_pool=0.947 sec/q=34.57 llm=$0.00 spent_total=$1.09 (run 417s)
+[v2] fusion3_rerank_p50+cf                    tune mrr5=0.9014 hit1=0.8333 hit5=1.0000 recall_pool=1.000 sec/q=43.27 llm=$0.00 spent_total=$1.09 (run 520s)
+[v2] fusion3_rerank_p50+cf                    val  mrr5=0.9395 hit1=0.8947 hit5=1.0000 recall_pool=1.000 sec/q=34.27 llm=$0.00 spent_total=$1.09 (run 271s)
+| variant | tune MRR@5 | tune Hit@1 | tune Hit@5 | val MRR@5 | val Hit@1 | val Hit@5 | recall@pool t/v | sec/q | LLM cost (tune+val, cold) |
+|---|---|---|---|---|---|---|---|---|---|
+| `fusion3_rerank_p30+cf` | 0.8981 | 0.8333 | 0.9722 | 0.9395 | 0.8947 | 1.0000 | 0.972/1.000 | 21.12 | $0.00 |
+| `hybrid_rerank_p50+cf` | 0.9037 | 0.8333 | 1.0000 | 0.9000 | 0.8684 | 0.9474 | 1.000/0.947 | 34.98 | $0.00 |
+| `fusion3_rerank_p50+cf` | 0.9014 | 0.8333 | 1.0000 | 0.9395 | 0.8947 | 1.0000 | 1.000/1.000 | 38.77 | $0.00 |

@@ -244,8 +244,10 @@ def build_user_prompt(question: str) -> str:
 
 # ---------- LLM 호출 (캐시) ----------
 
-def call_claude(system: str, user: str, *, model: str = MODEL, schema: dict = GOLD_SCHEMA) -> dict:
-    """claude -p 헤드리스 호출. 응답 JSON 전체를 돌려준다 (structured_output 포함)."""
+def call_claude(system: str, user: str, *, model: str = MODEL, schema: dict = GOLD_SCHEMA,
+                extra_args: tuple[str, ...] = ()) -> dict:
+    """claude -p 헤드리스 호출. 응답 JSON 전체를 돌려준다 (structured_output 포함).
+    extra_args는 명령 끝에 덧붙인다(예: MCP 서버·슬래시 명령을 빼서 입력 토큰을 줄이는 옵션)."""
     cmd = [
         CLAUDE_BIN, "-p", user,
         "--model", model,
@@ -255,6 +257,7 @@ def call_claude(system: str, user: str, *, model: str = MODEL, schema: dict = GO
         "--tools", "",
         "--no-session-persistence",
         "--max-budget-usd", str(MAX_BUDGET_USD),
+        *extra_args,
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=CLAUDE_TIMEOUT_S)
     if proc.returncode != 0:
