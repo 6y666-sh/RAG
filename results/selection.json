@@ -1,6 +1,6 @@
 {
   "parser": "docling",
   "retriever": "hybrid_rerank",
-  "contract_filter": false,
-  "reason": "reranker docling/hybrid_rerank beats best non-reranker docling/dense_bgem3 on tune by +0.0880 (>= 0.02) and on val (0.9000 > 0.7346). tune: MRR@5 0.9037 / Hit@1 0.8333 / Hit@5 1.0000"
+  "contract_filter": true,
+  "reason": "+cf scored identically to the base config docling/hybrid_rerank on tune and val (tune: MRR@5 0.9037 / Hit@1 0.8333 / Hit@5 1.0000). The official rule accepts only the named rider's clause for named-rider questions, so non-rider chunks in their top-5 are wasted slots (5 of 55 named-rider questions affected, q001 at rank 1); the contract filter removes them. Base choice: reranker docling/hybrid_rerank beats best non-reranker docling/dense_bgem3 on tune by +0.0880 (>= 0.02) and on val (0.9000 > 0.7346)."
 }

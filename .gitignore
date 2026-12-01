@@ -5,3 +5,4 @@ chroma_db/
 baseline_chroma/
 .superpowers/
 data/cache/
+results/submission_build.log

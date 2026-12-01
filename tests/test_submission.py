@@ -198,3 +198,10 @@ def test_build_backs_up_existing_once(tmp_path, stub):
     assert backup.read_text(encoding="utf-8") == "OLD"
     make_submission.build_submission(tpl, str(out), selection_path=sel)
     assert backup.read_text(encoding="utf-8") == "OLD"  # 이미 있으면 덮어쓰지 않는다
+
+
+def test_validator_rejects_changed_question_text(tmp_path):
+    sub = _good()
+    sub["results"][1]["question"] = "다른 질문"
+    with pytest.raises(ValueError, match="question"):
+        _check(tmp_path, sub)

@@ -20,8 +20,10 @@ import hashlib
 import html
 import json
 import math
+import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -39,7 +41,7 @@ LLM_CACHE = DATA / "cache" / "llm"
 DRAFT_OUT = DATA / "eval_v2_draft.json"
 REVIEW_OUT = DATA / "eval_v2_review.html"
 
-CLAUDE_BIN = "/Users/Master/.local/bin/claude"
+CLAUDE_BIN = os.environ.get("CLAUDE_BIN") or shutil.which("claude") or "/Users/Master/.local/bin/claude"
 MODEL = "claude-opus-5-5"
 MAX_BUDGET_USD = 3.0
 CLAUDE_TIMEOUT_S = 900

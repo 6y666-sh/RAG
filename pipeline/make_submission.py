@@ -53,8 +53,10 @@ def check_submission(sub: dict, template: dict) -> None:
     if got != want:
         i = next(i for i, (a, b) in enumerate(zip(got, want)) if a != b)
         raise ValueError(f"id order differs from template at position {i}: {got[i]} != {want[i]}")
-    for r in sub["results"]:
+    for r, t in zip(sub["results"], template["results"]):
         qid, ctx = r["id"], r.get("contexts")
+        if r.get("question") != t.get("question"):
+            raise ValueError(f"{qid}: question text differs from template")
         if not isinstance(ctx, list) or len(ctx) != TOP_K:
             n = len(ctx) if isinstance(ctx, list) else type(ctx).__name__
             raise ValueError(f"{qid}: expected exactly {TOP_K} contexts, got {n}")
@@ -70,7 +72,7 @@ def check_submission(sub: dict, template: dict) -> None:
 
 
 def validate_submission(path: str, template_path: str = str(TEMPLATE)) -> None:
-    """템플릿과 id 집합·순서 일치, 질문당 contexts 정확히 5개, 각 1..500자, 질문 내 중복 없음."""
+    """템플릿과 id 집합·순서·질문 문장 일치, 질문당 contexts 정확히 5개, 각 1..500자, 질문 내 중복 없음."""
     check_submission(_load(path), _load(template_path))
 
 

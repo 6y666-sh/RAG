@@ -11,6 +11,8 @@ pandas==2.2.3
 pdfminer-six==20260107
 pymupdf==1.28.2
 pymupdf4llm==0.3.4
+pytest==9.2.0
+sentence-transformers==3.3.1
 torch==2.2.2
 torchvision==0.17.2
 transformers==4.49.0
