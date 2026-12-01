@@ -4,3 +4,4 @@ __pycache__/
 chroma_db/
 baseline_chroma/
 .superpowers/
+data/cache/
