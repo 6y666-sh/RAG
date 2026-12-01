@@ -1,0 +1,468 @@
+[grid] split=val n=38 configs=6
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[grid] docling/hybrid_rerank                    mrr5=0.9000 hit1=0.8684 hit5=0.9474 n=38 sec/q=20.232 (run 778s)
+[grid] docling/hybrid_rerank+cf                 mrr5=0.9000 hit1=0.8684 hit5=0.9474 n=38 sec/q=20.258 (run 19s)
+[grid] docling/hybrid_rerank_p10                mrr5=0.7816 hit1=0.7632 hit5=0.8158 n=38 sec/q=6.760 (run 1s)
+[grid] docling/hybrid_rerank_p10+cf             mrr5=0.7816 hit1=0.7632 hit5=0.8158 n=38 sec/q=6.760 (run 1s)
+[parse] page 1: pymupdf4llm gave 12 chars < 50; fallback docling (43 chars)
+[parse] page 2: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: pymupdf4llm gave 45 chars < 50; fallback docling (45 chars), kept original (not longer)
+[parse] page 27: pymupdf4llm gave 47 chars < 50; fallback docling (47 chars), kept original (not longer)
+[parse] page 82: pymupdf4llm gave 41 chars < 50; fallback markitdown (202 chars)
+[parse] page 83: pymupdf4llm gave 25 chars < 50; fallback markitdown (44 chars)
+[parse] page 115: pymupdf4llm gave 41 chars < 50; fallback markitdown (225 chars)
+[parse] page 116: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: pymupdf4llm gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 147: pymupdf4llm gave 41 chars < 50; fallback markitdown (218 chars)
+[parse] page 148: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: pymupdf4llm gave 36 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: pymupdf4llm gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 183: pymupdf4llm gave 41 chars < 50; fallback markitdown (235 chars)
+[parse] page 184: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: pymupdf4llm gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: pymupdf4llm gave 19 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: pymupdf4llm gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: pymupdf4llm gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: pymupdf4llm gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: pymupdf4llm gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: pymupdf4llm gave 12 chars < 50; fallback docling (25 chars)
+[parse] page 231: pymupdf4llm gave 28 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[grid] pymupdf4llm/hybrid_rerank                mrr5=0.8202 hit1=0.7632 hit5=0.8947 n=38 sec/q=25.613 (run 974s)
+[grid] docling/dense_bgem3                      mrr5=0.7346 hit1=0.6316 hit5=0.8684 n=38 sec/q=0.252 (run 14s)
+[parse] page 1: pymupdf4llm gave 12 chars < 50; fallback docling (43 chars)
+[parse] page 2: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: pymupdf4llm gave 45 chars < 50; fallback docling (45 chars), kept original (not longer)
+[parse] page 27: pymupdf4llm gave 47 chars < 50; fallback docling (47 chars), kept original (not longer)
+[parse] page 82: pymupdf4llm gave 41 chars < 50; fallback markitdown (202 chars)
+[parse] page 83: pymupdf4llm gave 25 chars < 50; fallback markitdown (44 chars)
+[parse] page 115: pymupdf4llm gave 41 chars < 50; fallback markitdown (225 chars)
+[parse] page 116: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: pymupdf4llm gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 147: pymupdf4llm gave 41 chars < 50; fallback markitdown (218 chars)
+[parse] page 148: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: pymupdf4llm gave 36 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: pymupdf4llm gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 183: pymupdf4llm gave 41 chars < 50; fallback markitdown (235 chars)
+[parse] page 184: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: pymupdf4llm gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: pymupdf4llm gave 19 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: pymupdf4llm gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: pymupdf4llm gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: pymupdf4llm gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: pymupdf4llm gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: pymupdf4llm gave 12 chars < 50; fallback docling (25 chars)
+[parse] page 231: pymupdf4llm gave 28 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: markitdown gave 35 chars < 50; fallback docling (43 chars)
+[parse] page 2: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: markitdown gave 40 chars < 50; fallback pymupdf4llm (45 chars)
+[parse] page 27: markitdown gave 42 chars < 50; fallback pymupdf4llm (47 chars)
+[parse] page 83: markitdown gave 44 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 116: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: markitdown gave 46 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 148: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 184: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 192: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: markitdown gave 30 chars < 50; fallback pymupdf4llm (19 chars), kept original (not longer)
+[parse] page 197: markitdown gave 24 chars < 50; fallback pymupdf4llm (14 chars), kept original (not longer)
+[parse] page 204: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: markitdown gave 40 chars < 50; fallback pymupdf4llm (22 chars), kept original (not longer)
+[parse] page 220: markitdown gave 21 chars < 50; fallback pymupdf4llm (12 chars), kept original (not longer)
+[parse] page 221: markitdown gave 18 chars < 50; fallback pymupdf4llm (11 chars), kept original (not longer)
+[parse] page 230: markitdown gave 21 chars < 50; fallback docling (25 chars)
+[parse] page 264: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: markitdown gave 35 chars < 50; fallback docling (43 chars)
+[parse] page 2: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: markitdown gave 40 chars < 50; fallback pymupdf4llm (45 chars)
+[parse] page 27: markitdown gave 42 chars < 50; fallback pymupdf4llm (47 chars)
+[parse] page 83: markitdown gave 44 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 116: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: markitdown gave 46 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 148: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 184: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 192: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: markitdown gave 30 chars < 50; fallback pymupdf4llm (19 chars), kept original (not longer)
+[parse] page 197: markitdown gave 24 chars < 50; fallback pymupdf4llm (14 chars), kept original (not longer)
+[parse] page 204: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: markitdown gave 40 chars < 50; fallback pymupdf4llm (22 chars), kept original (not longer)
+[parse] page 220: markitdown gave 21 chars < 50; fallback pymupdf4llm (12 chars), kept original (not longer)
+[parse] page 221: markitdown gave 18 chars < 50; fallback pymupdf4llm (11 chars), kept original (not longer)
+[parse] page 230: markitdown gave 21 chars < 50; fallback docling (25 chars)
+[parse] page 264: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+ 1 docling/hybrid_rerank                    mrr5=0.9000 hit1=0.8684 hit5=0.9474 sec/q=20.232
+ 2 docling/hybrid_rerank+cf                 mrr5=0.9000 hit1=0.8684 hit5=0.9474 sec/q=20.258
+ 3 pymupdf4llm/hybrid_rerank                mrr5=0.8202 hit1=0.7632 hit5=0.8947 sec/q=25.613
+ 4 docling/hybrid_rerank_p10                mrr5=0.7816 hit1=0.7632 hit5=0.8158 sec/q=6.760
+ 5 docling/hybrid_rerank_p10+cf             mrr5=0.7816 hit1=0.7632 hit5=0.8158 sec/q=6.760
+ 6 docling/dense_bgem3                      mrr5=0.7346 hit1=0.6316 hit5=0.8684 sec/q=0.252
+[grid] split=val n=38 configs=2
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[grid] docling/hybrid_rerank_mini               mrr5=0.8298 hit1=0.7632 hit5=0.9211 n=38 sec/q=3.548 (run 146s)
+[grid] docling/hybrid_rrf                       mrr5=0.6237 hit1=0.5000 hit5=0.7895 n=38 sec/q=0.017 (run 1s)
+[parse] page 1: pymupdf4llm gave 12 chars < 50; fallback docling (43 chars)
+[parse] page 2: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: pymupdf4llm gave 45 chars < 50; fallback docling (45 chars), kept original (not longer)
+[parse] page 27: pymupdf4llm gave 47 chars < 50; fallback docling (47 chars), kept original (not longer)
+[parse] page 82: pymupdf4llm gave 41 chars < 50; fallback markitdown (202 chars)
+[parse] page 83: pymupdf4llm gave 25 chars < 50; fallback markitdown (44 chars)
+[parse] page 115: pymupdf4llm gave 41 chars < 50; fallback markitdown (225 chars)
+[parse] page 116: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: pymupdf4llm gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 147: pymupdf4llm gave 41 chars < 50; fallback markitdown (218 chars)
+[parse] page 148: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: pymupdf4llm gave 36 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: pymupdf4llm gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 183: pymupdf4llm gave 41 chars < 50; fallback markitdown (235 chars)
+[parse] page 184: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: pymupdf4llm gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: pymupdf4llm gave 19 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: pymupdf4llm gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: pymupdf4llm gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: pymupdf4llm gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: pymupdf4llm gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: pymupdf4llm gave 12 chars < 50; fallback docling (25 chars)
+[parse] page 231: pymupdf4llm gave 28 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: pymupdf4llm gave 12 chars < 50; fallback docling (43 chars)
+[parse] page 2: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: pymupdf4llm gave 45 chars < 50; fallback docling (45 chars), kept original (not longer)
+[parse] page 27: pymupdf4llm gave 47 chars < 50; fallback docling (47 chars), kept original (not longer)
+[parse] page 82: pymupdf4llm gave 41 chars < 50; fallback markitdown (202 chars)
+[parse] page 83: pymupdf4llm gave 25 chars < 50; fallback markitdown (44 chars)
+[parse] page 115: pymupdf4llm gave 41 chars < 50; fallback markitdown (225 chars)
+[parse] page 116: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: pymupdf4llm gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 147: pymupdf4llm gave 41 chars < 50; fallback markitdown (218 chars)
+[parse] page 148: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: pymupdf4llm gave 36 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: pymupdf4llm gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 183: pymupdf4llm gave 41 chars < 50; fallback markitdown (235 chars)
+[parse] page 184: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: pymupdf4llm gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: pymupdf4llm gave 19 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: pymupdf4llm gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: pymupdf4llm gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: pymupdf4llm gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: pymupdf4llm gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: pymupdf4llm gave 12 chars < 50; fallback docling (25 chars)
+[parse] page 231: pymupdf4llm gave 28 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: pymupdf4llm gave 0 chars < 50; fallback docling (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: markitdown gave 35 chars < 50; fallback docling (43 chars)
+[parse] page 2: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: markitdown gave 40 chars < 50; fallback pymupdf4llm (45 chars)
+[parse] page 27: markitdown gave 42 chars < 50; fallback pymupdf4llm (47 chars)
+[parse] page 83: markitdown gave 44 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 116: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: markitdown gave 46 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 148: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 184: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 192: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: markitdown gave 30 chars < 50; fallback pymupdf4llm (19 chars), kept original (not longer)
+[parse] page 197: markitdown gave 24 chars < 50; fallback pymupdf4llm (14 chars), kept original (not longer)
+[parse] page 204: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: markitdown gave 40 chars < 50; fallback pymupdf4llm (22 chars), kept original (not longer)
+[parse] page 220: markitdown gave 21 chars < 50; fallback pymupdf4llm (12 chars), kept original (not longer)
+[parse] page 221: markitdown gave 18 chars < 50; fallback pymupdf4llm (11 chars), kept original (not longer)
+[parse] page 230: markitdown gave 21 chars < 50; fallback docling (25 chars)
+[parse] page 264: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: markitdown gave 35 chars < 50; fallback docling (43 chars)
+[parse] page 2: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: markitdown gave 40 chars < 50; fallback pymupdf4llm (45 chars)
+[parse] page 27: markitdown gave 42 chars < 50; fallback pymupdf4llm (47 chars)
+[parse] page 83: markitdown gave 44 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 116: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: markitdown gave 46 chars < 50; fallback pymupdf4llm (25 chars), kept original (not longer)
+[parse] page 148: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 184: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 192: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: markitdown gave 30 chars < 50; fallback pymupdf4llm (19 chars), kept original (not longer)
+[parse] page 197: markitdown gave 24 chars < 50; fallback pymupdf4llm (14 chars), kept original (not longer)
+[parse] page 204: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: markitdown gave 40 chars < 50; fallback pymupdf4llm (22 chars), kept original (not longer)
+[parse] page 220: markitdown gave 21 chars < 50; fallback pymupdf4llm (12 chars), kept original (not longer)
+[parse] page 221: markitdown gave 18 chars < 50; fallback pymupdf4llm (11 chars), kept original (not longer)
+[parse] page 230: markitdown gave 21 chars < 50; fallback docling (25 chars)
+[parse] page 264: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: markitdown gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+ 1 docling/hybrid_rerank                    mrr5=0.9000 hit1=0.8684 hit5=0.9474 sec/q=20.232
+ 2 docling/hybrid_rerank+cf                 mrr5=0.9000 hit1=0.8684 hit5=0.9474 sec/q=20.258
+ 3 docling/hybrid_rerank_mini               mrr5=0.8298 hit1=0.7632 hit5=0.9211 sec/q=3.548
+ 4 pymupdf4llm/hybrid_rerank                mrr5=0.8202 hit1=0.7632 hit5=0.8947 sec/q=25.613
+ 5 docling/hybrid_rerank_p10                mrr5=0.7816 hit1=0.7632 hit5=0.8158 sec/q=6.760
+ 6 docling/hybrid_rerank_p10+cf             mrr5=0.7816 hit1=0.7632 hit5=0.8158 sec/q=6.760
+ 7 docling/dense_bgem3                      mrr5=0.7346 hit1=0.6316 hit5=0.8684 sec/q=0.252
+ 8 docling/hybrid_rrf                       mrr5=0.6237 hit1=0.5000 hit5=0.7895 sec/q=0.017

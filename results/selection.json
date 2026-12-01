@@ -1,0 +1,6 @@
+{
+  "parser": "docling",
+  "retriever": "hybrid_rerank",
+  "contract_filter": false,
+  "reason": "reranker docling/hybrid_rerank beats best non-reranker docling/dense_bgem3 on tune by +0.0880 (>= 0.02) and on val (0.9000 > 0.7346). tune: MRR@5 0.9037 / Hit@1 0.8333 / Hit@5 1.0000"
+}

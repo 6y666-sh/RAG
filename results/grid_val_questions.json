@@ -1,0 +1,3666 @@
+{
+  "docling/hybrid_rerank": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00376"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00185",
+        "docling-00589"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00185",
+        "docling-00045"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00558",
+        "docling-00122",
+        "docling-00561"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00500",
+        "docling-00499",
+        "docling-00251",
+        "docling-00327"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00038"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00571",
+        "docling-00186",
+        "docling-00130",
+        "docling-00062",
+        "docling-00075"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00200"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00173",
+        "docling-00177",
+        "docling-00331",
+        "docling-00145"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00046"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00155"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00108",
+        "docling-00402",
+        "docling-00124"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00496",
+        "docling-00497"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00198",
+        "docling-00460",
+        "docling-00130",
+        "docling-00062"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00404"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00459"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00123",
+        "docling-00244",
+        "docling-00401",
+        "docling-00049"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00443",
+        "docling-00404"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00021",
+        "docling-00047"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00476"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00205",
+        "docling-00445",
+        "docling-00276"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00269"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00506",
+        "docling-00463",
+        "docling-00260"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "docling/hybrid_rerank+cf": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00376"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10"
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00185",
+        "docling-00589"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00185",
+        "docling-00045"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00558",
+        "docling-00122",
+        "docling-00561"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약"
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": "표준하체인수특약"
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00500",
+        "docling-00499",
+        "docling-00251",
+        "docling-00327"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": "보철치료보장특약A10"
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00571",
+        "docling-00186",
+        "docling-00130",
+        "docling-00062",
+        "docling-00075"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약"
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00200"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00173",
+        "docling-00177",
+        "docling-00331",
+        "docling-00145"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ"
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00046"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00155"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00108",
+        "docling-00402",
+        "docling-00124"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00496",
+        "docling-00497"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약"
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00198",
+        "docling-00460",
+        "docling-00130",
+        "docling-00062"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00404"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00459"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ"
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00123",
+        "docling-00244",
+        "docling-00401",
+        "docling-00049"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00443",
+        "docling-00404"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10"
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00021",
+        "docling-00047"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00476"
+      ],
+      "filter_contract": "장애인전용보험전환특약"
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00205",
+        "docling-00445",
+        "docling-00276"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00269"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00506",
+        "docling-00463",
+        "docling-00260"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "docling/hybrid_rerank_mini": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00743",
+        "docling-00745",
+        "docling-00740"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00375",
+        "docling-00378"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q008",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00000",
+        "docling-00187",
+        "docling-00005",
+        "docling-00001"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00606",
+        "docling-00607",
+        "docling-00611",
+        "docling-00480",
+        "docling-00610"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00130",
+        "docling-00244",
+        "docling-00174"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00008",
+        "docling-00004",
+        "docling-00173",
+        "docling-00164",
+        "docling-00630"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00130",
+        "docling-00113",
+        "docling-00045",
+        "docling-00133"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": 3,
+      "chunk_ids": [
+        "docling-00144",
+        "docling-00457",
+        "docling-00143",
+        "docling-00122",
+        "docling-00171"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00114",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00498",
+        "docling-00505",
+        "docling-00495",
+        "docling-00502",
+        "docling-00503"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00253",
+        "docling-00329",
+        "docling-00412",
+        "docling-00150"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00648",
+        "docling-00500",
+        "docling-00133",
+        "docling-00134",
+        "docling-00130"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00038",
+        "docling-00285",
+        "docling-00039"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00168",
+        "docling-00435",
+        "docling-00186",
+        "docling-00107",
+        "docling-00251"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00514",
+        "docling-00495",
+        "docling-00490",
+        "docling-00511"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00236",
+        "docling-00459",
+        "docling-00312"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00079",
+        "docling-00556",
+        "docling-00078",
+        "docling-00200"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00124",
+        "docling-00320",
+        "docling-00244",
+        "docling-00414"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00704",
+        "docling-00698",
+        "docling-00701"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00471",
+        "docling-00466",
+        "docling-00470",
+        "docling-00472"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00046",
+        "docling-00008",
+        "docling-00136",
+        "docling-00134"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00603",
+        "docling-00644"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": 5,
+      "chunk_ids": [
+        "docling-00108",
+        "docling-00144",
+        "docling-00114",
+        "docling-00099",
+        "docling-00069"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00314",
+        "docling-00238",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00497",
+        "docling-00498",
+        "docling-00499"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q168",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00108",
+        "docling-00049",
+        "docling-00235",
+        "docling-00311"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00126",
+        "docling-00124",
+        "docling-00244",
+        "docling-00320",
+        "docling-00322"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00455",
+        "docling-00460",
+        "docling-00454",
+        "docling-00450"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00126",
+        "docling-00320",
+        "docling-00244",
+        "docling-00124"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00439",
+        "docling-00392"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q198",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00542",
+        "docling-00185",
+        "docling-00126",
+        "docling-00560",
+        "docling-00566"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00069",
+        "docling-00114",
+        "docling-00238"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00272",
+        "docling-00434",
+        "docling-00055",
+        "docling-00350",
+        "docling-00168"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00487"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00205",
+        "docling-00445",
+        "docling-00287",
+        "docling-00539",
+        "docling-00361"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00162",
+        "docling-00165",
+        "docling-00108",
+        "docling-00137"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00463",
+        "docling-00272",
+        "docling-00506"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "pymupdf4llm/hybrid_rerank": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00665",
+        "pymupdf4llm-00664",
+        "pymupdf4llm-00663",
+        "pymupdf4llm-00662",
+        "pymupdf4llm-00666"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00342",
+        "pymupdf4llm-00341",
+        "pymupdf4llm-00350",
+        "pymupdf4llm-00340",
+        "pymupdf4llm-00339"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00000",
+        "pymupdf4llm-00014",
+        "pymupdf4llm-00002",
+        "pymupdf4llm-00153",
+        "pymupdf4llm-00006"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00561",
+        "pymupdf4llm-00562",
+        "pymupdf4llm-00564",
+        "pymupdf4llm-00565",
+        "pymupdf4llm-00563"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00107",
+        "pymupdf4llm-00097",
+        "pymupdf4llm-00151",
+        "pymupdf4llm-00106",
+        "pymupdf4llm-00090"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": null,
+      "chunk_ids": [
+        "pymupdf4llm-00139",
+        "pymupdf4llm-00154",
+        "pymupdf4llm-00153",
+        "pymupdf4llm-00147",
+        "pymupdf4llm-00081"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00103",
+        "pymupdf4llm-00080",
+        "pymupdf4llm-00205",
+        "pymupdf4llm-00280",
+        "pymupdf4llm-00359"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": 3,
+      "chunk_ids": [
+        "pymupdf4llm-00112",
+        "pymupdf4llm-00514",
+        "pymupdf4llm-00111",
+        "pymupdf4llm-00089",
+        "pymupdf4llm-00521"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00205",
+        "pymupdf4llm-00080",
+        "pymupdf4llm-00033",
+        "pymupdf4llm-00280",
+        "pymupdf4llm-00359"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "chunk_ids": [
+        "pymupdf4llm-00460",
+        "pymupdf4llm-00455",
+        "pymupdf4llm-00452",
+        "pymupdf4llm-00459",
+        "pymupdf4llm-00462"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00109",
+        "pymupdf4llm-00375",
+        "pymupdf4llm-00220",
+        "pymupdf4llm-00295",
+        "pymupdf4llm-00117"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00483",
+        "pymupdf4llm-00479",
+        "pymupdf4llm-00481",
+        "pymupdf4llm-00493",
+        "pymupdf4llm-00477"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q067",
+      "rank": 3,
+      "chunk_ids": [
+        "pymupdf4llm-00101",
+        "pymupdf4llm-00457",
+        "pymupdf4llm-00123",
+        "pymupdf4llm-00456",
+        "pymupdf4llm-00218"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00198",
+        "pymupdf4llm-00197",
+        "pymupdf4llm-00250",
+        "pymupdf4llm-00244",
+        "pymupdf4llm-00243"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "pymupdf4llm-00152",
+        "pymupdf4llm-00525",
+        "pymupdf4llm-00097",
+        "pymupdf4llm-00520",
+        "pymupdf4llm-00118"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00462",
+        "pymupdf4llm-00452",
+        "pymupdf4llm-00447",
+        "pymupdf4llm-00470",
+        "pymupdf4llm-00448"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q108",
+      "rank": 2,
+      "chunk_ids": [
+        "pymupdf4llm-00076",
+        "pymupdf4llm-00033",
+        "pymupdf4llm-00356",
+        "pymupdf4llm-00078",
+        "pymupdf4llm-00420"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00513",
+        "pymupdf4llm-00512",
+        "pymupdf4llm-00048",
+        "pymupdf4llm-00511",
+        "pymupdf4llm-00166"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": null,
+      "chunk_ids": [
+        "pymupdf4llm-00139",
+        "pymupdf4llm-00377",
+        "pymupdf4llm-00113",
+        "pymupdf4llm-00133",
+        "pymupdf4llm-00488"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 2,
+      "chunk_ids": [
+        "pymupdf4llm-00633",
+        "pymupdf4llm-00637",
+        "pymupdf4llm-00634",
+        "pymupdf4llm-00638",
+        "pymupdf4llm-00632"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00427",
+        "pymupdf4llm-00428",
+        "pymupdf4llm-00429",
+        "pymupdf4llm-00009",
+        "pymupdf4llm-00522"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00002",
+        "pymupdf4llm-00153",
+        "pymupdf4llm-00006",
+        "pymupdf4llm-00000",
+        "pymupdf4llm-00154"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00547",
+        "pymupdf4llm-00550",
+        "pymupdf4llm-00548",
+        "pymupdf4llm-00557",
+        "pymupdf4llm-00121"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": null,
+      "chunk_ids": [
+        "pymupdf4llm-00081",
+        "pymupdf4llm-00075",
+        "pymupdf4llm-00082",
+        "pymupdf4llm-00365",
+        "pymupdf4llm-00152"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00080",
+        "pymupdf4llm-00205",
+        "pymupdf4llm-00280",
+        "pymupdf4llm-00359",
+        "pymupdf4llm-00033"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00452",
+        "pymupdf4llm-00462",
+        "pymupdf4llm-00456",
+        "pymupdf4llm-00453",
+        "pymupdf4llm-00454"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00086",
+        "pymupdf4llm-00361",
+        "pymupdf4llm-00421",
+        "pymupdf4llm-00097",
+        "pymupdf4llm-00301"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00367",
+        "pymupdf4llm-00213",
+        "pymupdf4llm-00288",
+        "pymupdf4llm-00286",
+        "pymupdf4llm-00365"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00414",
+        "pymupdf4llm-00421",
+        "pymupdf4llm-00416",
+        "pymupdf4llm-00420",
+        "pymupdf4llm-00089"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00038",
+        "pymupdf4llm-00090",
+        "pymupdf4llm-00285",
+        "pymupdf4llm-00210",
+        "pymupdf4llm-00364"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00342",
+        "pymupdf4llm-00341",
+        "pymupdf4llm-00350",
+        "pymupdf4llm-00406",
+        "pymupdf4llm-00405"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00151",
+        "pymupdf4llm-00497",
+        "pymupdf4llm-00150",
+        "pymupdf4llm-00030",
+        "pymupdf4llm-00029"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00033",
+        "pymupdf4llm-00080",
+        "pymupdf4llm-00205",
+        "pymupdf4llm-00280",
+        "pymupdf4llm-00359"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00238",
+        "pymupdf4llm-00314",
+        "pymupdf4llm-00396",
+        "pymupdf4llm-00219",
+        "pymupdf4llm-00294"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00441",
+        "pymupdf4llm-00442",
+        "pymupdf4llm-00440",
+        "pymupdf4llm-00443",
+        "pymupdf4llm-00433"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00252",
+        "pymupdf4llm-00171",
+        "pymupdf4llm-00407",
+        "pymupdf4llm-00325",
+        "pymupdf4llm-00143"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00129",
+        "pymupdf4llm-00103",
+        "pymupdf4llm-00131",
+        "pymupdf4llm-00128",
+        "pymupdf4llm-00130"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "pymupdf4llm-00232",
+        "pymupdf4llm-00308",
+        "pymupdf4llm-00390",
+        "pymupdf4llm-00486",
+        "pymupdf4llm-00424"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "docling/hybrid_rerank_p10": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00377"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00589",
+        "docling-00188"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00185",
+        "docling-00402",
+        "docling-00173"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187",
+        "docling-00116"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00144",
+        "docling-00558",
+        "docling-00122",
+        "docling-00624",
+        "docling-00151"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00500",
+        "docling-00327",
+        "docling-00648",
+        "docling-00410"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00038"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00186",
+        "docling-00130",
+        "docling-00056",
+        "docling-00228",
+        "docling-00156"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00077"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00331",
+        "docling-00145",
+        "docling-00533",
+        "docling-00531"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00005"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00595",
+        "docling-00544"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00114",
+        "docling-00402",
+        "docling-00124",
+        "docling-00115",
+        "docling-00186"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00503",
+        "docling-00490"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q168",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00052",
+        "docling-00454",
+        "docling-00174",
+        "docling-00559"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00246"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00457"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q184",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00123",
+        "docling-00244",
+        "docling-00049",
+        "docling-00319",
+        "docling-00124"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00381",
+        "docling-00372"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00021",
+        "docling-00047"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00488"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00445",
+        "docling-00276",
+        "docling-00539"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00269"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00463",
+        "docling-00336",
+        "docling-00420"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "docling/hybrid_rerank_p10+cf": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00745",
+        "docling-00743",
+        "docling-00741"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00378",
+        "docling-00377"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10"
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00589",
+        "docling-00188"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00609",
+        "docling-00610",
+        "docling-00611"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00185",
+        "docling-00402",
+        "docling-00173"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00188",
+        "docling-00181",
+        "docling-00187",
+        "docling-00116"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00144",
+        "docling-00558",
+        "docling-00122",
+        "docling-00624",
+        "docling-00151"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00498",
+        "docling-00495",
+        "docling-00502",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약"
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329",
+        "docling-00052"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00521"
+      ],
+      "filter_contract": "표준하체인수특약"
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00500",
+        "docling-00327",
+        "docling-00648",
+        "docling-00410"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": "보철치료보장특약A10"
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00186",
+        "docling-00130",
+        "docling-00056",
+        "docling-00228",
+        "docling-00156"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491",
+        "docling-00503"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약"
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00393",
+        "docling-00111",
+        "docling-00236"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00077"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00173",
+        "docling-00331",
+        "docling-00145",
+        "docling-00533",
+        "docling-00531"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00696",
+        "docling-00697"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ"
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00187",
+        "docling-00188",
+        "docling-00005"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00595",
+        "docling-00544"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00114",
+        "docling-00402",
+        "docling-00124",
+        "docling-00115",
+        "docling-00186"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314",
+        "docling-00396"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00499",
+        "docling-00503",
+        "docling-00490"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약"
+    },
+    {
+      "id": "q168",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00130",
+        "docling-00052",
+        "docling-00454",
+        "docling-00174",
+        "docling-00559"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 5,
+      "chunk_ids": [
+        "docling-00320",
+        "docling-00402",
+        "docling-00124",
+        "docling-00244",
+        "docling-00246"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00455",
+        "docling-00450",
+        "docling-00457"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ"
+    },
+    {
+      "id": "q184",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00123",
+        "docling-00244",
+        "docling-00049",
+        "docling-00319",
+        "docling-00124"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00381",
+        "docling-00372"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10"
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00542",
+        "docling-00184",
+        "docling-00021",
+        "docling-00047"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00350",
+        "docling-00434",
+        "docling-00272",
+        "docling-00055",
+        "docling-00252"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00483",
+        "docling-00486",
+        "docling-00488"
+      ],
+      "filter_contract": "장애인전용보험전환특약"
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00287",
+        "docling-00361",
+        "docling-00445",
+        "docling-00276",
+        "docling-00539"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00137",
+        "docling-00162",
+        "docling-00269"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00428",
+        "docling-00531",
+        "docling-00463",
+        "docling-00336",
+        "docling-00420"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "docling/dense_bgem3": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00742",
+        "docling-00740",
+        "docling-00745",
+        "docling-00741"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00377",
+        "docling-00388",
+        "docling-00219"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00187",
+        "docling-00133",
+        "docling-00004",
+        "docling-00049"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00611",
+        "docling-00606",
+        "docling-00610",
+        "docling-00612"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00140",
+        "docling-00047",
+        "docling-00135",
+        "docling-00133",
+        "docling-00130"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00008",
+        "docling-00133",
+        "docling-00164",
+        "docling-00251"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00251",
+        "docling-00206",
+        "docling-00238",
+        "docling-00362"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00144",
+        "docling-00143",
+        "docling-00151",
+        "docling-00558",
+        "docling-00131"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00036",
+        "docling-00314",
+        "docling-00113"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 3,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00505",
+        "docling-00498",
+        "docling-00495",
+        "docling-00490"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00150",
+        "docling-00151",
+        "docling-00329",
+        "docling-00253"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00538",
+        "docling-00527",
+        "docling-00523"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00082",
+        "docling-00650",
+        "docling-00133",
+        "docling-00049",
+        "docling-00107"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00285",
+        "docling-00279",
+        "docling-00278"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q087",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00190",
+        "docling-00044",
+        "docling-00040",
+        "docling-00176",
+        "docling-00141"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00503",
+        "docling-00492"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00459",
+        "docling-00109",
+        "docling-00236",
+        "docling-00312"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00502",
+        "docling-00630"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00058",
+        "docling-00249",
+        "docling-00325",
+        "docling-00176"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00698",
+        "docling-00703",
+        "docling-00702",
+        "docling-00695",
+        "docling-00697"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00467",
+        "docling-00471",
+        "docling-00466",
+        "docling-00472"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q126",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00008",
+        "docling-00004",
+        "docling-00251",
+        "docling-00133",
+        "docling-00327"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00597",
+        "docling-00594",
+        "docling-00603"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00114",
+        "docling-00049",
+        "docling-00228",
+        "docling-00099",
+        "docling-00107"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00113",
+        "docling-00314",
+        "docling-00238"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00505",
+        "docling-00490",
+        "docling-00497",
+        "docling-00492"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00460",
+        "docling-00558",
+        "docling-00400",
+        "docling-00121"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00244",
+        "docling-00320",
+        "docling-00245",
+        "docling-00125",
+        "docling-00124"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00455",
+        "docling-00453",
+        "docling-00450",
+        "docling-00451",
+        "docling-00457"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q184",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00049",
+        "docling-00133",
+        "docling-00126",
+        "docling-00246",
+        "docling-00322"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 3,
+      "chunk_ids": [
+        "docling-00379",
+        "docling-00390",
+        "docling-00380",
+        "docling-00439",
+        "docling-00388"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q198",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00561",
+        "docling-00185",
+        "docling-00062",
+        "docling-00071",
+        "docling-00016"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00069",
+        "docling-00114",
+        "docling-00113",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00434",
+        "docling-00350",
+        "docling-00055",
+        "docling-00501",
+        "docling-00168"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00485",
+        "docling-00484",
+        "docling-00483",
+        "docling-00486",
+        "docling-00487"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q240",
+      "rank": 4,
+      "chunk_ids": [
+        "docling-00206",
+        "docling-00362",
+        "docling-00075",
+        "docling-00287",
+        "docling-00276"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00179",
+        "docling-00113",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00463",
+        "docling-00506",
+        "docling-00428",
+        "docling-00440",
+        "docling-00344"
+      ],
+      "filter_contract": null
+    }
+  ],
+  "docling/hybrid_rrf": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00745",
+        "docling-00740",
+        "docling-00742",
+        "docling-00743"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00378",
+        "docling-00372",
+        "docling-00371"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q008",
+      "rank": 4,
+      "chunk_ids": [
+        "docling-00187",
+        "docling-00004",
+        "docling-00589",
+        "docling-00000",
+        "docling-00003"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q015",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00606",
+        "docling-00607",
+        "docling-00610",
+        "docling-00611",
+        "docling-00612"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00140",
+        "docling-00079",
+        "docling-00174",
+        "docling-00185"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q021",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00187",
+        "docling-00188",
+        "docling-00116",
+        "docling-00147",
+        "docling-00185"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q025",
+      "rank": 5,
+      "chunk_ids": [
+        "docling-00396",
+        "docling-00130",
+        "docling-00238",
+        "docling-00113",
+        "docling-00137"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q029",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00477",
+        "docling-00144",
+        "docling-00154",
+        "docling-00122",
+        "docling-00624"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00314",
+        "docling-00060",
+        "docling-00113",
+        "docling-00396",
+        "docling-00238"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q044",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00495",
+        "docling-00498",
+        "docling-00507",
+        "docling-00505"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00329",
+        "docling-00151",
+        "docling-00253",
+        "docling-00150"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00523",
+        "docling-00525",
+        "docling-00538",
+        "docling-00529"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q067",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00134",
+        "docling-00327",
+        "docling-00647",
+        "docling-00130",
+        "docling-00049"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00231",
+        "docling-00232",
+        "docling-00285",
+        "docling-00278",
+        "docling-00279"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q087",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00228",
+        "docling-00099",
+        "docling-00130",
+        "docling-00186",
+        "docling-00387"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q096",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00503",
+        "docling-00505",
+        "docling-00495",
+        "docling-00498",
+        "docling-00499"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00060",
+        "docling-00459",
+        "docling-00393"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00079",
+        "docling-00556",
+        "docling-00078",
+        "docling-00077"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q114",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00173",
+        "docling-00145",
+        "docling-00320",
+        "docling-00402"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00703",
+        "docling-00698",
+        "docling-00697",
+        "docling-00704"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00471",
+        "docling-00466",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00187",
+        "docling-00010",
+        "docling-00005",
+        "docling-00008"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00595",
+        "docling-00597"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q150",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00461",
+        "docling-00114",
+        "docling-00050",
+        "docling-00115",
+        "docling-00186"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00113",
+        "docling-00238",
+        "docling-00459",
+        "docling-00111"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00503",
+        "docling-00505",
+        "docling-00490",
+        "docling-00507"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q168",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00624",
+        "docling-00130",
+        "docling-00108",
+        "docling-00559",
+        "docling-00454"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q174",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00124",
+        "docling-00126",
+        "docling-00320",
+        "docling-00244",
+        "docling-00322"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00454",
+        "docling-00460",
+        "docling-00451",
+        "docling-00458"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q184",
+      "rank": null,
+      "chunk_ids": [
+        "docling-00126",
+        "docling-00123",
+        "docling-00049",
+        "docling-00246",
+        "docling-00243"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q189",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00379",
+        "docling-00380",
+        "docling-00378",
+        "docling-00381",
+        "docling-00388"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q198",
+      "rank": 4,
+      "chunk_ids": [
+        "docling-00542",
+        "docling-00126",
+        "docling-00141",
+        "docling-00185",
+        "docling-00566"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00060",
+        "docling-00314",
+        "docling-00113",
+        "docling-00114",
+        "docling-00069"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q222",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00508",
+        "docling-00272",
+        "docling-00434",
+        "docling-00350",
+        "docling-00214"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00483",
+        "docling-00485",
+        "docling-00486",
+        "docling-00487"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q240",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00539",
+        "docling-00287",
+        "docling-00353",
+        "docling-00276",
+        "docling-00177"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00165",
+        "docling-00346",
+        "docling-00137",
+        "docling-00430"
+      ],
+      "filter_contract": null
+    },
+    {
+      "id": "q247",
+      "rank": 2,
+      "chunk_ids": [
+        "docling-00047",
+        "docling-00531",
+        "docling-00141",
+        "docling-00463",
+        "docling-00441"
+      ],
+      "filter_contract": null
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "parser": "docling",
+    "retriever": "hybrid_rerank",
+    "contract_filter": false,
+    "reranker": true,
+    "mrr5": 0.9,
+    "hit1": 0.868421052631579,
+    "hit5": 0.9473684210526315,
+    "n": 38,
+    "sec_per_query": 20.231702738868464
+  },
+  {
+    "parser": "docling",
+    "retriever": "hybrid_rerank",
+    "contract_filter": true,
+    "reranker": true,
+    "mrr5": 0.9,
+    "hit1": 0.868421052631579,
+    "hit5": 0.9473684210526315,
+    "n": 38,
+    "sec_per_query": 20.257692717343872
+  },
+  {
+    "parser": "docling",
+    "retriever": "hybrid_rerank_mini",
+    "contract_filter": false,
+    "reranker": true,
+    "mrr5": 0.8298245614035087,
+    "hit1": 0.7631578947368421,
+    "hit5": 0.9210526315789473,
+    "n": 38,
+    "sec_per_query": 3.548200925710453
+  },
+  {
+    "parser": "pymupdf4llm",
+    "retriever": "hybrid_rerank",
+    "contract_filter": false,
+    "reranker": true,
+    "mrr5": 0.8201754385964911,
+    "hit1": 0.7631578947368421,
+    "hit5": 0.8947368421052632,
+    "n": 38,
+    "sec_per_query": 25.61322795215811
+  },
+  {
+    "parser": "docling",
+    "retriever": "hybrid_rerank_p10",
+    "contract_filter": false,
+    "reranker": true,
+    "mrr5": 0.781578947368421,
+    "hit1": 0.7631578947368421,
+    "hit5": 0.8157894736842105,
+    "n": 38,
+    "sec_per_query": 6.7604306070259454
+  },
+  {
+    "parser": "docling",
+    "retriever": "hybrid_rerank_p10",
+    "contract_filter": true,
+    "reranker": true,
+    "mrr5": 0.781578947368421,
+    "hit1": 0.7631578947368421,
+    "hit5": 0.8157894736842105,
+    "n": 38,
+    "sec_per_query": 6.759909488447336
+  },
+  {
+    "parser": "docling",
+    "retriever": "dense_bgem3",
+    "contract_filter": false,
+    "reranker": false,
+    "mrr5": 0.7346491228070174,
+    "hit1": 0.631578947368421,
+    "hit5": 0.868421052631579,
+    "n": 38,
+    "sec_per_query": 0.2522657423947557
+  },
+  {
+    "parser": "docling",
+    "retriever": "hybrid_rrf",
+    "contract_filter": false,
+    "reranker": false,
+    "mrr5": 0.6236842105263157,
+    "hit1": 0.5,
+    "hit5": 0.7894736842105263,
+    "n": 38,
+    "sec_per_query": 0.01685579765786602
+  }
+]
