@@ -224,6 +224,57 @@ def parse_pdf_raw(
     return [PageText(page=p, text=clean_text(raw[p]), parser=parser) for p in wanted]
 
 
+# 원본 PDF 바닥글: "221215220000000278\n특정임플란트...특약A10(무배당, 갱신형)\n153"
+# (한 줄로 붙어 나오는 경우도 허용). 주계약 쪽의 바닥글은 "SHINHAN LIFE"다.
+_FOOTER_NAME = re.compile(
+    r"^[ \t]*\d{15,}[ \t]*(?:\n[ \t]*|[ \t]+)(?P<name>[^\n]*?\S)[ \t]*(?:\n[ \t]*|[ \t]+)\d{1,3}[ \t]*$",
+    re.M,
+)
+MAIN_CONTRACT = "주계약"
+
+
+def _footer_name(page_text: str) -> str | None:
+    found = None
+    for m in _FOOTER_NAME.finditer(page_text):
+        name = m.group("name").strip()
+        if name.startswith("SHINHAN LIFE") or re.fullmatch(r"[\d\s]+", name):
+            continue
+        found = name  # 바닥글은 쪽 맨 아래에 있으므로 마지막 일치를 쓴다
+    return found
+
+
+def page_contract_names(pdf_path: str) -> dict[int, str]:
+    """쪽 번호(1-based) -> 그 쪽이 속한 계약 이름.
+
+    원본 PDF 바닥글(등록번호 + 특약명 + 쪽수)에서 특약명을 읽는다. 바닥글에 특약명이
+    없는 쪽(짝수 쪽, 빈 쪽)은 앞 쪽 이름을 이어받고, 첫 특약명 이전 쪽은 "주계약"이다.
+    결과는 data/cache/에 캐시한다(키: PDF 크기 + mtime).
+    """
+    import pymupdf
+
+    path = Path(pdf_path).resolve()
+    cache = _cache_path(path, "contract_names")
+    if cache.exists():
+        try:
+            return {int(k): v for k, v in json.loads(cache.read_text(encoding="utf-8")).items()}
+        except (OSError, ValueError):
+            pass
+    out: dict[int, str] = {}
+    current = MAIN_CONTRACT
+    with pymupdf.open(path) as doc:
+        for i in range(doc.page_count):
+            name = _footer_name(doc[i].get_text())
+            if name:
+                current = name
+            out[i + 1] = current
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=CACHE_DIR, suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump({str(k): v for k, v in out.items()}, f, ensure_ascii=False)
+    os.replace(tmp, cache)
+    return out
+
+
 def parse_pdf(pdf_path: str, parser: str) -> list[PageText]:
     if parser not in PARSERS:
         raise ValueError(f"unknown parser {parser!r}; expected one of {PARSERS}")
