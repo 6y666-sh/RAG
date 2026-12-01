@@ -1,0 +1,984 @@
+<!doctype html><html lang='ko'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Eval Verify Report</title><style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#78716c;--card:#fff;--line:#e7e5e4;--gold:#fef3c7;
+--flag:#b91c1c;--flagbg:#fee2e2;--ok:#15803d;--code:#f5f5f4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1917;--fg:#f5f5f4;
+--muted:#a8a29e;--card:#292524;--line:#44403c;--gold:#422006;--flag:#fca5a5;--flagbg:#450a0a;
+--ok:#86efac;--code:#1c1917}}
+:root[data-theme="dark"]{--bg:#1c1917;--fg:#f5f5f4;--muted:#a8a29e;--card:#292524;--line:#44403c;
+--gold:#422006;--flag:#fca5a5;--flagbg:#450a0a;--ok:#86efac;--code:#1c1917}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px}h1{font-size:22px;margin:0 0 4px}
+.sum{color:var(--muted);margin-bottom:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.id{font-weight:700}
+.meta{color:var(--muted);font-size:13px}.q{font-size:16px;margin:6px 0 10px}
+.flag{background:var(--flagbg);color:var(--flag);border-radius:6px;padding:0 6px;font-size:12px;font-weight:600}
+.gold{background:var(--gold);border-radius:6px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;word-break:break-all}
+.gmeta{font-size:12px;color:var(--muted)}.hit{color:var(--ok)}.miss{color:var(--flag)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:13px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 10px;
+white-space:pre-wrap;word-break:break-all;font:13px/1.5 ui-monospace,Menlo,monospace;margin:6px 0 0}
+.reason{font-size:13px;color:var(--muted);margin-top:6px}
+
+table{border-collapse:collapse;margin:8px 0 18px;font-size:14px}
+td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+.badge{border-radius:6px;padding:0 6px;font-size:12px;font-weight:600}
+.kept{background:#dcfce7;color:#166534}.dropped{background:var(--flagbg);color:var(--flag)}
+.gold.off{opacity:.55;text-decoration:line-through}
+.v-full{color:var(--ok);font-weight:600}.v-partial{color:#b45309;font-weight:600}.v-no{color:var(--flag);font-weight:600}
+.log{font-size:13px;color:var(--muted);margin:2px 0}
+h2{font-size:18px;margin:22px 0 6px}
+</style></head><body><main>
+<h1>평가셋 확정 보고서 (자동 규칙 + LLM 2차 검증)</h1>
+<div class='sum'>초안 80개 → 규칙 후 80개 → 검증 후 74개 · 검증 모델 claude-sonnet-5-5 (초안 모델 claude-opus-5-5) · 검증 비용 $3.10</div>
+<h2>단계별</h2><table><tr><th>단계</th><th>항목</th><th>gold</th></tr>
+<tr><td>초안</td><td>80</td><td>104</td></tr>
+<tr><td>규칙 후</td><td>80</td><td>100</td></tr>
+<tr><td>LLM 검증 후 (최종)</td><td>74</td><td>92</td></tr>
+</table>
+<table><tr><th>규칙</th><th>버린 gold</th></tr>
+<tr><td>rule1</td><td>0</td></tr>
+<tr><td>rule2</td><td>4</td></tr>
+<tr><td>rule3 (항목 삭제)</td><td>0 항목</td></tr></table>
+<h2>판정 분포 (gold 단위)</h2><table><tr><th>verdict</th><th>개수</th></tr>
+<tr><td>full</td><td>91</td></tr>
+<tr><td>partial</td><td>9</td></tr>
+<tr><td>coherent=false</td><td>1</td></tr></table>
+<h2>분할</h2><div class='sum'>그룹 64개 (2개 이상 항목 그룹 7개) · tune 36 · val 38</div><table><tr><th>특약</th><th>tune</th><th>val</th></tr>
+<tr><td>보철치료보장특약A10</td><td>1</td><td>1</td></tr>
+<tr><td>보험금 대리청구 지정서비스특약Ⅱ</td><td>1</td><td>1</td></tr>
+<tr><td>신한단체취급보험료할인특약Ⅱ</td><td>1</td><td>1</td></tr>
+<tr><td>장애인전용보험전환특약</td><td>1</td><td>1</td></tr>
+<tr><td>특약 미지정</td><td>29</td><td>28</td></tr>
+<tr><td>특정신체부위·질병보장제한부 인수특약</td><td>2</td><td>3</td></tr>
+<tr><td>특정임플란트치조골이식술치료보장특약A10</td><td>0</td><td>2</td></tr>
+<tr><td>표준하체인수특약</td><td>1</td><td>1</td></tr>
+</table><h2>항목 전체</h2>
+<section class='item'>
+<div class='top'><span class='id'>q034</span><span class='badge dropped'>dropped_llm</span><span class='meta'>계약: 특약 미지정</span></div>
+<div class='q'>어깨뼈나 골반뼈에 뚜렷한 기형이 남은 경우와 쇄골·흉골·갈비뼈에 기형이 남은 경우의 지급률은 각각 얼마인가요?</div>
+<div class='reason'>사유: gold 0 incoherent</div>
+<div class='gold off'>1) 어깨뼈(견갑골)나 골반뼈(장골, 제2천추 이하의 천골, 미골, 좌골 포함)에 한 기형을 남긴 때 남긴 때 뚜렷 15
+2) 빗장뼈(쇄골), 가슴뼈(흉골), 갈비뼈(늑골)에 뚜렷한 기형을 10</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · <span class='v-no'>incoherent</span> · dropped · 장해분류표의 해당 행에 어깨뼈·골반뼈 뚜렷한 기형 15, 쇄골·흉골·갈비뼈 뚜렷한 기형 10이 모두 담겨 있어 질문에 답함(텍스트에 일부 중복 단어가 있으나 수치는 명확).</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q076</span><span class='badge dropped'>dropped_llm</span><span class='meta'>계약: 특약 미지정</span></div>
+<div class='q'>다리 관절이 엑스선 검사에서 10mm 이상 흔들리면 관절 기능 장해 정도 중 어느 단계에 해당하나요?</div>
+<div class='reason'>사유: remaining golds partial and item_sufficient=false</div>
+<div class='gold off'>가) 해당 관절의 운동범위 합계가 정상 운동범위의 1/2 이하로 제한된 경우
+나) 객관적 검사(스트레스 엑스선)상 10mm 이상의 동요관절(관절이 흔들리거나 움직이는 것)
+이 있는 경우</div>
+<div class='gmeta'>gold 0 · <span class='v-partial'>partial</span> · dropped · 이 gold는 10mm 이상 동요관절 조건을 담고 있지만, 어느 단계의 장해인지(관절 하나의 기능에 심한 장해 등) 명시하지 않아 질문의 단계 답이 없습니다. 상위 항목 머리말이 잘려 있어 이 텍스트만으로는 단계를 알 수 없습니다.</div>
+<div class='log'>item_sufficient: False</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q102</span><span class='badge dropped'>dropped_llm</span><span class='meta'>계약: 특약 미지정</span></div>
+<div class='q'>척추뼈 하나가 40% 이상 찌그러지거나 한 구간 내 여러 척추뼈 압박률 합이 일정 이상이면 어떤 등급의 기형인가요?</div>
+<div class='reason'>사유: remaining golds partial and item_sufficient=false</div>
+<div class='log'>rule2: gold 1 「10) 뚜렷한 기형이란 다음 중 어느 하나에 해당하는 …」 confidence 0.50 &lt; 0.7 while another gold &gt;= 0.7 → dropped</div>
+<div class='gold off'>나) 척추체(척추뼈 몸통) 한 개의 압박률이 40%이상인 경우 또는 한 운동단위 내에 두 개 이상
+척추체(척추뼈 몸통)의 압박골절로 각 척추체(척추뼈 몸통)의 압박률의 합이 60% 이상일 때</div>
+<div class='gmeta'>gold 0 · <span class='v-partial'>partial</span> · dropped · 40% 이상 압박률 및 합 60% 이상 기준은 담고 있으나, 이 조건이 어떤 등급의 기형(심한 기형 등)인지 명시한 상위 문장이 gold 텍스트에 없다.</div>
+<div class='gold off'>10) 뚜렷한 기형이란 다음 중 어느 하나에 해당하는 경우를 말한다.
+가) 척추(등뼈)의 골절 또는 탈구 등으로 15° 이상의 척추전만증(척추가 앞으로 휘어지는 증상),
+척추후만증(척추가 뒤로 휘어지는 증상) 또는 10° 이상의 척추측만증(척추가 옆으로 휘어지
+는 증상) 변형이 있을 때</div><div class='gmeta'>규칙 단계에서 제외</div>
+<div class='log'>item_sufficient: False</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q123</span><span class='badge dropped'>dropped_llm</span><span class='meta'>계약: 크라운치료보장특약A10</span></div>
+<div class='q'>크라운치료보장특약은 크라운치료를 어떻게 정의하고, 보험금을 주는 사유의 앞부분은 어떻게 시작하나요?</div>
+<div class='reason'>사유: remaining golds partial and item_sufficient=false</div>
+<div class='gold off'>이 특약에 있어서 “크라운치료”란 치관장착(Crown)치료를 말하며 치아에
+손상이 생겨 삭제량이 많은 경우 또는 신경치료로 인해 치아의 강도가 약
+해질 것이 예상되는 경우 등에 치아 전체를 금속 등의 재료로 씌우는 치
+료를 말합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-partial'>partial</span> · dropped · 크라운치료의 정의는 담고 있으나, 질문의 두 번째 부분인 보험금 지급사유의 시작 부분은 포함하지 않는다.</div>
+<div class='log'>item_sufficient: False</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q158</span><span class='badge dropped'>dropped_llm</span><span class='meta'>계약: 특약 미지정</span></div>
+<div class='q'>보험금 지급이 석 달을 넘겨 지급기일로부터 91일 이후가 되면 이자는 어떻게 계산되나요?</div>
+<div class='reason'>사유: remaining golds partial and item_sufficient=false</div>
+<div class='gold off'>크라운치료보험금 충전치료보험금 발치치료보험금 치수치료(신경치료)보험금 치석제거(스케일링)치료보험 금 파노라마촬영보험금 (제3조) 지급기일의 91일 이후 기간 보험계약대출이율 + 가산이율(8.0%)</div>
+<div class='gmeta'>gold 0 · <span class='v-partial'>partial</span> · dropped · 지급기일 91일 이후 이자(대출이율+가산 8.0%)는 담고 있으나 크라운·충전 등 치료보험금(제3조)에 한정된 행이며, 다른 보험금 일반 규정이나 해약환급금 등 다른 구분은 포함하지 않는다.</div>
+<div class='log'>item_sufficient: False</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q164</span><span class='badge dropped'>dropped_llm</span><span class='meta'>계약: 특약 미지정</span></div>
+<div class='q'>발작이 한 달에 5번 이상 심하게 오는 경우가 반년 넘게 이어지면 어느 정도의 뇌전증 장해로 분류되나요?</div>
+<div class='reason'>사유: remaining golds partial and item_sufficient=false</div>
+<div class='gold off'>라) “뚜렷한 뇌전증 발작”이라 함은 월 5회 이상의 중증발작 또는 월 10회 이상의 경증발작이
+연 6개월 이상의 기간에 걸쳐 발생하는 상태를 말한다.</div>
+<div class='gmeta'>gold 0 · <span class='v-partial'>partial</span> · dropped · &#x27;뚜렷한 뇌전증 발작&#x27;의 정의(월 5회 이상 중증발작, 연 6개월 이상)는 담고 있으나, 이것이 어느 정도의 장해로 분류되는지(장해 등급/지급률)는 담고 있지 않다.</div>
+<div class='log'>item_sufficient: False</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q004</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g001</span></div>
+<div class='q'>병이나 사고가 없는데도 미리 장기를 떼어낸 경우 흉복부 장해로 쳐주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>6) 흉복부, 비뇨생식기계 장해는 질병 또는 외상의 직접 결과로 인한 장해를 말하며, 노화에 의한
+기능장해 또는 질병이나 외상이 없는 상태에서 예방적으로 장기를 절제, 적출한 경우는 장해로
+보지 않는다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 질병이나 외상이 없는 상태에서 예방적으로 장기를 절제·적출한 경우는 흉복부 장해로 보지 않는다고 직접 명시하여 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q006</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정임플란트치조골이식술치료보장특약A10 · split: val · group: g002</span></div>
+<div class='q'>특정임플란트치조골이식술치료보장특약이 인정하는 시술 중, 뼈를 이식한 뒤 막을 씌워 잇몸이 먼저 차오르지 않게 하는 방식은 무엇이라 부르고 어떻게 설명하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>2. 골유도재생술(GBR, Guided Bone Regeneration)
+- 뼈를 이식하고 그 공간에 잇몸 등의 다른 조직들이 차오르지 않고
+뼈가 충분한 시간적 여유를 가지고 차오를 수 있도록 막을 씌워
+골 재생을 유도하는 시술을 말합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 골유도재생술(GBR)이라는 명칭과 뼈 이식 후 막을 씌워 다른 조직이 차오르지 않게 하고 골 재생을 유도한다는 설명을 모두 담고 있으며, 해당 특약 조항입니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q008</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g003</span></div>
+<div class='q'>상품 광고용 정보 제공에 동의하지 않아도 가입은 할 수 있다는데, 그러면 아무 불이익도 없는 건가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>고객님께서는 상품소개 목적 등의 동의여부와 관계없이 금융거래체결 및 해당 금융서비스를 이용하실 수 있습
+니다. 다만, 제휴, 마케팅 또는 신한금융그룹사 등에 정보제공 동의를 하지 않으실 경우, 제휴 또는 부가서비
+스, 신상품 안내 등은 제공받지 못할 수도 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 동의하지 않아도 금융거래·서비스 이용은 가능하나, 제휴·부가서비스·신상품 안내 등을 제공받지 못할 수 있다는 불이익을 명시해 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q015</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g004</span></div>
+<div class='q'>장애인 등록증 친구한테 잠깐 빌려줘도 되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>⑤ 등록증은 양도하거나 대여하지 못하며, 등록증과 비슷한 명칭이나 표시를 사용하여서는
+아니 된다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 장애인복지법 제32조 제5항으로, 등록증은 양도하거나 대여하지 못한다고 명시해 질문(친구에게 빌려줘도 되는지)에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q020</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g005</span></div>
+<div class='q'>약관을 받지 못했거나 설명을 못 들었다면 계약이 성립한 뒤 얼마 이내에 계약을 없던 일로 돌릴 수 있나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>③ 회사가 제1항에 따라 제공될 약관 및 계약자 보관용 청약서를 청약할
+때 계약자에게 전달하지 않거나 약관의 중요한 내용을 설명하지 않은
+때 또는 계약을 체결할 때 계약자가 청약서에 자필서명[날인(도장을 찍
+음) 및 전자서명법 제2조 제2호(&lt;별첨1&gt; 참조)에 따른 전자서명을 포
+함합니다]을 하지 않은 때에는 계약자는 계약이 성립한 날부터 3개월
+이내에 계약을 취소할 수 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 주계약 제18조 제3항: 약관 미교부·미설명 시 계약 성립일부터 3개월 이내 취소 가능하다고 직접 답함.</div>
+<div class='gold'>보험계약자는 다음의 경우 계약이 성립한 날부터 3개월 이내 에 계약 을 취소 할 수 있습니
+다.
+① 보험계약의 청약시 약관 과 보험계약자 보관용 청약서 를 전달받지 못한 경우
+② 약관 의 중요한 내용 을 설명 받지 못한 경우</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 약관 요약서에서 약관·청약서 미전달, 중요한 내용 미설명 시 계약 성립일부터 3개월 이내 취소 가능하다고 명시.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q021</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g006</span></div>
+<div class='q'>개인정보를 다른 곳에 넘기는 데 동의했다가 마음이 바뀌어서 거둬 달라고 요청하면, 회사가 그 일을 끝내기까지 최대 얼마나 걸리나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>- 신한라이프는 동의철회 등의 청구를 받은 날부터 1개월 이내에 처리를 완료하고, 고객님에게 서면, 전
+자우편, 휴대전화, 문자메시지, 인터넷 홈페이지, 전화 등을 통해 고지합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 동의철회 청구를 받은 날부터 1개월 이내에 처리를 완료한다고 명시해 질문(최대 소요 기간)에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q023</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g007</span></div>
+<div class='q'>직업에 따라 정해진 가입 한도보다 더 크게 신청했는데 승낙 전에 사고가 났다면, 넘친 부분의 보험료는 어떻게 되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>⑤ 청약서에 피보험자의 직업 또는 직종별로 보험가입금액의 한도액이 명
+시되어 있음에도 그 한도액을 초과하여 청약을 하고 청약을 승낙하기
+전에 보험금 지급사유가 발생한 경우에는 그 초과 청약액에 대하여는
+보장을 하지 않습니다. 다만, 회사는 그 한도액을 초과하여 청약된 부분
+에 대한 보험료는 계약자에게 돌려드리며, 보험료를 받은 기간에 대한
+이자는 제16조(보험계약의 성립) 제4항을 준용합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 직업별 한도 초과 청약 후 승낙 전 사고 시 초과분은 보장하지 않고, 초과 청약 부분 보험료는 계약자에게 돌려주며 이자는 제16조 제4항을 준용한다고 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q025</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g008</span></div>
+<div class='q'>가입을 되돌린다고 신청하면 낸 보험료는 접수 후 며칠 안에 돌려받고, 늦어지면 이자는 어떤 기준인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>④ 계약자가 청약을 철회한 때에는 회사는 청약의 철회를 접수한 날부터
+3영업일 이내에 납입한 보험료를 돌려드리며, 보험료 반환이 늦어진 기
+간에 대하여는 이 계약의 보험계약대출이율을 연단위 복리로 계산한 금
+액을 더하여 지급합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 청약철회 시 접수일부터 3영업일 이내 보험료 반환, 지연 시 보험계약대출이율 연단위 복리 이자 가산을 모두 담고 있어 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q029</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g009</span></div>
+<div class='q'>돈 받을 사람을 다른 사람으로 바꾸려는데 보험사 허락이 있어야 하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>② 계약자는 보험수익자를 변경할 수 있으며 이 경우에는 회사의 승낙이
+필요하지 않습니다. 다만, 변경된 보험수익자가 회사에 권리를 대항하기
+위해서는 계약자가 보험수익자가 변경되었음을 회사에 통지하여야 합니
+다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 계약자가 보험수익자를 변경할 때 회사의 승낙이 필요하지 않다고 직접 명시하며, 대항을 위해 통지가 필요하다는 점까지 담고 있다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q030</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g010</span></div>
+<div class='q'>청구 서류를 내면 영업일 기준 며칠 만에 돈이 들어오며, 확인할 게 있을 때는 며칠로 늘어나나요?</div>
+<div class='reason'>사유: kept 3/3 golds (full)</div>
+<div class='gold'>① 회사는 제7조(보험금 등의 청구)에서 정한 서류를 접수한 때에는 접수
+증을 드리고 휴대전화 문자메시지 또는 전자우편 등으로도 송부하며,
+그 서류를 접수한 날부터 3영업일 이내에 보험금을 지급하거나 보험료
+의 납입을 면제합니다. 다만, 보험금 지급사유 또는 보험료 납입면제사
+유의 조사나 확인이 필요한 때에는 접수 후 10영업일 이내에 보험금을
+지급하거나 보험료의 납입을 면제합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 접수일부터 3영업일 이내 지급, 조사·확인 필요 시 10영업일 이내라고 명시한 약관 조항.</div>
+<div class='gold'>보험금 은 청구서류 접수일부터 3영업일 이내 에 지급하는 것이 원칙입니다.
+(단, 보험금 지급사유의 조사·확인이 필요한 경우 10영업일이 소요될 수 있습니다.)</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 청구서류 접수일부터 3영업일, 조사·확인 필요 시 10영업일 소요라고 직접 답함.</div>
+<div class='gold'>회사는 보험금을
+청구하신 날부터 3영업일 이내(단, 조사나 확인이 필요한 경우에는 10영업일 이내)에
+지급해드리고 부득이 지급이 어려운 경우에는 그 구체적인 사유에 대하여 알려드립니
+다.</div>
+<div class='gmeta'>gold 2 · <span class='v-full'>full</span> · kept · 청구일부터 3영업일 이내, 조사·확인 필요 시 10영업일 이내 지급이라고 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q032</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g011</span></div>
+<div class='q'>치석 제거 치료는 가입금액 대비 몇 %가 지급되고 한 해에 몇 번까지 인정되나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>치석제거 (스케일링) 치료보험금 보험기간 중 피보험자가 「치석제거(스 케일링)치료보장개시일 이후에 치주질 환(잇몸질환)치료를 위한 치석제거(스 케일링)를 진단확정 받고, 보험기간 중 의료기관 중 치과에서 국민건강보험법 에 정한 보험급여 또는 의료급여법에 서 정한 의료급여 항목에 해당하는 치 석제거(스케일링)치료」를 받았을 때(치 료 1회당, 연간 1회를 한도로 함) 보험가입금액의 0.1%</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 치석제거 치료보험금이 보험가입금액의 0.1%이며 치료 1회당 연간 1회 한도라고 명시되어 질문에 모두 답함.</div>
+<div class='gold'>치석제거 (스케일링) 치료보험금 보험기간 중 피보험자가 「치석제거(스케일링) 치료보장개시일 이후에 치주질환(잇몸질환)치 료를 위한 치석제거(스케일링)를 진단확정 받 고, 보험기간 중 의료기관 중 치과에서 국민 건강보험법에 정한 보험급여 또는 의료급여 법에서 정한 의료급여 항목에 해당하는 치석 제거(스케일링)치료」를 받았을 때(치료 1회당, 연간 1회를 한도로 함) 보험가입금액의 0.1%</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 동일한 조항으로, 가입금액의 0.1% 지급 및 연간 1회 한도를 명시해 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q044</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정신체부위·질병보장제한부 인수특약 · split: val · group: g012</span></div>
+<div class='q'>특정신체부위·질병보장제한부 인수특약에서 제한 부위의 병이 원인이 되어 다른 부위에 합병증이 생기면 보험금이 나오나요? 암이 다른 곳으로 퍼진 경우는요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='log'>rule2: gold 1 「1. 특정신체부위에 발생한 질병 또는 특정신체부위에 발…」 confidence 0.50 &lt; 0.7 while another gold &gt;= 0.7 → dropped</div>
+<div class='gold'>1. 제2항 제1호에서 지정한 특정신체부위에 발생한 질병의 합병증으로 인하
+여 특정신체부위 이외의 신체부위에 발생한 질병으로 “해당계약”에서 정
+한 “보험금 지급사유” 또는 “보험료 납입면제사유”가 발생한 경우(다만,
+전이는 합병증으로 보지 않습니다.)</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 제5항 제1호가 지정 특정신체부위 질병의 합병증으로 다른 부위에 생긴 질병은 보험금을 지급하되, 전이는 합병증으로 보지 않는다고 명시해 두 질문(합병증, 암 전이)에 모두 답한다.</div>
+<div class='gold off'>1. 특정신체부위에 발생한 질병 또는 특정신체부위에 발생한 질병의 전이로
+인하여 특정신체부위 이외의 신체부위에 발생한 질병</div><div class='gmeta'>규칙 단계에서 제외</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q046</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 보험금 대리청구 지정서비스특약Ⅱ · split: tune · group: g013</span></div>
+<div class='q'>보험금 대리청구 지정서비스특약Ⅱ에서 이름을 적는 방식과 적지 않는 방식의 지정 예시는 각각 무엇인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>대리청구인 지정 예시
+기명 대리청구인
+- 계약자가 기명하여 지정 : (예시) “김OO”
+무기명 대리청구인
+- 계약자가 특정인을 기명하지 않고 지정 : (예시) 가족관계등록부 상 배우자</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 보험금 대리청구 지정서비스특약Ⅱ 제4조에서 기명(계약자가 기명하여 지정, 예 &quot;김OO&quot;)과 무기명(특정인을 기명하지 않고 지정, 예 가족관계등록부 상 배우자) 지정 예시를 모두 담고 있어 질문에 직접 답합니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q047</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g014</span></div>
+<div class='q'>내가 아파서 보험금을 직접 청구 못 할 때를 대비해서 가족이 대신 청구하게 미리 정해 두는 특약은 무슨 취지인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>이 특약은 보험계약자(이하 “계약자”라 합니다)와 보험회사(이하 “회사”라 합니
+다) 사이에 보험금을 직접 청구할 수 없는 특별한 사정에 대비하여 보험금의 대
+리청구인을 지정하기 위하여 주된 보험계약(이하 “주계약”이라 합니다)에 부가하
+여 체결됩니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 이 특약이 보험금을 직접 청구할 수 없는 특별한 사정에 대비해 대리청구인을 지정하기 위한 것이라는 목적 조항으로, 질문의 취지에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q048</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g015</span></div>
+<div class='q'>가입 당시 나이 제한을 벗어났는데 보험사가 나이 착오를 알았을 땐 이미 해당 나이가 되어 있었다면 계약은 어떻게 되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>계약을 체결할 때 계약에서 정한 피보험자의 나이에 미달되었거나 초과되
+었을 경우(다만, 회사가 나이의 착오를 발견하였을 때 이미 계약나이에 도
+달한 경우에는 유효한 계약으로 봅니다)에는 이 계약을 무효로 하며</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 나이 착오를 회사가 발견했을 때 이미 계약나이에 도달했다면 유효한 계약으로 본다는 내용을 직접 담고 있어 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q049</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g016</span></div>
+<div class='q'>환자가 연명치료를 중단하기로 한 경우에도 끝까지 해줘야 하는 처치에는 어떤 것들이 있나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>② 연명의료중단등결정 이행 시 통증 완화를 위한 의료행위와 영양분 공급, 물 공급, 산
+소의 단순 공급은 시행하지 아니하거나 중단되어서는 아니 된다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 연명의료중단등결정 이행 시에도 통증 완화 의료행위, 영양분 공급, 물 공급, 산소의 단순 공급은 중단하지 않아야 한다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q061</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 표준하체인수특약 · split: val · group: g017</span></div>
+<div class='q'>표준하체인수특약에서 위험도가 높은 사람의 실제 나이보다 몇 살 많은 표준체로 보고 보험료를 받는 방식은 무엇이며 연증수란 무엇인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>3. 나이가산법
+할증위험률에 따른 보험료가 표준체 보험료와 가장 가까운 나이간의 차이
+를 연증수라 합니다. 즉, 어떤 위험도를 가진 피보험자의 위험지수가 실제
+N세 높은 나이의 표준체와 같은 위험률을 나타낸다고 인정할 때 N년증이
+라 칭하고 N세 높은 나이의 표준체 보험료를 받아들이는 방법입니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 나이가산법을 설명하며 연증수의 정의와 N세 높은 나이의 표준체 보험료를 받는 방식을 모두 담고 있어 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q066</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정신체부위·질병보장제한부 인수특약 · split: tune · group: g018</span></div>
+<div class='q'>특정신체부위·질병보장제한부 인수특약의 특정질병분류표에서 배꼽 부위 탈장의 분류코드는 무엇인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>탈장 (음낭수종 포함) K42 배꼽탈장</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 배꼽탈장의 분류코드가 K42임을 직접 보여주며, 해당 특약의 부표 항목입니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q067</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g019</span></div>
+<div class='q'>건강검진 없이 가입하는 방식에서 실제로 검진을 안 받은 채 사고가 났으면 보장이 안 되나요? 사고 종류에 따라 다른가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>3. 진단계약에서 보험금 지급사유가 발생할 때까지 진단을 받지 않은 경우. 다만, 진단계약에서 진단을 받지 않은 경우라도 재해로 보험금
+지급사유가 발생하는 경우에는 보장을 해드립니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 진단계약에서 진단을 받지 않은 채 보험금 지급사유가 발생하면 보장하지 않으나, 재해로 인한 경우에는 보장한다고 명시해 질문의 두 부분(미검진 시 보장 여부, 사고 종류별 차이)에 모두 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q072</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g020</span></div>
+<div class='q'>이가 오래 쓰다 보니 저절로 닳아서 받은 치료인데, 이런 경우에도 치료 보험금이 나오나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>6. 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른
+원인(치아 교모증, 치경부 마모증 등)인 경우</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 치아치료의 직접 원인이 교모증·치경부 마모증 등 질병/재해가 아닌 다른 원인이면 치료보험금을 지급하지 않는다고 명시해, 자연 마모로 받은 치료는 지급되지 않는다는 답이 된다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q073</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 표준하체인수특약 · split: tune · group: g021</span></div>
+<div class='q'>표준하체인수특약이 붙은 계약에서 바꿀 수 없는 계약 내용에는 어떤 것들이 있나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① “해당계약” 약관의 규정에도 불구하고 이 특약이 부가된 경우에는 다음에 정
+한 “해당계약”의 계약내용을 변경할 수 없습니다.
+1. 보험종목의 변경
+2. 보험기간 또는 보험료 납입기간의 변경
+3. 감액완납보험 또는 연장정기보험으로의 변경</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 표준하체인수특약 제6조 ①항으로, 보험종목 변경, 보험기간 또는 보험료 납입기간 변경, 감액완납보험·연장정기보험으로의 변경이 불가하다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q077</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 보철치료보장특약A10 · split: val · group: g022</span></div>
+<div class='q'>보철치료보장특약의 연간 한도표에서 틀니는 1년에 몇 회이고, 가입 2년 미만의 브릿지는 연 몇 개인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>가철성의치 (틀니) 연간 1회 연간 보장한도를 초과하여 치 료한 경우 보험금을 지급하지 않음
+고정성가공의치 (브릿지) 최초계약의 계약일부터 2년미만 연간 3개</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 틀니 연간 1회, 최초계약 2년 미만 브릿지 연간 3개를 모두 담고 있어 질문에 직접 답하며, 보철치료보장특약A10의 연간 한도표 조항입니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q079</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g023</span></div>
+<div class='q'>보험료가 밀리면 회사가 정하는 납입 독촉 유예기간은 최소 며칠이고, 1년 미만 보험은 며칠인가요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>계약자가 제2회 이후의 보험료를 납입기일까지 납입하지 않아 보험료
+납입이 연체 중인 경우에 회사는 14일(보험기간이 1년 미만인 경우에
+는 7일) 이상의 기간을 납입최고(독촉)기간[납입최고(독촉)기간의 마지
+막 날이 영업일이 아닌 때에는 최고(독촉)기간은 그 다음 영업일까지로
+합니다]으로 정하여</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 제2회 이후 보험료 연체 시 14일(1년 미만은 7일) 이상의 납입최고기간을 정한다고 명시해 질문의 두 값에 모두 답함.</div>
+<div class='gold'>- 납입최고(독촉)기간 : 14일 이상(보험기간 1년 미만인 경우 7일 이상)</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 납입최고(독촉)기간 14일 이상, 1년 미만은 7일 이상이라고 직접 명시함. 약관 요약서지만 질문에 완전히 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q084</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 보철치료보장특약A10 · split: tune · group: g024</span></div>
+<div class='q'>보철치료보장특약에서 틀니 치료비는 1년에 보철물 몇 개까지 받을 수 있나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>1. 특약보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인
+원인으로 보철치료보장개시일 이후에 영구치 발치를 진단확정 받고,
+특약보험기간 중 해당 영구치를 발치한 부위에 가철성의치(틀니) 치
+료」를 받았을 때 : 가철성의치(틀니)치료보험금(연간 보철물 1개 한
+도로 지급함)</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 보철치료보장특약A10 제3조에서 가철성의치(틀니) 치료보험금은 연간 보철물 1개 한도로 지급한다고 명시해 질문에 직접 답함.</div>
+<div class='gold'>가철성의치 (틀니)(Denture) 치료보험금 특약보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인으로 보 철치료보장개시일 이후에 영구치 발치를 진단확정 받고, 특약보험기간 중 해당 영 구치를 발치한 부위에 가철성의치(틀니) 치료」를 받았을 때 (연간 보철물 1개 한도로 지급함)</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 같은 특약의 보험금 지급기준표에서 틀니 치료보험금이 연간 보철물 1개 한도라고 명시해 답이 됨.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q087</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g025</span></div>
+<div class='q'>보험회사가 망해버리면 제 돈은 어떻게 되나요?</div>
+<div class='reason'>사유: kept 1/2 golds (full)</div>
+<div class='gold'>회사가 파산 등으로 인하여 보험금 등을 지급하지 못할 경우에는 예금보험
+공사가 예금자보호법에서 정하는 바에 따라 그 지급을 보장합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 회사가 파산 등으로 보험금을 지급하지 못할 경우 예금보험공사가 예금자보호법에 따라 지급을 보장한다고 직접 답한다.</div>
+<div class='gold off'>이 보험계약은 예금자보호법에 따라 해약환급금(또는 만기 시 보험금)에
+기타지급금을 합한 금액이 1인당 “ 1억원까지 ”(본 보험회사의 여타 보호상
+품과 합산) 보호됩니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-partial'>partial</span> · dropped · 예금자보호법에 따라 1인당 1억원까지 보호된다는 한도는 알려주지만, 파산 시 어떻게 되는지의 절차·주체(예금보험공사)는 담지 않았고 일부 상품 요약서 문구다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q088</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g026</span></div>
+<div class='q'>눈동자 운동장해를 평가하려면 병을 진단받거나 다친 뒤 최소 얼마가 지나야 하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>5) 안구(눈동자) 운동장해의 판정은 질병의 진단 또는 외상 후 1년 이상이 지난 뒤 그 장해 정도를
+평가한다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 안구(눈동자) 운동장해는 질병 진단 또는 외상 후 1년 이상 지난 뒤 평가한다고 명시해 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q090</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g027</span></div>
+<div class='q'>팔 관절 두 곳을 다쳤으면 장해 점수를 따로따로 더해 주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>1) 한 팔의 3대 관절 중 관절 하나에 기능장해가 생기고 다른 관절 하나에 기능장해가 발생한 경
+우 지급률은 각각 적용하여 합산한다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 한 팔의 3대 관절 중 두 관절에 각각 기능장해가 생긴 경우 지급률을 각각 적용해 합산한다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q095</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g028</span></div>
+<div class='q'>얼굴 흉터가 심해서 외모 장해 중 더 높은 단계로 인정받으면 지급률이 몇 퍼센트인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>1) 외모에 뚜렷한 추상(추한 모습)을 남긴 때 15
+2) 외모에 약간의 추상(추한 모습)을 남긴 때 5</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 외모 추상장해 분류표로, 뚜렷한 추상(더 높은 단계) 지급률 15%를 직접 제시한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q096</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정신체부위·질병보장제한부 인수특약 · split: val · group: g029</span></div>
+<div class='q'>특정신체부위·질병보장제한부 인수특약으로 보장을 막을 수 있는 대상은 어떤 근거가 있는 부위나 질병으로 한정되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>③ 제1항 및 제2항에 따라 보장이 제한되는 범위는 의학적으로 인과관계가 있
+다고 입증된 경우 혹은 경험통계적으로 인과관계가 유의성 있게 입증된 경우
+등 피보험자의 과거 병력(계약 전 알릴 의무 사항에 해당하는 질병)과 직접
+적으로 관련이 있는 신체부위 혹은 질병 등으로 제한하며, 이 특약을 부가할
+때에는 회사는 부담보 설정범위 및 사유를 계약자에게 설명하여 드립니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 보장 제한 범위가 의학적 인과관계 또는 경험통계적 유의성이 입증된, 과거 병력과 직접 관련된 신체부위·질병으로 한정된다고 명시해 질문의 핵심에 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q108</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g010</span></div>
+<div class='q'>보험금 청구서류표에서 사망으로 청구할 때 필요한 서류는 무엇이고 공통 항목은 무엇인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>구분 진단서 입⋅퇴원확인서 수술확인서 통원확인서 진단사실 확인서류 공통
+사망 ● (사망진단서) 청구서 신분증</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 청구서류표의 사망 행에서 사망진단서(진단서)와 공통 항목(청구서, 신분증)을 모두 담고 있어 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q110</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g030</span></div>
+<div class='q'>이를 뽑는 치료를 받았을 때 젖니와 어른 이는 각각 가입금액의 몇 퍼센트가 지급되나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>발치 치료보험금 보험기간 중 피보험자가 「치아관련 질 병 또는 재해를 직접적인 원인으로 발 치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기간 중 해당 치아 에 대하여 발치치료」를 받았을 때(치료 치아 1개당) 구 분 지급금액 유 치 보험가입금액의 0.2% 영구치 보험가입금액의 1%</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 발치치료 시 유치 가입금액의 0.2%, 영구치 1%를 명시해 질문에 직접 답함.</div>
+<div class='gold'>발치 치료보험금 보험기간 중 피보험자가 「치아관련 질병 또 는 재해를 직접적인 원인으로 발치치료보장 개시일 이후에 발치치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 발치치료」를 받았을 때(치료치아 1개당) 구 분 지급금액 유 치 보험가입금액의 0.2% 영구치 보험가입금액의 1%</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 발치치료 시 유치 0.2%, 영구치 1%로 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q111</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g031</span></div>
+<div class='q'>얼굴에 생긴 흉터가 어느 정도 길이나 크기여야 외모에 &#x27;뚜렷한&#x27; 흉터가 남은 것으로 보나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>다. 뚜렷한 추상(추한 모습)
+1) 얼굴
+가) 손바닥 크기 1/2 이상의 추상(추한 모습)
+나) 길이 10cm 이상의 추상 반흔(추한 모습의 흉터)
+다) 지름 5cm 이상의 조직함몰
+라) 코의 1/2 이상 결손</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · &#x27;뚜렷한 추상&#x27; 항목의 얼굴 기준(손바닥 1/2 이상, 길이 10cm 이상 흉터, 지름 5cm 이상 조직함몰, 코 1/2 이상 결손)을 직접 제시해 질문에 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q112</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g032</span></div>
+<div class='q'>대체휴일로 정한 날이 하필 토요일이면 그럼 언제 쉬어요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>③ 제1항 및 제2항에 따른 대체공휴일이 토요일인 경우에는 그 다음의 첫 번째 비공휴
+일을 대체공휴일로 한다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 대체공휴일이 토요일이면 그 다음 첫 번째 비공휴일을 대체공휴일로 한다는 내용으로 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q114</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g033</span></div>
+<div class='q'>중간에 해약하면 낸 돈이 그대로 안 돌아올 수도 있다던데 왜 그런 거예요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>- 해약환급금은 이미 납입한 보험료보다 적거나 없을 수 있습니다.
+- 납입한 보험료 중 위험보장을 위한 보험료, 계약체결비용 및 계약관리비용을 차감한 후 운용․적립되기 때문입니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 해약환급금이 납입 보험료보다 적거나 없을 수 있고, 그 이유(위험보장 보험료·계약체결비용·계약관리비용 차감 후 적립)를 직접 설명해 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q116</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g034</span></div>
+<div class='q'>은행에서 보험료를 냈는데 따로 영수증을 못 받았어요. 어떻게 하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 계약자는 제2회 이후의 보험료를 납입기일까지 납입하여야 하며, 회사
+는 계약자가 보험료를 납입한 경우에는 영수증을 발행하여 드립니다.
+다만, 금융회사(우체국 포함)를 통하여 보험료를 납입한 경우에는 그 금
+융회사 발행 증빙서류를 영수증으로 대신합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 금융회사를 통해 보험료를 납입한 경우 그 금융회사 발행 증빙서류가 영수증을 대신한다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q117</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g035</span></div>
+<div class='q'>등뼈 압박골절로 척추뼈 한 개가 60% 이상 눌린 경우, 이를 어떤 등급의 척추 기형으로 보나요? 여러 개 합산 기준도 알려주세요.</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>나) 척추체(척추뼈 몸통) 한 개의 압박률이 60%이상인 경우 또는 한 운동단위 내에 두 개 이상
+척추체(척추뼈 몸통)의 압박골절로 각 척추체(척추뼈 몸통)의 압박률의 합이 90% 이상일 때</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · The gold states that a single vertebral body compression rate of 60% or more, or a sum of 90% or more across two or more vertebrae in one motion unit, counts as the &#x27;severe deformity&#x27; criterion, which covers both the single-vertebra and the combined-compression criteria. The grade label sits in the preceding heading text, which the gold omits, but the chunk context shows it is the 심한 기형 definition.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q119</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 신한단체취급보험료할인특약Ⅱ · split: val · group: g036</span></div>
+<div class='q'>신한단체취급보험료할인특약Ⅱ에서 피보험자가 19세 미만이면 본인이 단체 소속이 아니어도 할인을 받을 수 있는 조건은 무엇인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>② 제1항 제2호에도 불구하고 주계약의 피보험자가 만 19세 미만인 계약인 경
+우에는 피보험자가 대상단체 구성원이 아닐지라도 보험계약자(이하 “계약자”
+라 합니다)가 대상단체 구성원이고, 제1항에 관한 사항에서 해당조건 부합시
+할인을 적용받을 수 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 피보험자가 만 19세 미만이면 대상단체 구성원이 아니어도 계약자가 대상단체 구성원이고 제1항의 해당조건에 부합할 때 할인을 적용받는다고 직접 명시하여 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q124</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g037</span></div>
+<div class='q'>이사하고 나서 연락처 바꾼 걸 말 안 했는데, 보험사가 예전 주소로 편지 보내면 제가 받은 걸로 되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>② 제1항에서 정한대로 계약자 또는 보험수익자가 변경 내용을 알리지 않
+은 경우에는 계약자 또는 보험수익자가 회사에 알린 최종의 주소 또는
+연락처로 등기우편 등 우편물에 대한 기록이 남는 방법으로 회사가 알
+린 사항은 일반적으로 도달에 필요한 시일이 지난 때에 계약자 또는 보
+험수익자에게 도달된 것으로 봅니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 주소·연락처 변경을 알리지 않은 경우 최종 알린 주소로 등기우편 등으로 보낸 통지는 일반적 도달 기간 경과 시 도달된 것으로 본다고 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q126</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g006</span></div>
+<div class='q'>처음 거래를 튼 직후에는 개인정보 제공 동의를 거두는 신청을 한동안 못 한다던데, 그 기간이 얼마인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>- 고객님께서는 신용도 등을 평가하기 위한 목적 외의 목적으로 행한 개인신용정보 제공 동의를 철회할
+수 있습니다. 다만, 동의를 철회할 경우, 계약유지관리, 업무위탁 및 원활한 상담 등의 용역을 제공받지
+않을것임을 명확히 밝혀야 합니다.(신규거래 고객의 경우 계약체결일로부터 3개월간은 신청할 수 없으
+며, 마케팅 동의 철회는 가능)</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 신규거래 고객은 계약체결일로부터 3개월간 개인신용정보 제공 동의 철회를 신청할 수 없다고 명시해 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q134</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g038</span></div>
+<div class='q'>가족이 안 와도 간호사가 알아서 다 돌봐주는 입원 서비스는 법에서 어떻게 정의하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 간호ㆍ간병통합서비스란 보건복지부령으로 정하는 입원 환자를 대상으로 보호자 등이
+상주하지 아니하고 간호사, 간호조무사 및 그 밖에 간병지원인력(이하 이 조에서 &quot;간호
+ㆍ간병통합서비스 제공인력&quot;이라 한다)에 의하여 포괄적으로 제공되는 입원서비스를 말
+한다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 의료법 제4조의2 제1항이 간호·간병통합서비스를 보호자 상주 없이 간호사 등이 포괄적으로 제공하는 입원서비스로 정의해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q138</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g039</span></div>
+<div class='q'>이 보험은 몇 년 뒤 다시 이어갈 때 내는 돈이 지금과 달라질 수 있나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>⑥ 갱신계약의 보험료, 계약자적립액 및 해약환급금은 갱신시점의 나이 및
+보험료 산출에 관한 기초율을 적용하여 계산하므로 변동될 수 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 갱신계약의 보험료가 갱신시점의 나이와 기초율을 적용해 변동될 수 있다고 직접 명시함.</div>
+<div class='gold'>이 보험은 갱신 시 보험료가 변동 되는 갱신형 계약입니다.
+갱신형 계약은 갱신할 때 마다 연령의 증가, 위험률 변동 등으로 보험료가 인상 될
+수 있으니 주의 하시기 바랍니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 갱신형 계약으로 갱신 시 연령 증가, 위험률 변동 등으로 보험료가 인상될 수 있음을 직접 밝힘.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q139</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g040</span></div>
+<div class='q'>약관 문장이 헷갈려서 해석이 갈릴 땐 누구 쪽으로 봐주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>② 회사는 약관의 뜻이 명백하지 않은 경우에는 계약자에게 유리하게 해석
+합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 약관의 뜻이 명백하지 않으면 계약자에게 유리하게 해석한다고 직접 명시해 질문의 답이 됨.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q143</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g041</span></div>
+<div class='q'>청력을 한 쪽 완전히 잃었다고 하려면 평균순음역치가 몇 dB 이상이어야 하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>2) ‘한 귀의 청력을 완전히 잃었을 때’라 함은 순음청력검사 결과 평균순음역치가 90dB이상인 경
+우를 말한다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 한 귀의 청력을 완전히 잃었을 때는 평균순음역치가 90dB 이상인 경우라고 명시하여 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q147</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g011</span></div>
+<div class='q'>주계약 약관 기준으로 입 전체 방사선 촬영 보험금은 어떤 경우에 얼마나 자주 받을 수 있나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>6. 보험기간 중 피보험자가 「파노라마촬영보장개시일 이후에 파노라마
+촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규
+정(&lt;별첨1&gt; 참조)한 의료기관 중 치과에서 국민건강보험법에 정한
+보험급여 또는 의료급여법에 정한 의료급여 항목에 해당하는 파노라
+마 촬영」을 받았을 때 : 파노라마 촬영보험금 (연간 1회 한도)</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 주계약 제3조 6호로, 치과에서 건강보험/의료급여 항목 파노라마 촬영을 받았을 때 지급하며 연간 1회 한도임을 명시해 어떤 경우·얼마나 자주를 모두 답함.</div>
+<div class='gold'>파노라마 촬영보험금 보험기간 중 피보험자가 「파노라마촬 영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의료급여법에서 정한 의료급여 항목에 해당하는 파노라마 촬영」을 받았을 때(촬영 1회당, 연간 1 회를 한도로 함) 보험가입금액의 0.05%</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 주계약 약관 요약서에서 지급 조건(치과, 보험급여 항목 파노라마 촬영)과 연간 1회 한도, 지급금액까지 담아 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q149</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g042</span></div>
+<div class='q'>정부가 재난 복구비를 대줄 때 대피명령을 어기고 입은 피해도 지원되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 국가는 다음 각 호의 어느 하나에 해당하는 재난의 원활한 복구를 위하여 필요하면 대
+통령령으로 정하는 바에 따라 그 비용(제65조제1항에 따른 보상금을 포함한다)의 전부
+또는 일부를 국고에서 부담하거나 지방자치단체, 그 밖의 재난관리책임자에게 보조할
+수 있다. 다만, 제39조제1항(제46조제1항에 따라 시ㆍ도지사가 하는 경우를 포함한다)
+또는 제40조제1항의 대피명령을 방해하거나 위반하여 발생한 피해에 대하여는 그러하
+지 아니하다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 재난 및 안전관리 기본법 제66조 제1항으로, 국고 부담·보조가 가능하나 대피명령을 방해하거나 위반하여 발생한 피해는 제외된다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q150</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g010</span></div>
+<div class='q'>보험금 청구를 했는데 돈을 못 주겠다고 하면 회사가 왜 그런지도 알려주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>회사는 보험금을
+청구하신 날부터 3영업일 이내(단, 조사나 확인이 필요한 경우에는 10영업일 이내)에
+지급해드리고 부득이 지급이 어려운 경우에는 그 구체적인 사유에 대하여 알려드립니
+다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 보험금 지급이 어려운 경우 구체적인 사유를 알려준다고 명시하여 질문의 핵심에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q156</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g010</span></div>
+<div class='q'>서류 다 내고 나면 보험금은 보통 며칠 만에 들어오고, 확인할 게 있으면 얼마나 더 걸려요?</div>
+<div class='reason'>사유: kept 3/3 golds (full)</div>
+<div class='gold'>그 서류를 접수한 날부터 3영업일 이내에 보험금을 지급하거나 보험료
+의 납입을 면제합니다. 다만, 보험금 지급사유 또는 보험료 납입면제사
+유의 조사나 확인이 필요한 때에는 접수 후 10영업일 이내에 보험금을
+지급하거나 보험료의 납입을 면제합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 주계약 약관 조항으로 접수일부터 3영업일 이내 지급, 조사·확인 필요 시 10영업일 이내 지급을 모두 명시한다.</div>
+<div class='gold'>보험금 은 청구서류 접수일부터 3영업일 이내 에 지급하는 것이 원칙입니다.
+(단, 보험금 지급사유의 조사·확인이 필요한 경우 10영업일이 소요될 수 있습니다.)</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 약관 요약서에서 3영업일 원칙과 조사·확인 시 10영업일을 모두 밝혀 질문에 답한다.</div>
+<div class='gold'>회사는 보험금을
+청구하신 날부터 3영업일 이내(단, 조사나 확인이 필요한 경우에는 10영업일 이내)에
+지급해드리고 부득이 지급이 어려운 경우에는 그 구체적인 사유에 대하여 알려드립니
+다.</div>
+<div class='gmeta'>gold 2 · <span class='v-full'>full</span> · kept · 안내문으로 3영업일 이내, 조사·확인 필요 시 10영업일 이내 지급을 설명해 질문에 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q160</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정신체부위·질병보장제한부 인수특약 · split: val · group: g043</span></div>
+<div class='q'>특정신체부위·질병보장제한부 인수특약에서 제한 유형이 1종인 경우와 2종인 경우 각각 어떤 조건이 붙나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 주계약에 이 특약을 부가할 때 피보험자의 건강상태에 따라서 1종(특정신체
+부위 보장제한형)의 경우에는 제2항 제1호의 조건을 부가하며, 2종(특정신체
+부위 및 특정질병 보장제한형)의 경우에는 제2항 제1호 또는 제2호의 조건
+을 부가합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 제3조 제1항이 1종은 제2항 제1호(특정신체부위 조건)만, 2종은 제1호 또는 제2호(특정신체부위 또는 특정질병 조건)를 부가한다고 직접 밝혀 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q161</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g044</span></div>
+<div class='q'>누가 실종돼서 법원에서 선고가 나면 언제 돌아가신 걸로 계산해요? 홍수 같은 재난이면요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>1. 실종선고를 받은 경우 : 법원에서 인정한 실종기간이 끝나는 때에
+사망한 것으로 봅니다.
+2. 관공서에서 수해, 화재나 그 밖의 재난을 조사하고 사망한 것으로
+통보하는 경우 : 가족관계등록부에 기재된 사망연월일을 기준으로
+합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 실종선고 시 실종기간이 끝나는 때, 수해·화재 등 재난은 가족관계등록부상 사망연월일 기준이라고 두 경우 모두 명시해 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q162</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g023</span></div>
+<div class='q'>보험료를 계속 안 내면 회사가 먼저 뭐라고 알려주고, 언제 계약이 끝나요?</div>
+<div class='reason'>사유: kept 2/2 golds (partial_sufficient)</div>
+<div class='gold'>2. 납입최고(독촉)기간이 끝나는 날까지 보험료를 납입하지 않을 경우
+납입최고(독촉)기간이 끝나는 날의 다음 날에 계약이 해지된다는 내
+용(이 경우 계약이 해지되는 때에는 즉시 해약환급금에서 보험계약
+대출의 원금과 이자가 차감된다는 내용을 포함합니다)</div>
+<div class='gmeta'>gold 0 · <span class='v-partial'>partial</span> · kept · 계약이 납입최고기간 종료일 다음 날 해지된다는 내용만 담아 &#x27;언제 끝나는지&#x27;에는 답하지만, 회사가 먼저 어떻게 알려주는지는 빠져 있습니다.</div>
+<div class='gold'>① 계약자가 제2회 이후의 보험료를 납입기일까지 납입하지 않아 보험료
+납입이 연체 중인 경우에 회사는 14일(보험기간이 1년 미만인 경우에
+는 7일) 이상의 기간을 납입최고(독촉)기간[납입최고(독촉)기간의 마지
+막 날이 영업일이 아닌 때에는 최고(독촉)기간은 그 다음 영업일까지로
+합니다]으로 정하여 아래 사항에 대하여 계약자(보험수익자와 계약자가
+다른 경우 보험수익자를 포함합니다)에게 서면(등기우편 등), 전화(음성
+녹음) 또는 전자문서 등으로 알려드립니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-partial'>partial</span> · kept · 회사가 14일 이상의 납입최고기간을 정해 서면·전화·전자문서로 알려준다는 내용은 있지만, 계약이 언제 해지되는지는 없습니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q163</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 장애인전용보험전환특약 · split: tune · group: g045</span></div>
+<div class='q'>장애인전용보험전환특약을 신청하려는데 피보험자는 비장애인이고 수익자 두 명 중 한 명만 장애인이면 이 특약을 적용받을 수 있나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 전환대상계약의 피보험자 1인은 비장애인이고 보험수익자 2인 중 한명은 비장애인,
+한명은 장애인인 경우 모든 보험수익자가 장애인이 아니므로 이 특약을 적용할 수
+없습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 피보험자가 비장애인이고 수익자 2인 중 1인만 장애인이면 모든 수익자가 장애인이 아니므로 이 특약을 적용할 수 없다고 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q168</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g046</span></div>
+<div class='q'>보험금 받을 사람을 따로 안 적어 놨는데 가입자가 숨지면 누가 받아요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>이 계약에서 계약자가 보험수익자를 지정하지 않은 때에는 보험수익자를
+피보험자로 하며, 피보험자 사망시는 피보험자의 법정상속인으로 합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 수익자를 지정하지 않으면 피보험자, 피보험자 사망 시에는 법정상속인이 받는다고 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q170</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g047</span></div>
+<div class='q'>보험 든 사람이 세상을 떠나면 계약은 어떻게 되나요?</div>
+<div class='reason'>사유: kept 2/3 golds (full)</div>
+<div class='gold'>② 제1항 제1호의 경우에는 “보험료 및 해약환급금 산출방법서”(이하 “산
+출방법서”라 합니다)에서 정하는 바에 따라 회사가 적립한 사망당시의
+계약자적립액을 계약자에게 지급하며, 이 계약은 그때부터 효력이 없습
+니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 피보험자 사망 시 계약자적립액을 계약자에게 지급하고 계약이 효력을 잃는다고 명시해 질문에 답함.</div>
+<div class='gold'>주) 1. 보험기간 중 피보험자가 사망하였을 경우에는 사망당시의 계약자적립액을 계약자에게 지
+급하고 이 계약은 그때부터 효력이 없습니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 보험기간 중 피보험자 사망 시 계약자적립액 지급 및 계약 효력 상실을 직접 설명함.</div>
+<div class='gold off'>① 다음 중 한가지에 해당하는 경우에는 이 계약은 그때부터 효력이 없습
+니다.
+1. 보험기간 중 피보험자가 사망한 경우</div>
+<div class='gmeta'>gold 2 · <span class='v-partial'>partial</span> · dropped · 사망 시 계약이 효력을 잃는다는 점만 담고 적립액 지급 내용은 없음.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q174</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g048</span></div>
+<div class='q'>설계사가 병력을 말할 기회를 안 주거나 거짓으로 쓰라고 권했는데, 어차피 사실대로 안 썼을 사람이라면 해지될 수 있나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>5. 보험설계사 등이 계약자 또는 피보험자에게 고지할 기회를 주지 않
+았거나 계약자 또는 피보험자가 사실대로 고지하는 것을 방해한 경
+우, 계약자 또는 피보험자에게 사실대로 고지하지 않게 하였거나 부
+실한 고지를 권유했을 때. 다만, 보험설계사 등의 행위가 없었다 하
+더라도 계약자 또는 피보험자가 사실대로 고지하지 않거나 부실한
+고지를 했다고 인정되는 경우에는 계약을 해지하거나 보장을 제한할
+수 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 설계사가 고지 기회를 주지 않거나 부실고지를 권유한 경우를 다루고, 단서로 설계사 행위가 없었어도 사실대로 고지하지 않았을 것으로 인정되면 해지·보장 제한이 가능하다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q177</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g049</span></div>
+<div class='q'>후각을 완전히 잃은 경우와 코로 숨을 못 쉬는 경우 중 어느 쪽의 장해지급률이 더 높고 각각 몇 퍼센트인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>1) 코의 호흡기능을 완전히 잃었을 때 15
+2) 코의 후각기능을 완전히 잃었을 때 5</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 호흡기능 상실 15%, 후각기능 상실 5%를 모두 담고 있어 호흡기능 쪽이 더 높다는 비교와 각각의 지급률에 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q180</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 보험금 대리청구 지정서비스특약Ⅱ · split: val · group: g050</span></div>
+<div class='q'>보험금 대리청구 지정서비스특약Ⅱ에서 대리인의 이름을 직접 적어 정할 때 최대 몇 명까지 가능하고, 두 명이면 무엇을 더 정해야 하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>1. 제2항에서 정한 대리청구인 지정 가능 범위에 해당하는 자 중에서 대리청
+구인(2인 이내에서 지정하되, 2인 지정시 대표대리인을 지정)을 기명하여
+지정할 수 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 기명 지정 시 대리청구인은 2인 이내이며 2인을 지정하면 대표대리인을 지정해야 한다고 명시해 질문의 두 부분에 모두 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q181</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g051</span></div>
+<div class='q'>아주 위험한 법정 전염병에 걸리면 질병인데도 사고처럼 보장해 주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='log'>rule2: gold 1 「3. 위 “1. 보장대상이 되는 재해”의 ②에 해당하는…」 confidence 0.60 &lt; 0.7 while another gold &gt;= 0.7 → dropped</div>
+<div class='gold'>다음 각 호에 해당하는 재해는 이 보험의 약관에 따라 보험금을 지급합니다.
+① 한국표준질병․사인분류상의(S00 ∼ Y84)에 해당하는 우발적인 외래의 사고
+② 감염병의 예방 및 관리에 관한 법률 제2조 제2호에서 규정한 제1급감염병</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 재해분류표의 보장대상 재해로 제1급감염병을 명시해, 아주 위험한 법정 전염병도 사고(재해)처럼 보험금을 지급함을 직접 답한다.</div>
+<div class='gold off'>3. 위 “1. 보장대상이 되는 재해”의 ②에 해당하는 감염병은 “2. 보험금을 지급하지 않는 재해”
+의 ⑥에 해당하더라도 보장대상에서 제외하지 않습니다.</div><div class='gmeta'>규칙 단계에서 제외</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q182</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g020</span></div>
+<div class='q'>예뻐지려고 이를 하얗게 덧씌우거나 잇몸 모양을 다듬는 시술을 받아도 보장받을 수 있습니까?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>7. 라미네이트, 잇몸성형 등 미용 상의 치료나 치아교정을 목적으로 치
+료하는 경우</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 라미네이트, 잇몸성형 등 미용 목적 치료는 치아치료보험금을 지급하지 않는다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q184</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g052</span></div>
+<div class='q'>청약서에 건강 상태를 사실대로 안 적으면 어떤 불이익이 있고 돌려받는 돈은 어떻게 되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='log'>rule2: gold 1 「③ 제1항에 따라 계약을 해지하였을 때에는 제33조(해…」 confidence 0.60 &lt; 0.7 while another gold &gt;= 0.7 → dropped</div>
+<div class='gold'>청약서상 피보험자 건강상태, 직업, 운전여부 등을 물어보는 질문란에 대하여 사실대
+로 기재해주셔야 합니다. 계약 전 알릴 의무를 지키지 않으면 보험금이 지급되지 않
+을 수 있고, 또한 계약이 해지될 수 있습니다. 이 경우 회사는 납입한 보험료가 아닌
+해약환급금을 지급하게 되어 고객님에게 금전적 손실이 발생할 수도 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 청약서에 사실대로 기재하지 않으면 보험금 미지급·계약 해지 가능하며, 납입 보험료가 아닌 해약환급금을 지급한다는 불이익과 환급금 처리를 모두 담고 있음.</div>
+<div class='gold off'>③ 제1항에 따라 계약을 해지하였을 때에는 제33조(해약환급금) 제1항에
+따른 해약환급금을 지급하며, 보장을 제한하였을 때에는 보험료, 보험가
+입금액 등이 조정될 수 있습니다.</div><div class='gmeta'>규칙 단계에서 제외</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q187</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g053</span></div>
+<div class='q'>종합병원이 아닌 병원이 응급의료시설을 차리려면 어디에 신고해야 하고 신고 의무가 면제되는 곳은 어디인가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 이 법에 따른 응급의료기관으로 지정받지 아니한 의료기관이 응급의료시설을 설치·운
+영하려면 보건복지부령으로 정하는 시설·인력 등을 갖추어 시장·군수·구청장에게 신고
+하여야 한다. 다만, 종합병원의 경우에는 그러하지 아니하다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 응급의료법 제35조의2 제1항이 시장·군수·구청장에게 신고해야 하며 종합병원은 신고 면제임을 모두 명시해 질문에 완전히 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q189</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정임플란트치조골이식술치료보장특약A10 · split: val · group: g002</span></div>
+<div class='q'>특정임플란트치조골이식술치료보장특약에서 뼈이식 관련 시술을 받았더라도 실제로 이식재료로 잇몸뼈를 채워 넣는 과정이 없었다면 치료로 인정되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>4. 제1호에서 제3호의 치료를 받았으나 이식재료(‘자가골’, ‘동종골’, ‘이
+종골’, ‘합성골’ 등)를 이용한 치조골(잇몸뼈)를 이식하는 시술이 동
+반되지 않는 경우는 제외합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 해당 특약에서 골이식 관련 시술을 받았어도 이식재료로 치조골을 이식하는 시술이 동반되지 않으면 제외된다고 직접 명시하여 질문에 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q192</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특정신체부위·질병보장제한부 인수특약 · split: tune · group: g054</span></div>
+<div class='q'>특정신체부위·질병보장제한부 인수특약은 어떤 사정이 있을 때 무엇을 위해 주계약이나 다른 특약에 붙여 가입하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>사이에 피보험자의 건강상태가 회사가 정한 기준에 적합하지 않은 경우에
+특정 신체부위 또는 질병을 보장하지 않는 조건으로 보험이 가입될 수 있도록
+주된 보험계약(이하 “주계약”이라 합니다) 또는 특약에 부가하여 체결됩니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 피보험자의 건강상태가 회사 기준에 적합하지 않을 때, 특정 신체부위·질병을 보장하지 않는 조건으로 가입할 수 있도록 주계약 또는 특약에 부가한다는 목적을 모두 담고 있다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q195</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g055</span></div>
+<div class='q'>치료비를 부풀려 서류를 고쳐 청구했는데 이미 실제로 받을 수 있는 금액이 있었다면 그 부분은 어떻게 되나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>2. 계약자, 피보험자 또는 보험수익자가 보험금 청구에 관한 서류에 고
+의로 사실과 다른 것을 기재하였거나 그 서류 또는 증거를 위조 또
+는 변조한 경우. 다만, 이미 보험금 지급사유가 발생한 경우에는 해
+당 보험금을 지급합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 서류 위조·변조 시 해지 가능하나, 이미 보험금 지급사유가 발생한 경우 해당 보험금은 지급한다는 단서가 질문의 답을 직접 담고 있음.</div>
+<div class='gold'>입원특약에 가입한 피보험자가 20일간 입원하였음에도 불구하고 입원확인서를 변조
+하여 입원일수 30일에 해당하는 보험금을 청구한 경우, 회사는 그 사실을 안 날부
+터 1개월 이내에 계약을 해지할 수 있습니다. 다만, 이 경우에도 회사는 입원일수
+20일에 해당하는 보험금을 지급합니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 입원일수를 부풀려 청구한 사례에서 실제 입원일수 20일분 보험금은 지급한다고 명시해 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q198</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g056</span></div>
+<div class='q'>보험 광고 책자에서 본 내용이랑 실제 약관이 다르면 누구 말이 맞는 건가요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>③ 보험설계사 등이 모집과정에서 사용한 회사 제작의 보험안내자료(계약
+의 청약을 권유하기 위해 만든 자료 등을 말합니다) 내용이 이 약관의
+내용과 다른 경우에는 계약자에게 유리한 내용으로 계약이 성립된 것으
+로 봅니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 보험안내자료 내용이 약관과 다르면 계약자에게 유리한 내용으로 계약이 성립된 것으로 본다고 직접 답하고 있습니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q200</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g010</span></div>
+<div class='q'>청구서류를 내면 원칙적으로 영업일 기준 며칠 안에 보험금을 받고, 확인 조사가 필요하면 최대 며칠 걸리나요?</div>
+<div class='reason'>사유: kept 3/3 golds (full)</div>
+<div class='gold'>① 회사는 제7조(보험금 등의 청구)에서 정한 서류를 접수한 때에는 접수
+증을 드리고 휴대전화 문자메시지 또는 전자우편 등으로도 송부하며,
+그 서류를 접수한 날부터 3영업일 이내에 보험금을 지급하거나 보험료
+의 납입을 면제합니다. 다만, 보험금 지급사유 또는 보험료 납입면제사
+유의 조사나 확인이 필요한 때에는 접수 후 10영업일 이내에 보험금을
+지급하거나 보험료의 납입을 면제합니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 제8조 제1항이 3영업일 이내 지급 원칙과 조사·확인 필요 시 10영업일 이내를 모두 명시한다.</div>
+<div class='gold'>보험금 은 청구서류 접수일부터 3영업일 이내 에 지급하는 것이 원칙입니다.
+(단, 보험금 지급사유의 조사·확인이 필요한 경우 10영업일이 소요될 수 있습니다.)</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 약관 요약서에서 3영업일 이내 지급 원칙, 조사·확인 필요 시 10영업일을 모두 밝혀 질문에 답한다.</div>
+<div class='gold'>회사는 보험금을
+청구하신 날부터 3영업일 이내(단, 조사나 확인이 필요한 경우에는 10영업일 이내)에
+지급해드리고 부득이 지급이 어려운 경우에는 그 구체적인 사유에 대하여 알려드립
+니다.</div>
+<div class='gmeta'>gold 2 · <span class='v-full'>full</span> · kept · 3영업일 이내, 조사나 확인이 필요하면 10영업일 이내라고 명시해 답이 된다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q202</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g057</span></div>
+<div class='q'>청약하고 첫 보험료를 낸 뒤 보험사가 답을 안 주면 며칠 후에 승낙된 것으로 보나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>③ 회사는 계약의 청약을 받고 제1회 보험료를 받은 경우에 건강진단을
+받지 않는 계약은 청약일, 진단계약은 진단일(재진단의 경우에는 최종
+진단일)부터 30일 이내에 승낙 또는 거절하여야 하며, 승낙한 때에는
+보험증권을 드립니다. 그러나 30일 이내에 승낙 또는 거절의 통지가 없
+으면 승낙된 것으로 봅니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 제16조 ③항이 청약+제1회 보험료 수령 후 30일 이내 승낙/거절 통지가 없으면 승낙된 것으로 본다고 명시함.</div>
+<div class='gold'>회
+사는 청약을 받고 제1회 보험료를 받은 경우에 건강진단을 받지 않는 계약은 청약일,
+건강진단을 받는 계약은 진단일(재진단의 경우 최종진단일)부터 30일 이내에 승낙여부
+를 결정하게 되며, 30일 이내에 승낙 또는 거절의 통지가 없으면 승낙한 것으로 인정됩
+니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 가입 안내문이지만 제16조 내용을 요약하여 30일 이내 통지가 없으면 승낙한 것으로 인정된다고 답을 담고 있음.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q205</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g041</span></div>
+<div class='q'>청력 장해에서 한쪽 귀의 청력만 완전히 상실한 경우의 지급률은 몇 퍼센트로 정해져 있나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>3) 한 귀의 청력을 완전히 잃었을 때 25</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 장해분류표 귀의 장해에서 &#x27;한 귀의 청력을 완전히 잃었을 때&#x27; 지급률 25(%)를 직접 명시하여 질문에 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q220</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 신한단체취급보험료할인특약Ⅱ · split: tune · group: g058</span></div>
+<div class='q'>신한단체취급보험료할인특약Ⅱ에서 첫 번째 종류로 분류되는 단체는 어떤 곳을 가리키나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>- 가. 제1종 단체 : 동일한 회사, 사업장, 관공서, 국영기업체, 조합 등 5인 이상의 근로자를 고용하고 있는 단체. 다만, 사업장, 직제, 직종 등으 로 구분되어 있는 경우의 단체소속 여부는 관련법규 등에서 정하는 바 를 따릅니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 제1종 단체를 &#x27;동일한 회사, 사업장, 관공서, 국영기업체, 조합 등 5인 이상의 근로자를 고용하고 있는 단체&#x27;로 정의해 질문에 직접 답하며, 해당 특약 조항이다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q222</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g059</span></div>
+<div class='q'>미납으로 해지된 특약을 다시 살리려면 해지된 날로부터 몇 년 안에 신청해야 하나요?</div>
+<div class='reason'>사유: kept 2/2 golds (full)</div>
+<div class='gold'>제27조[보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지]
+에 따라 계약이 해지되었으나 해약환급금을 받지 않은 경우(보험계약대
+출 등에 따라 해약환급금이 차감되었으나 받지 않은 경우 또는 해약환
+급금이 없는 경우를 포함합니다) 계약자는 해지된 날부터 3년 이내에
+회사가 정한 절차에 따라 계약의 부활(효력회복)을 청약할 수 있습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 주계약 제28조에서 해지된 날부터 3년 이내에 부활(효력회복)을 청약할 수 있다고 명시합니다.</div>
+<div class='gold'>보험료 납입연체로 보험계약이 해지되었으나 해약환급금을 받지 않은 경우 보험계약자는
+해지된 날부터 3년 이내 에 회사가 정한 절차에 따라 보험계약의 부활(효력회복)을 청약 할
+수 있습니다.</div>
+<div class='gmeta'>gold 1 · <span class='v-full'>full</span> · kept · 약관 요약서에서 해지된 날부터 3년 이내 부활 청약이 가능하다고 직접 밝혀 질문에 답합니다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q223</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 장애인전용보험전환특약 · split: val · group: g060</span></div>
+<div class='q'>장애인전용보험전환특약으로 전환한 해에 조건을 못 채우게 되거나 전환을 해지하면 그 해 보험료는 영수증에 어떻게 표시되나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>④ 제3항에도 불구하고, 「전환대상계약이 장애인전용보험으로 전환된 해당년도
+에 전환대상계약이 제1조(특약의 적용범위 등) 제1항 제2호에서 정한 조건을
+만족하지 않게 된 경우」 또는 「전환대상계약이 장애인전용보험으로 전환된
+해당년도에 제4조(전환해지)에 따라 전환을 해지하는 경우」에는 해당년도에
+납입한 모든 전환대상계약 보험료가 보험료 납입영수증에 장애인전용보장성
+보험료로 표시되지 않습니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 전환 연도에 조건 미충족 또는 전환해지 시 해당년도 납입 보험료가 영수증에 장애인전용보장성보험료로 표시되지 않는다고 직접 답하며, 해당 특약 조항이다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q234</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: tune · group: g061</span></div>
+<div class='q'>통장 자동이체를 신청해 뒀는데 잔액이 없어서 돈이 안 빠졌다면 첫 달 보험료를 낸 걸로 쳐 주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>자동이체 또는 신용카드로 납입하는 경우에는 자동이체신
+청 또는 신용카드매출승인에 필요한 정보를 제공한 때를 제1회 보험료
+를 받은 때로 하며, 계약자의 책임 있는 사유로 자동이체 또는 매출승
+인이 불가능한 경우에는 보험료가 납입되지 않은 것으로 봅니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 자동이체 신청 정보를 제공한 때를 제1회 보험료 수령 시점으로 보되, 계약자 책임 사유(잔액 부족 등)로 이체가 불가능하면 납입되지 않은 것으로 본다고 명시해 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q240</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g062</span></div>
+<div class='q'>해약환급금을 줄 때 사유가 생긴 다음날부터 청구할 때까지의 이자는 1년 이내인 기간과 1년을 넘는 기간 각각 어떤 비율로 계산하나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>해약환급금 (제33조 제1항) 지급사유가 발생한 날의 다음날부터 청구일까지의 기간 • 1년이내 : 평균공시이율의 50% • 1년초과기간 : 평균공시이율의 40%</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 해약환급금(제33조 제1항)의 지급사유 발생일 다음날부터 청구일까지 이자: 1년 이내 평균공시이율의 50%, 1년 초과 40%로 질문에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q246</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g063</span></div>
+<div class='q'>대출로 보험료를 대신 내주는 방식이 끝나면 보험사가 며칠 안에 알려주나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>⑤ 회사는 보험료의 자동대출납입이 종료된 날부터 15일 이내에 자동대출
+납입이 종료되었음을 서면, 전화(음성녹음) 또는 전자문서(SMS 포함)
+등으로 계약자에게 안내하여 드립니다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 보험료 자동대출납입이 종료된 날부터 15일 이내에 회사가 서면·전화·전자문서 등으로 안내한다고 명시해 질문(며칠 안에 안내)에 직접 답함.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+<section class='item'>
+<div class='top'><span class='id'>q247</span><span class='badge kept'>auto_verified</span><span class='meta'>계약: 특약 미지정 · split: val · group: g064</span></div>
+<div class='q'>본 보험 보험료를 못 내서 계약이 날아가면 같이 붙인 특약도 같이 사라지나요?</div>
+<div class='reason'>사유: kept 1/1 golds (full)</div>
+<div class='gold'>① 보험료를 납입하지 않아 주계약이 해지된 경우에는 이 특약도 해지합니
+다. 다만, 이 특약의 보험료 납입이 완료된 이후에 주계약의 보험료를
+납입하지 않아 주계약이 해지되었으나 해약환급금을 받지 않은 경우(보
+험계약대출 등에 따라 해약환급금이 차감되었으나 받지 않은 경우 또는
+해약환급금이 없는 경우를 포함합니다)에는 이 특약은 해지되지 않습니
+다.</div>
+<div class='gmeta'>gold 0 · <span class='v-full'>full</span> · kept · 주계약이 보험료 미납으로 해지되면 특약도 해지된다는 원칙과 예외(특약 보험료 납입 완료 후 환급금 미수령 시 유지)를 모두 담아 질문에 직접 답한다.</div>
+<div class='log'>item_sufficient: True</div>
+</section>
+</main></body></html>
