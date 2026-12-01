@@ -93,3 +93,64 @@ at rank 1 (bge rank 5).
 opus is ahead by one question (q174: rank 1 vs 2). Opus costs ~2x sonnet per question; the full 250-question
 build fits the $40 cap. Caveat: a one-question val difference is within noise, and with tune at 1.0 the eval
 set can no longer separate the models; the eval golds were drafted by opus (bias caveat above).
+
+## Final selection and submission
+
+**Selected: `hybrid_rerank_p30+qr+llm-opus+cf`** (`results/selection_v2.json`): docling chunks → v1 2-way
+hybrid first stage (BM25 + E5 RRF) over the original question and 2 sonnet rewrites (RRF) → contract
+filter → bge-reranker-v2-m3 on the top-30 with the original question → claude-opus-5-5 picks the best 5 of
+the bge top-20 → contract filter.
+
+| pipeline | tune MRR@5 / Hit@1 / Hit@5 | val MRR@5 / Hit@1 / Hit@5 |
+|---|---|---|
+| v1 `docling/hybrid_rerank+cf` | 0.9037 / 0.8333 / 1.0000 | 0.9000 / 0.8684 / 0.9474 |
+| v2 `hybrid_rerank_p30+qr+llm-opus+cf` | 1.0000 / 1.0000 / 1.0000 | 1.0000 / 1.0000 / 1.0000 |
+
+The 11 questions that were not rank 1 in v1 (q021 q044 q049 q067 q072 q087 q090 q147 q174 q181 q195) are
+all rank 1 now.
+
+Build: `python -m pipeline.make_submission --selection results/selection_v2.json` (v1 selection files still
+take the old path). The v1 leaderboard file was kept as `submission_v1_leaderboard.json`. The build fills the
+LLM caches in parallel first (rewrites, then bge candidates sequentially, then opus reranks with 6 workers),
+then searches the 250 questions in order from cache. Wall time **1332 s (~22 min)** with empty caches for
+the 176 non-eval questions (dominated by bge-reranker pairs on CPU); a rebuild from cache takes seconds.
+Log: `results/submission_v2_build.log`.
+
+Checks:
+- `validate_submission`: OK (250 ids in template order, 5 contexts each, <= 500 chars, no duplicates).
+- Consistency: for all 74 eval questions the submission contexts equal the chunk texts of the
+  `hybrid_rerank_p30+qr+llm-opus+cf` experiment rows (0 mismatches); scoring the submission on the eval
+  set gives MRR@5 1.0000 (tune 1.0000, val 1.0000).
+- Named-rider questions: 55 of 250; 0 have a non-rider chunk in the top-5.
+- Opus returned 5 valid, distinct candidate ids in all 250 calls (no bge fill needed).
+- vs v1: 245 of 250 questions changed their context list; 83 changed their top-1 context.
+- Full test suite: 119 passed.
+
+## LLM spend
+
+Sum of `total_cost_usd` over every v2 call (all cached under `data/cache/llm_rewrite/` and
+`data/cache/llm_rerank/`): **$29.31**, plus one uncached ~$0.01 probe of the CLI flags → **~$29.32** of
+the $40 cap.
+
+| item | calls | cost |
+|---|---|---|
+| sonnet rewrites, 250 questions + 1 probe (incl. the $0.23 probe made before CLI isolation) | 251 | $3.10 |
+| sonnet rerank, eval (74) + 1 probe on pre-Stage-B candidates | 75 | $3.27 |
+| opus rerank, eval (74) | 74 | $6.70 |
+| opus rerank, remaining 176 submission questions | 176 | $16.24 |
+
+Running the selected pipeline with empty caches costs about $0.10 per question (rewrite ~$0.01 + opus
+rerank ~$0.09) and ~27.5 s per question on this CPU (mostly bge-reranker).
+
+## Concerns
+
+- The eval set is saturated: tune and val are both 1.0, so it can no longer rank further changes, and the
+  sonnet-vs-opus choice rests on one val question (q174). The leaderboard will be the real test.
+- Bias: eval golds were drafted by claude-opus-5-5 and verified by claude-sonnet-5-5 — the same models now
+  in the pipeline. Some of the gain may be agreement with the gold author rather than retrieval quality.
+- The submission now depends on LLM output. It is deterministic only through the disk cache; deleting
+  `data/cache/llm_*` and rebuilding may give slightly different picks (and costs ~$25).
+- Stage A (fusion3) was dropped by the rule though it gained +0.04 on val; with Stage B on, fusion3 gives
+  identical results, so nothing is lost.
+- `pipeline/evalset.call_claude` gained an optional `extra_args`; v2 calls pass MCP/skill isolation flags
+  (`CLI_ISOLATION`) because the user's environment otherwise adds ~56k input tokens per call (~20x cost).
