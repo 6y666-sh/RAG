@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>약관 근거 답변 검토</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", sans-serif; background: #f4f5f7; color: #1f2937; }
+  header { background: #1f2937; color: #fff; padding: 12px 18px; }
+  header h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  main { padding: 12px; }
+  .q { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .qhead { font-size: 14px; margin-bottom: 10px; }
+  .tag { font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-left: 4px; }
+  .tag.ok { background: #d1fae5; color: #065f46; }
+  .tag.held { background: #fee2e2; color: #991b1b; }
+  .muted { color: #6b7280; font-size: 12.5px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+  h3 { font-size: 13px; margin: 6px 0; color: #374151; }
+  .ans { font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+  .ref { background: #e0e7ff; color: #3730a3; border-radius: 3px; padding: 0 3px; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-bottom: 6px; }
+  th, td { border: 1px solid #e5e7eb; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  td.q { line-height: 1.5; }
+  tr.dropped td { color: #9ca3af; }
+  .pass { color: #065f46; font-weight: 600; }
+  .fail { color: #b91c1c; font-weight: 600; }
+  ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  details { margin-top: 8px; font-size: 12.5px; }
+  summary { cursor: pointer; color: #4b5563; }
+</style></head>
+<body>
+<header>
+  <h1>약관 근거 답변 검토 — 테스트 질문 10개</h1>
+  <p>모델 claude-haiku-5-5 · 검색 retrieve(k=5) · 리랭커 점수 -3.0 미만 청크 제외 · quote는 청크 본문과 코드로 대조</p>
+</header>
+<main>
+<section class="q">
+  <div class="qhead"><b>q01</b> 치아관련 질병은 어떤 기준으로 정하나요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 5/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">치아관련 질병은 제9차 개정 한국표준질병·사인분류 중 &lt;부표5&gt; "치아관련 질병 분류표"에 해당하는 항목으로 정합니다 <span class="ref">[1]</span>. 이 질병의 진단확정은 의료기관의 치과의사가 합니다 <span class="ref">[2]</span>. 제공된 약관 발췌에는 해당 특약의 이름이나 이 정의 외의 추가 조건·예외는 나와 있지 않아, 그 부분은 약관에서 찾을 수 없습니다.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>38쪽 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td class='q'>이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 &lt;부표5&gt; "치아관련 질병 분류표"에 해당하는 항목을 말합 니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[2]</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td class='q'>"치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>1.45</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td>사용</td></tr><tr class=''><td>[2]</td><td>0.34</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td>사용</td></tr><tr class=''><td>[3]</td><td>-2.47</td><td>43쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>사용</td></tr><tr class=''><td>[4]</td><td>-2.54</td><td>44쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>사용</td></tr><tr class=''><td>[5]</td><td>-2.59</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q02</b> 크라운치료란 무엇인가요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 5/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">크라운치료는 치관장착(Crown)치료를 말하며, 치아 전체를 금속 등의 재료로 씌우는 치료입니다 <span class="ref">[1]</span>. 치아에 손상이 생겨 삭제량이 많은 경우, 또는 신경치료로 인해 치아의 강도가 약해질 것이 예상되는 경우 등에 이 치료를 합니다 <span class="ref">[1]</span>. 이 치료는 치과의사에 의한 치아치료에 포함됩니다 <span class="ref">[4]</span>. 다만 제공된 약관 청크에는 크라운치료를 보장하는 특약의 이름이나 그 예외 조항이 없어, 이 부분은 확인할 수 없습니다.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>38쪽 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</li><li>38쪽 제2조의5 "크라운치료"의 정의</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>38쪽</td><td>제2조의5 "크라운치료"의 정의</td><td class='q'>이 계약에 있어서 "크라운치료"란 치관장착(Crown)치료를 말하며 치아에 손상이 생겨 삭제량이 많은 경우 또는 신경치료로 인해 치아의 강도가 약 해질 것이 예상되는 경우 등에 치아 전체를 금속 등의 재료로 씌우는 치 료를 말합니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[4]</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td class='q'>이 계약에 있어서 "치아치료"란 치과의사에 의한 제2조의5("크라운치 료"의 정의)</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>7.50</td><td>38쪽</td><td>제2조의5 "크라운치료"의 정의</td><td>사용</td></tr><tr class=''><td>[2]</td><td>-1.36</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td>사용</td></tr><tr class=''><td>[3]</td><td>-1.70</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr><tr class=''><td>[4]</td><td>-2.70</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td>사용</td></tr><tr class=''><td>[5]</td><td>-2.88</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q03</b> 발치치료의 정의는 무엇인가요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 5/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관에 따르면 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하여 치아를 뽑거나 제거하는 시술을 말합니다 <span class="ref">[1]</span>. 다만 다음 두 경우의 발치는 발치치료에서 제외됩니다 <span class="ref">[1]</span>.
+1. 의치보철준비: 치아관련 질병 또는 재해가 직접적인 원인이 아닌, 치아치료를 위한 준비로써 치아를 발치하는 경우 <span class="ref">[1]</span>
+2. 치열교정과정: 부정치열로 인해 발치하는 경우 <span class="ref">[1]</span>
+
+이 청크에는 발치치료가 포함되는 특약의 이름은 나와 있지 않아, 특약명은 확인할 수 없습니다.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>38쪽 제2조의7 "발치치료"의 정의</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>38쪽</td><td>제2조의7 "발치치료"의 정의</td><td class='q'>이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, 아래의 원인으로 발치 하는 경우에는 제외합니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[1]</td><td>38쪽</td><td>제2조의7 "발치치료"의 정의</td><td class='q'>치아관련 질병 또는 재해가 직접적인 원인이 아닌 치아치료를 위 한 준비로써 치아를 발치하는 경우</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>6.50</td><td>38쪽</td><td>제2조의7 "발치치료"의 정의</td><td>사용</td></tr><tr class=''><td>[2]</td><td>-1.39</td><td>39쪽</td><td>제2조의8 "치수치료(신경치료)"의 정의</td><td>사용</td></tr><tr class=''><td>[3]</td><td>-1.64</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr><tr class=''><td>[4]</td><td>-1.67</td><td>38쪽</td><td>제2조의5 "크라운치료"의 정의</td><td>사용</td></tr><tr class=''><td>[5]</td><td>-2.30</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td>사용</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q04</b> 약관에서 질병 분류는 어떤 기준을 따르나요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 5/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관은 질병 분류 코드를 제9차 개정 한국표준질병·사인분류(통계청 고시 제2025-299호, 2026. 1. 1 시행)를 기준으로 합니다<span class="ref">[1]</span>. 이후 한국표준질병·사인분류가 개정되면, 질병의 진단 및 재해 발생 당시에 시행되고 있는 분류를 기준으로 판단합니다<span class="ref">[1]</span>. 보장 여부도 질병의 진단 및 재해 발생 당시의 분류를 기준으로 하며, 이후 개정으로 코드가 바뀌어도 보장 해당 여부를 다시 판단하지 않습니다<span class="ref">[2]</span>. 예를 들어 진단 당시 제10차 개정 분류가 적용되고 그 기준에서 약관상 보장하는 질병에 해당하면 보험금 지급사유에 해당됩니다<span class="ref">[4]</span>.
+
+예외로, 약관에서 진단 기준을 별도로 정한 경우에는 그 기준을 따릅니다<span class="ref">[3]</span>.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>36쪽 제2조의2 한국표준질병·사인분류 적용 기준</li><li>37쪽 제2조의2 한국표준질병·사인분류 적용 기준</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td class='q'>이 약관(특약포함)에서 한국표준질병·사인분류 상의 질병 및 재해 분류 코드는 제9차 개정 한국표준질병·사인분류(통계청 고시 제2025-299호, 2026. 1. 1 시행) 상의 분류코드이며</td><td><span class="pass">통과</span></td></tr><tr><td>[2]</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td class='q'>이 약관(특약포함)에서 정한 보장 여부의 판단은 질병의 진단 및 재해 발생 당시의 한국표준질병·사인분류를 기준으로 하며</td><td><span class="pass">통과</span></td></tr><tr><td>[3]</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td class='q'>이 약관(특약포함)에서 진단 기준을 별도로 정 한 경우에는 그에 따릅니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[4]</td><td>37쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td class='q'>진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다.</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>3.05</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>사용</td></tr><tr class=''><td>[2]</td><td>2.18</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>사용</td></tr><tr class=''><td>[3]</td><td>1.56</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>사용</td></tr><tr class=''><td>[4]</td><td>1.05</td><td>37쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>사용</td></tr><tr class=''><td>[5]</td><td>-0.41</td><td>37쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>사용</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q05</b> 충전치료에 쓰이는 아말감은 무엇인가요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 1/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관에 따르면, 충전치료에 사용되는 재료 중 "아말감"은 구리, 은, 주석 등의 합금(Alloy)과 수은의 혼합체를 말합니다. <span class="ref">[1]</span>
+
+이 청크에는 특약 이름이나 적용 조건·예외에 관한 내용은 나와 있지 않습니다.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>38쪽 제2조의6 "충전치료"의 정의</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>38쪽</td><td>제2조의6 "충전치료"의 정의</td><td class='q'>제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 수은의 혼합체를 말합니다.</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>3.65</td><td>38쪽</td><td>제2조의6 "충전치료"의 정의</td><td>사용</td></tr><tr class='dropped'><td>[2]</td><td>-4.57</td><td>38쪽</td><td>제2조의6 "충전치료"의 정의</td><td>제외</td></tr><tr class='dropped'><td>[3]</td><td>-4.87</td><td>38쪽</td><td>제2조의5 "크라운치료"의 정의</td><td>제외</td></tr><tr class='dropped'><td>[4]</td><td>-5.74</td><td>45쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr><tr class='dropped'><td>[5]</td><td>-5.87</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>제외</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q06</b> 치석제거(스케일링)치료는 어떻게 정의하나요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 5/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관에서 정의하는 "치석제거(스케일링)치료"는 다음과 같습니다. 국민건강보험법 또는 의료급여법에서 정한 보험급여 또는 의료급여 대상으로, 치주질환(잇몸질환) 치료를 목적으로 치석제거(스케일링)치료가 필요하다고 인정한 기준(이하 "치석제거(스케일링)치료 급여 인정 기준")에 해당하는 경우여야 합니다<span class="ref">[1]</span>. 또한 의료법 제3조(의료기관)에서 규정한 의료기관 중 치과에서 받은 치료여야 합니다<span class="ref">[2]</span>. 예외로, 관련 법령 개정으로 "치석제거(스케일링)치료 급여 인정 기준"이 폐지 또는 변경되어 보험금 지급사유에 대해 판정이 불가능한 경우에는 회사가 폐지 또는 변경 직전의 관련 법령에서 정한 기준을 따릅니다<span class="ref">[5]</span>.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>39쪽 제2조의9 "치석제거(스케일링)치료"의 정의</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td class='q'>치주질환 (잇몸질환)치료를 목적으로 치석제거(스케일링)치료가 필요하다고 인정 한 기준[이하 "치석제거(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서</td><td><span class="pass">통과</span></td></tr><tr><td>[2]</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td class='q'>중 치과에서 "치석제거(스케일링)치료"를 받은 경우를 말합니 다.</td><td><span class="pass">통과</span></td></tr><tr><td>[5]</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td class='q'>폐지 또는 변경 직전의 관련 법령에서 정한 "치석제거(스케일링)치료 급여 인정 기준"을 따릅니다.</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>7.02</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr><tr class=''><td>[2]</td><td>0.59</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr><tr class=''><td>[3]</td><td>-0.14</td><td>38쪽</td><td>제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정</td><td>사용</td></tr><tr class=''><td>[4]</td><td>-1.21</td><td>38쪽</td><td>제2조의5 "크라운치료"의 정의</td><td>사용</td></tr><tr class=''><td>[5]</td><td>-1.32</td><td>39쪽</td><td>제2조의9 "치석제거(스케일링)치료"의 정의</td><td>사용</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q07</b> 파노라마 촬영의 정의를 알려 주세요.
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 2/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관에 따르면 "파노라마 촬영"은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 파노라마 촬영이 필요하다고 인정한 기준(이하 "파노라마 촬영 급여 인정 기준")에 해당하면서, 의료법 제3조(의료기관)에서 규정한 의료기관에서 받는 촬영을 뜻합니다 <span class="ref">[1]</span>. 제공된 청크가 문장 중간에서 끊겨 있어 정의의 뒷부분은 확인할 수 없습니다.
+
+보험금 지급과 관련된 조건도 함께 보면, 파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조에서 규정한 의료기관 중 치과에서 국민건강보험 급여 또는 의료급여 항목에 해당하는 파노라마 촬영을 받았을 때 "파노라마 촬영보험금"이 지급되며, 연간 1회 한도가 있습니다 <span class="ref">[2]</span>.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>39쪽 제2조의10 "파노라마 촬영"의 정의</li><li>41쪽 제3조 보험금의 지급사유</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>39쪽</td><td>제2조의10 "파노라마 촬영"의 정의</td><td class='q'>이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 파노라마 촬영이 필 요하다고 인정한 기준(이하 "파노라마 촬영 급여 인정 기준"이라고 합</td><td><span class="pass">통과</span></td></tr><tr><td>[2]</td><td>41쪽</td><td>제3조 보험금의 지급사유</td><td class='q'>파노라마 촬영보험금 (연간 1회 한도)</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>3.34</td><td>39쪽</td><td>제2조의10 "파노라마 촬영"의 정의</td><td>사용</td></tr><tr class=''><td>[2]</td><td>-2.83</td><td>41쪽</td><td>제3조 보험금의 지급사유</td><td>사용</td></tr><tr class='dropped'><td>[3]</td><td>-4.01</td><td>40쪽</td><td>제2조의10 "파노라마 촬영"의 정의</td><td>제외</td></tr><tr class='dropped'><td>[4]</td><td>-4.26</td><td>44쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr><tr class='dropped'><td>[5]</td><td>-4.43</td><td>40쪽</td><td>제2조의10 "파노라마 촬영"의 정의</td><td>제외</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q08</b> 보험금을 지급하는 사유는 무엇인가요?
+    <span class="tag ok">답변</span>
+    <span class="muted">청크 5/5개 사용</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">제공된 약관에 따르면 회사는 다음 사유가 발생한 경우 보험수익자에게 약정한 보험금을 지급합니다. 지급 금액은 &lt;부표1&gt; "보험금 지급기준표"에 따릅니다 <span class="ref">[1]</span>.
+
+1. 지급사유 (제3조 제1호): 보험기간 중 피보험자가 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보험기간 중 해당 치아에 대하여 치료를 받은 경우입니다 <span class="ref">[1]</span>. 다만 발췌문이 중간에서 끊겨 있어 이 조항의 나머지 조건은 확인할 수 없습니다. 제공된 문서에는 이 특약의 정확한 이름이 나와 있지 않습니다.
+
+2. 제2호 지급사유: 제2호의 내용 자체는 제공된 발췌문에 없습니다. 다만 제2호 치료보험금에 대한 예외가 있습니다. 최초계약의 계약일부터 1년 미만에 제2호 치료보험금의 지급사유가 발생하면 &lt;부표1&gt;에 따라 삭감하여 지급합니다. 그러나 보험기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감 없이 지급합니다 <span class="ref">[2]</span>.
+
+3. 지급하지 않는 예외 (제4조 제13항): 제3조의 경우 다음에 해당하면 해당 치료보험금을 지급하지 않습니다. 첫째, 치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아에 대해 해당 치아치료를 받거나 발치한 경우입니다 <span class="ref">[5]</span>. 둘째, 치석제거(스케일링) 항목도 지급하지 않는 예외로 규정되어 있으나, 발췌문이 끊겨 있어 세부 조건은 확인할 수 없습니다 <span class="ref">[5]</span>.</div></div>
+    <div><h3>인용한 쪽/조항</h3><ul><li>40쪽 제3조 보험금의 지급사유</li><li>43쪽 제4조 보험금 지급에 관한 세부규정</li><li>45쪽 제4조 보험금 지급에 관한 세부규정</li></ul></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><table><tr><th>번호</th><th>쪽</th><th>조항</th><th>근거 문장(quote)</th><th>검사</th></tr><tr><td>[1]</td><td>40쪽</td><td>제3조 보험금의 지급사유</td><td class='q'>회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수익자에게 약정한 보험금(&lt;부표1&gt;"보험금 지급기준표" 참조)을 지급합니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[1]</td><td>40쪽</td><td>제3조 보험금의 지급사유</td><td class='q'>보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여</td><td><span class="pass">통과</span></td></tr><tr><td>[2]</td><td>45쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td class='q'>보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &lt;부표1&gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[2]</td><td>45쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td class='q'>다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며</td><td><span class="pass">통과</span></td></tr><tr><td>[5]</td><td>43쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td class='q'>⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험금을 지급하지 않습니다.</td><td><span class="pass">통과</span></td></tr><tr><td>[5]</td><td>43쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td class='q'>「치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대 하여 해당 치아치료를 받거나 발치한 경우</td><td><span class="pass">통과</span></td></tr></table>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class=''><td>[1]</td><td>3.46</td><td>40쪽</td><td>제3조 보험금의 지급사유</td><td>사용</td></tr><tr class=''><td>[2]</td><td>2.07</td><td>45쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>사용</td></tr><tr class=''><td>[3]</td><td>0.96</td><td>37쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>사용</td></tr><tr class=''><td>[4]</td><td>-0.13</td><td>43쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>사용</td></tr><tr class=''><td>[5]</td><td>-0.27</td><td>43쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>사용</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q09</b> 반려동물 진료비도 보장되나요?
+    <span class="tag held">보류</span>
+    <span class="muted">청크 0/5개 사용 · threshold(-3.0) 이상 청크 없음</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관에서 찾을 수 없습니다.</div></div>
+    <div><h3>인용한 쪽/조항</h3><span class="muted">없음</span></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><span class="muted">인용 없음 (보류)</span>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class='dropped'><td>[1]</td><td>-3.50</td><td>40쪽</td><td>제3조 보험금의 지급사유</td><td>제외</td></tr><tr class='dropped'><td>[2]</td><td>-4.11</td><td>40쪽</td><td>제3조 보험금의 지급사유</td><td>제외</td></tr><tr class='dropped'><td>[3]</td><td>-4.25</td><td>40쪽</td><td>제3조 보험금의 지급사유</td><td>제외</td></tr><tr class='dropped'><td>[4]</td><td>-4.29</td><td>45쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr><tr class='dropped'><td>[5]</td><td>-4.34</td><td>44쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr></table>
+  </details>
+</section><section class="q">
+  <div class="qhead"><b>q10</b> 자동차 사고로 입원하면 입원비를 받을 수 있나요?
+    <span class="tag held">보류</span>
+    <span class="muted">청크 0/5개 사용 · threshold(-3.0) 이상 청크 없음</span></div>
+  <div class="grid">
+    <div><h3>답변</h3><div class="ans">약관에서 찾을 수 없습니다.</div></div>
+    <div><h3>인용한 쪽/조항</h3><span class="muted">없음</span></div>
+  </div>
+  <h3>근거 문장 · quote 검사</h3><span class="muted">인용 없음 (보류)</span>
+  <details><summary>검색 청크 (점수 기준 제외 여부)</summary>
+    <table><tr><th>번호</th><th>리랭커 점수</th><th>쪽</th><th>조항</th><th>사용</th></tr><tr class='dropped'><td>[1]</td><td>-4.52</td><td>36쪽</td><td>제2조의2 한국표준질병·사인분류 적용 기준</td><td>제외</td></tr><tr class='dropped'><td>[2]</td><td>-4.86</td><td>42쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr><tr class='dropped'><td>[3]</td><td>-4.87</td><td>42쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr><tr class='dropped'><td>[4]</td><td>-4.91</td><td>41쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr><tr class='dropped'><td>[5]</td><td>-5.08</td><td>42쪽</td><td>제4조 보험금 지급에 관한 세부규정</td><td>제외</td></tr></table>
+  </details>
+</section>
+</main>
+</body></html>

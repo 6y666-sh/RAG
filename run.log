@@ -1,0 +1,45 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Consider using the pymupdf_layout package for a greatly improved page layout analysis.
+총 294쪽 / 선택 쪽(1-indexed): [13, 38, 54, 59, 73, 78, 117, 128, 143, 282]
+[13쪽] 변환 중...
+   pymupdf4llm     1.946s      207자  
+   Docling        33.626s     1123자  
+   MarkItDown      0.076s     1351자  
+[38쪽] 변환 중...
+   pymupdf4llm     1.687s     1006자  
+   Docling         1.229s      945자  
+   MarkItDown      0.073s     5447자  
+[54쪽] 변환 중...
+   pymupdf4llm     1.725s     1102자  
+   Docling         1.279s     1028자  
+   MarkItDown      0.206s     6068자  
+[59쪽] 변환 중...
+   pymupdf4llm     1.704s     1203자  
+   Docling         1.206s     1123자  
+   MarkItDown      0.132s     1124자  
+[73쪽] 변환 중...
+   pymupdf4llm     1.696s      951자  
+   Docling         1.245s      898자  
+   MarkItDown      0.069s     3359자  
+[78쪽] 변환 중...
+   pymupdf4llm     1.814s     1354자  
+   Docling         2.535s     2392자  
+   MarkItDown      0.071s     4331자  
+[117쪽] 변환 중...
+   pymupdf4llm     1.704s       30자  
+   Docling         1.241s       89자  
+   MarkItDown      0.048s       71자  
+[128쪽] 변환 중...
+   pymupdf4llm     1.717s      848자  
+   Docling         1.243s      796자  
+   MarkItDown      0.136s      773자  
+[143쪽] 변환 중...
+   pymupdf4llm     1.686s      394자  
+   Docling         1.217s      351자  
+   MarkItDown      0.065s     1623자  
+[282쪽] 변환 중...
+   pymupdf4llm     1.826s      723자  
+   Docling         2.496s     1330자  
+   MarkItDown      0.109s     2022자  
+저장 완료: /Users/Master/rag/pdf_parser_compare.html

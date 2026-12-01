@@ -1,0 +1,11 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+p036.md: 560자
+p037.md: 966자
+p038.md: 945자
+p039.md: 902자
+p040.md: 992자
+p041.md: 1140자
+p042.md: 1152자
+p043.md: 1296자
+p044.md: 1813자
+p045.md: 708자

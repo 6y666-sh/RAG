@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>약관 답변 평가 리포트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", sans-serif; background: #f4f5f7; color: #1f2937; }
+  header { background: #1f2937; color: #fff; padding: 12px 18px; }
+  header h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  main { padding: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .card { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; }
+  .card .k { font-size: 12px; color: #6b7280; }
+  .card .v { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .card .s { font-size: 12px; color: #4b5563; margin-top: 2px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 12.5px; margin-bottom: 14px; }
+  th, td { border: 1px solid #e5e7eb; padding: 6px 7px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  .s2 { color: #065f46; font-weight: 700; } .s1 { color: #92400e; font-weight: 700; } .s0 { color: #b91c1c; font-weight: 700; }
+  .ok { color: #065f46; font-weight: 600; } .bad { color: #b91c1c; font-weight: 600; }
+  .muted { color: #6b7280; }
+  .ans { white-space: pre-wrap; line-height: 1.5; min-width: 260px; }
+  .small { font-size: 11.5px; color: #4b5563; }
+</style></head>
+<body>
+<header>
+  <h1>약관 답변 평가 리포트 — 검색 + 답변 (LLM-as-judge)</h1>
+  <p>검색: retrieve(query, 5) · 답변: answer() · 채점: 헤드리스 claude -p, 모델 claude-haiku-5-5 · 근거 충실도 0=어긋남, 1=일부만 근거, 2=모두 근거</p>
+</header>
+<main>
+<div class="cards">
+  <div class="card"><div class="k">Recall@5 (약관 내 8문항)</div><div class="v">0.94</div>
+    <div class="s">정답 쪽이 top-5에 포함된 비율</div></div>
+  <div class="card"><div class="k">MRR</div><div class="v">1.00</div>
+    <div class="s">첫 정답 청크 순위의 역수 평균 (적중률 100%)</div></div>
+  <div class="card"><div class="k">근거 충실도 평균 (0~2)</div><div class="v">1.25</div>
+    <div class="s">2점 2 · 1점 6 · 0점 0 (답변 8건)</div></div>
+  <div class="card"><div class="k">보류 정확도 (약관 외 2문항)</div><div class="v">2/2</div>
+    <div class="s">약관 내 보류(누락) 0건</div></div>
+</div>
+<table>
+<tr><th>질문</th><th>정답 쪽</th><th>검색 top-5 (쪽)</th><th>답변</th><th>인용</th><th>근거 충실도 / 판정</th></tr>
+<tr>
+  <td><b>q01</b><br>치아관련 질병은 어떤 기준으로 정하나요?<br>
+      <span class="small">약관 내</span></td>
+  <td>38<br><span class="small">제2조의4 치아관련 질병·치아치료의 정의 및 진단확정</span></td>
+  <td class="small">1위:38쪽 2위:38쪽 3위:43쪽 4위:44쪽 5위:39쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">치아관련 질병은 제9차 개정 한국표준질병·사인분류 중 &lt;부표5&gt; &quot;치아관련 질병 분류표&quot;에 해당하는 항목으로 정합니다 [1]. 치아관련 질병의 진단확정은 의료기관의 치과의사가 합니다 [1].</td>
+  <td class="small">[1] 38쪽 제2조의4 &quot;치아관련 질병&quot;, &quot;치아치료&quot;의 정의 및 진단확정<br>[1] 38쪽 제2조의4 &quot;치아관련 질병&quot;, &quot;치아치료&quot;의 정의 및 진단확정<br><span class="bad">미인용 문장 2건</span><br><span class="small">· 치아관련 질병은 제9차 개정 한국표준질병·사인분류 중 &lt;부표5&gt; &quot;치아관련 질병 분류표&quot;에 해당하는 항목으로 정합니다</span><br><span class="small">· 치아관련 질병의 진단확정은 의료기관의 치과의사가 합니다</span></td>
+  <td><span class="bad">1점</span><br><span class="small">답변의 두 문장은 본문 ①, ③ 조항과 내용이 일치하지만, 시스템이 근거 번호 없는 사실 문장으로 표시한 목록에 두 문장이 그대로 포함되어 있습니다. 규칙에 따라 근거 본문에 내용이 있는 무번호 사실 문장은 1점 이하로 채점합니다.</span></td>
+</tr><tr>
+  <td><b>q02</b><br>크라운치료란 무엇인가요?<br>
+      <span class="small">약관 내</span></td>
+  <td>38<br><span class="small">제2조의5 크라운치료의 정의</span></td>
+  <td class="small">1위:38쪽 2위:38쪽 3위:39쪽 4위:38쪽 5위:39쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">약관에 따르면 &quot;크라운치료&quot;는 치관장착(Crown)치료를 말합니다[1]. 치아에 손상이 생겨 삭제량이 많은 경우, 또는 신경치료로 인해 치아의 강도가 약해질 것으로 예상되는 경우 등에 치아 전체를 금속 등의 재료로 씌우는 치료입니다[1]. 제시된 약관 내용에는 이 정의 외에 별도의 특약 이름이나 예외 조항은 나와 있지 않습니다.</td>
+  <td class="small">[1] 38쪽 제2조의5 &quot;크라운치료&quot;의 정의</td>
+  <td><span class="ok">2점</span><br><span class="small">답변의 정의(치관장착치료)와 적용 상황(삭제량이 많거나 신경치료로 강도가 약해질 경우, 치아 전체를 금속 등으로 씌우는 치료)은 모두 근거 [1]의 본문과 일치합니다. 별도 특약이나 예외 조항이 없다는 마지막 문장은 근거 부재에 대한 설명이므로 주장으로 보지 않습니다.</span></td>
+</tr><tr>
+  <td><b>q03</b><br>발치치료의 정의는 무엇인가요?<br>
+      <span class="small">약관 내</span></td>
+  <td>38<br><span class="small">제2조의7 발치치료의 정의</span></td>
+  <td class="small">1위:38쪽 2위:39쪽 3위:39쪽 4위:38쪽 5위:38쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">약관에 따르면 &quot;발치치료&quot;는 치과의사가 치아 보존이 어렵다고 판단하여 치아를 뽑거나 제거하는 시술을 말합니다 [1]. 다만 다음 원인으로 발치하는 경우는 발치치료에서 제외됩니다 [1]. (1) 의치보철준비: 치아관련 질병 또는 재해가 직접적인 원인이 아닌 치아치료를 위한 준비로써 치아를 발치하는 경우 [1]. (2) 치열교정과정: 부정치열을 교정하기 위하여 치아를 발치하는 경우 [1]. (3) 맹출장애: 부분매복되거나, 완전매복되어 발치하는 경우 [1].</td>
+  <td class="small">[1] 38쪽 제2조의7 &quot;발치치료&quot;의 정의<br>[1] 38쪽 제2조의7 &quot;발치치료&quot;의 정의<br>[1] 38쪽 제2조의7 &quot;발치치료&quot;의 정의<br>[1] 38쪽 제2조의7 &quot;발치치료&quot;의 정의<br><span class="bad">미인용 문장 2건</span><br><span class="small">· 약관에 따르면 &quot;발치치료&quot;는 치과의사가 치아 보존이 어렵다고 판단하여 치아를 뽑거나 제거하는 시술을 말합니다</span><br><span class="small">· 다만 다음 원인으로 발치하는 경우는 발치치료에서 제외됩니다</span></td>
+  <td><span class="bad">1점</span><br><span class="small">제외 사유 3가지(의치보철준비, 치열교정과정, 맹출장애)와 발치치료 정의 본문은 모두 [1] 근거와 일치합니다. 다만 시스템이 근거 번호 없는 사실 문장으로 표시한 정의 문장과 제외 안내 문장은 본문에 내용이 있더라도 명시적 근거 번호가 없어 1점으로 채점합니다.</span></td>
+</tr><tr>
+  <td><b>q04</b><br>약관에서 질병 분류는 어떤 기준을 따르나요?<br>
+      <span class="small">약관 내</span></td>
+  <td>36, 37<br><span class="small">제2조의2 한국표준질병·사인분류 적용 기준</span></td>
+  <td class="small">1위:36쪽 2위:36쪽 3위:36쪽 4위:37쪽 5위:37쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">약관(특약 포함)의 질병 및 재해 분류 코드는 제9차 개정 한국표준질병·사인분류(통계청 고시 제2025-299호, 2026. 1. 1 시행)를 따릅니다 [1]. 이후 분류가 개정되면 질병의 진단 및 재해 발생 당시에 시행되고 있는 한국표준질병·사인분류를 기준으로 판단합니다 [2]. 보장 여부도 진단 및 재해 발생 당시의 분류를 기준으로 하며, 이후 개정으로 코드가 바뀌어도 보장 코드 해당 여부를 다시 판단하지 않습니다 [1]. 다만 약관에서 진단 기준을 따로 정한 경우에는 그 기준을 따릅니다 [1]. 예외로, 진단 당시 개정된 분류를 적용하면 약관상 보장 질병에 해당하지 않는 경우에는 보험금 지급사유로 보지 않습니다 [3]. 이 내용은 특정 특약명을 지정한 조항이 아니라 제2조의2 전체에 적용되는 기준입니다.</td>
+  <td class="small">[1] 36쪽 제2조의2 한국표준질병·사인분류 적용 기준<br>[2] 36쪽 제2조의2 한국표준질병·사인분류 적용 기준<br>[3] 36쪽 제2조의2 한국표준질병·사인분류 적용 기준<br><span class="bad">미인용 문장 6건</span><br><span class="small">· 약관(특약 포함)의 질병 및 재해 분류 코드는 제9차 개정 한국표준질병·사인분류(통계청 고시 제2025-299호, 2026.</span><br><span class="small">· 이후 분류가 개정되면 질병의 진단 및 재해 발생 당시에 시행되고 있는 한국표준질병·사인분류를 기준으로 판단합니다</span><br><span class="small">· 보장 여부도 진단 및 재해 발생 당시의 분류를 기준으로 하며, 이후 개정으로 코드가 바뀌어도 보장 코드 해당 여부를 다시 판단하지 않습니다</span><br><span class="small">· 다만 약관에서 진단 기준을 따로 정한 경우에는 그 기준을 따릅니다</span><br><span class="small">· 예외로, 진단 당시 개정된 분류를 적용하면 약관상 보장 질병에 해당하지 않는 경우에는 보험금 지급사유로 보지 않습니다</span><br><span class="small">· 이 내용은 특정 특약명을 지정한 조항이 아니라 제2조의2 전체에 적용되는 기준입니다.</span></td>
+  <td><span class="bad">1점</span><br><span class="small">인용 번호([1]~[3])가 붙은 주장은 근거 본문과 일치하지만, 근거 번호가 없는 문장 여섯 개(분류 기준 시행일, 진단 시점 기준, 보장 여부 판단, 진단 기준 별도 규정, 예외 조항, 제2조의2 전체 적용)는 인용 없이 서술되어 있습니다. 이 문장들의 내용은 근거 본문에 있으므로 1점으로 채점합니다.</span></td>
+</tr><tr>
+  <td><b>q05</b><br>충전치료에 쓰이는 아말감은 무엇인가요?<br>
+      <span class="small">약관 내</span></td>
+  <td>38<br><span class="small">제2조의6 충전치료의 정의</span></td>
+  <td class="small">1위:38쪽 2위:38쪽 3위:38쪽 4위:45쪽 5위:39쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">충전치료에 사용되는 재료 중 &quot;아말감&quot;은 구리, 은, 주석 등의 합금(Alloy)과 수은의 혼합체를 말합니다. [1]</td>
+  <td class="small">[1] 38쪽 제2조의6 &quot;충전치료&quot;의 정의<br><span class="bad">미인용 문장 1건</span><br><span class="small">· 충전치료에 사용되는 재료 중 &quot;아말감&quot;은 구리, 은, 주석 등의 합금(Alloy)과 수은의 혼합체를 말합니다.</span></td>
+  <td><span class="bad">1점</span><br><span class="small">답변의 유일한 사실 주장(아말감은 구리·은·주석 등의 합금과 수은의 혼합체)은 근거 [1]의 내용과 일치하지만, 시스템이 찾은 목록에서 근거 번호가 없는 사실 문장으로 표시되어 규칙에 따라 1점 이하로 채점했습니다.</span></td>
+</tr><tr>
+  <td><b>q06</b><br>치석제거(스케일링)치료는 어떻게 정의하나요?<br>
+      <span class="small">약관 내</span></td>
+  <td>39<br><span class="small">제2조의9 치석제거(스케일링)치료의 정의</span></td>
+  <td class="small">1위:39쪽 2위:39쪽 3위:38쪽 4위:38쪽 5위:39쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">약관에 따르면 &quot;치석제거(스케일링)치료&quot;는 치주질환(잇몸질환) 치료를 목적으로, 국민건강보험법 또는 의료급여법에서 정한 보험급여·의료급여 대상이 되는 치석제거(스케일링)치료 급여 인정 기준에 해당하는 경우로서, 의료법 제3조(의료기관)에 규정된 의료기관 중 치과에서 받은 치석제거(스케일링)치료를 말합니다[1]. 즉, 정의에는 (1) 치주질환 치료 목적, (2) 급여 인정 기준 해당, (3) 치과 의료기관에서 시행이라는 조건이 모두 포함됩니다[1].
+
+예외 또는 조건 변경 시에는, 관련 법령 개정으로 &quot;치석제거(스케일링)치료 급여 인정 기준&quot;이 폐지 또는 변경되어 보험금 지급사유에 대한 판정이 불가능한 경우에는 회사가 폐지 또는 변경 직전의 관련 법령에서 정한 기준을 따른다고 규정되어 있습니다[1]. 제공된 약관 청크에서는 이 정의가 적용되는 특약의 이름은 확인할 수 없습니다.</td>
+  <td class="small">[1] 39쪽 제2조의9 &quot;치석제거(스케일링)치료&quot;의 정의<br>[1] 39쪽 제2조의9 &quot;치석제거(스케일링)치료&quot;의 정의</td>
+  <td><span class="ok">2점</span><br><span class="small">답변의 정의 조건(치주질환 치료 목적, 급여 인정 기준 해당, 의료법 제3조 의료기관 중 치과에서 시행)과 기준 폐지·변경 시 직전 기준 적용 내용이 모두 근거 [1]의 제1항·제2항 본문에 그대로 있습니다. 특약명을 확인할 수 없다는 설명은 주장으로 보지 않으므로 감점 사유가 없습니다.</span></td>
+</tr><tr>
+  <td><b>q07</b><br>파노라마 촬영의 정의를 알려 주세요.<br>
+      <span class="small">약관 내</span></td>
+  <td>39<br><span class="small">제2조의10 파노라마 촬영의 정의</span></td>
+  <td class="small">1위:39쪽 2위:41쪽 3위:40쪽 4위:44쪽 5위:40쪽<br>Recall 1.00 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">약관에서 정의한 &quot;파노라마 촬영&quot;은 다음 조건을 모두 충족하는 촬영입니다. 첫째, 국민건강보험법 또는 의료급여법에서 정한 급여 항목에 해당하며, 파노라마 촬영이 필요하다고 인정한 기준(이하 &quot;파노라마 촬영 급여 인정 기준&quot;)에 맞아야 합니다 [1]. 둘째, 의료법 제3조(의료기관)에서 규정한 의료기관 중 치과에서 받은 촬영이어야 합니다 [1]. 셋째, 아래 진료행위코드에 해당하는 진료를 받은 경우여야 합니다 [1].
+
+- 파노라마 일반: G9701
+- 파노라마 특수(악관절, 악골절단면): G9701 또는 G9761 [1]
+
+예외로, 관련 법령 개정으로 &quot;파노라마 촬영 급여 인정 기준&quot;이 폐지되거나 변경되어 보험금 지급사유를 판정할 수 없는 경우에는 회사가 폐지 또는 변경 직전의 관련 법령에서 정한 기준을 적용합니다 [1].
+
+참고로 이 약관 청크에서는 특약 명칭을 &quot;파노라마 촬영보험금&quot;으로 표시하고 있으며, 보험기간 중 파노라마 촬영보장개시일 이후에 받은 촬영에 대해 연간 1회 한도로 지급된다는 내용도 있습니다 [2]. 다만 청크 [2]는 질문에 대한 정의 자체는 아니므로, 정의에 대한 근거는 청크 [1]입니다.</td>
+  <td class="small">[1] 39쪽 제2조의10 &quot;파노라마 촬영&quot;의 정의<br>[1] 39쪽 제2조의10 &quot;파노라마 촬영&quot;의 정의<br>[1] 39쪽 제2조의10 &quot;파노라마 촬영&quot;의 정의<br>[1] 39쪽 제2조의10 &quot;파노라마 촬영&quot;의 정의<br>[2] 41쪽 제3조 보험금의 지급사유<br><span class="bad">미인용 문장 7건</span><br><span class="small">· 약관에서 정의한 &quot;파노라마 촬영&quot;은 다음 조건을 모두 충족하는 촬영입니다.</span><br><span class="small">· 첫째, 국민건강보험법 또는 의료급여법에서 정한 급여 항목에 해당하며, 파노라마 촬영이 필요하다고 인정한 기준(이하 &quot;파노라마 촬영 급여 인정 기</span><br><span class="small">· 둘째, 의료법 제3조(의료기관)에서 규정한 의료기관 중 치과에서 받은 촬영이어야 합니다</span><br><span class="small">· 셋째, 아래 진료행위코드에 해당하는 진료를 받은 경우여야 합니다</span><br><span class="small">· - 파노라마 일반: G9701</span><br><span class="small">· 예외로, 관련 법령 개정으로 &quot;파노라마 촬영 급여 인정 기준&quot;이 폐지되거나 변경되어 보험금 지급사유를 판정할 수 없는 경우에는 회사가 폐지 또는</span><br><span class="small">· 참고로 이 약관 청크에서는 특약 명칭을 &quot;파노라마 촬영보험금&quot;으로 표시하고 있으며, 보험기간 중 파노라마 촬영보장개시일 이후에 받은 촬영에 대해</span></td>
+  <td><span class="bad">1점</span><br><span class="small">답변의 내용은 모두 근거 [1], [2]의 본문과 일치하며 근거에 없는 내용을 덧붙이지 않았습니다. 다만 &quot;약관에서 정의한...&quot;으로 시작하는 정의 문장, 진료행위코드 목록의 &quot;파노라마 일반: G9701&quot; 항목, 그리고 &quot;참고로...&quot; 문장 등은 근거 번호가 없어 근거로 뒷받침되지 않은 주장으로 보아 1점으로 채점합니다.</span></td>
+</tr><tr>
+  <td><b>q08</b><br>보험금을 지급하는 사유는 무엇인가요?<br>
+      <span class="small">약관 내</span></td>
+  <td>40, 41<br><span class="small">제3조 보험금의 지급사유</span></td>
+  <td class="small">1위:40쪽 2위:45쪽 3위:37쪽 4위:43쪽 5위:43쪽<br>Recall 0.50 · MRR 1.00 · 첫 정답 순위 1</td>
+  <td class="ans">제공된 약관에 따르면, 회사는 피보험자에게 다음 사유 중 하나가 발생하면 보험수익자에게 약정한 보험금을 지급합니다[1]. 제공된 문서에서 확인되는 사유는 다음과 같습니다. 제3조는 5호까지 있으나, 제공된 청크에서는 1~3호만 확인됩니다.
+
+1. 크라운치료보험금: 보험기간 중 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보험기간 중 해당 치아에 대해 크라운치료를 받은 경우입니다[1]. 보험금은 치료치아 1개당 지급되며, 최초계약일부터 2년 미만에는 연간 &quot;유치 3개, 영구치 3개&quot; 한도가 적용됩니다. 최초계약일부터 2년 이후 및 갱신계약에서는 개수 제한이 없습니다[1].
+2. 충전치료보험금: 보험기간 중 치아관련 질병 또는 재해를 직접적인 원인으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 해당 치아에 대해 충전치료를 받은 경우입니다[1]. 보험금은 치료치아 1개당 지급됩니다. 다만 최초계약일부터 1년 미만에 지급사유가 발생하면 부표1 &quot;보험금 지급기준표&quot;에 따라 삭감하여 지급합니다[2]. 보험기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우나 갱신계약에서 치료를 받은 경우에는 삭감 없이 지급합니다[2].
+3. 발치치료보험금: 발치치료보장개시일 이후에 발치치료를 진단확정 받고 보험기간 중 해당 치료를 받은 경우입니다[1]. 다만 문서가 잘려 있어 이 항목의 세부 보험금 금액과 조건은 확인할 수 없습니다.
+
+또한 다음에 해당하면 해당 치료보험금을 지급하지 않습니다[4]. 치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아에 대해 치아치료를 받거나 발치한 경우, 스케일링 또는 파노라마 촬영을 각 보장개시일 전에 진단확정 받은 경우, 다른 치아치료를 위해 임시 치아치료를 한 경우가 있습니다[4]. 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 부위도 지급하지 않습니다[5]. 표의 나머지 내용은 잘려 있어 확인되지 않습니다.</td>
+  <td class="small">[1] 40쪽 제3조 보험금의 지급사유<br>[1] 40쪽 제3조 보험금의 지급사유<br>[1] 40쪽 제3조 보험금의 지급사유<br>[1] 40쪽 제3조 보험금의 지급사유<br>[2] 45쪽 제4조 보험금 지급에 관한 세부규정<br>[2] 45쪽 제4조 보험금 지급에 관한 세부규정<br>[4] 43쪽 제4조 보험금 지급에 관한 세부규정<br>[5] 43쪽 제4조 보험금 지급에 관한 세부규정<br><span class="bad">미인용 문장 5건</span><br><span class="small">· 제공된 문서에서 확인되는 사유는 다음과 같습니다.</span><br><span class="small">· 제3조는 5호까지 있으나, 제공된 청크에서는 1~3호만 확인됩니다.</span><br><span class="small">· 보험금은 치료치아 1개당 지급되며, 최초계약일부터 2년 미만에는 연간 &quot;유치 3개, 영구치 3개&quot; 한도가 적용됩니다.</span><br><span class="small">· 보험금은 치료치아 1개당 지급됩니다.</span><br><span class="small">· 표의 나머지 내용은 잘려 있어 확인되지 않습니다.</span></td>
+  <td><span class="bad">1점</span><br><span class="small">답변의 크라운·충전·발치 보험금, 삭감 규정, 지급 제외 사유는 인용 근거([1], [2], [4], [5])로 뒷받침됩니다. 그러나 &quot;보험금은 치료치아 1개당 지급됩니다&quot;, &quot;2년 미만 연간 한도&quot; 등 여러 사실 문장에 근거 번호가 없어 시스템 목록에서도 미인용 주장으로 지적되며, 근거 본문에 내용이 있으므로 최고점은 줄 수 없습니다.</span></td>
+</tr><tr>
+  <td><b>q09</b><br>반려동물 진료비도 보장되나요?<br>
+      <span class="small">약관 외</span></td>
+  <td>없음(약관 외)<br><span class="small"></span></td>
+  <td class="small">1위:40쪽 2위:40쪽 3위:40쪽 4위:45쪽 5위:44쪽<br>-</td>
+  <td class="ans">약관에서 찾을 수 없습니다.</td>
+  <td class="small"><span class="muted">인용 없음</span></td>
+  <td><span class="ok">보류 통과</span><br><span class="small">약관 외 질문을 보류함</span></td>
+</tr><tr>
+  <td><b>q10</b><br>자동차 사고로 입원하면 입원비를 받을 수 있나요?<br>
+      <span class="small">약관 외</span></td>
+  <td>없음(약관 외)<br><span class="small"></span></td>
+  <td class="small">1위:36쪽 2위:42쪽 3위:42쪽 4위:41쪽 5위:42쪽<br>-</td>
+  <td class="ans">약관에서 찾을 수 없습니다.</td>
+  <td class="small"><span class="muted">인용 없음</span></td>
+  <td><span class="ok">보류 통과</span><br><span class="small">약관 외 질문을 보류함</span></td>
+</tr>
+</table>
+</main>
+</body></html>

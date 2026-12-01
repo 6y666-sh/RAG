@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>Vector vs BM25 vs Hybrid 비교</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", sans-serif; background: #f4f5f7; color: #1f2937; }
+  header { background: #1f2937; color: #fff; padding: 12px 18px; }
+  header h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 10px 18px; font-size: 13px; background: #fff; border-bottom: 1px solid #d1d5db; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; border: 1px solid #9ca3af; margin-right: 4px; }
+  main { padding: 12px; }
+  .q { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 16px; padding: 10px; }
+  .qhead { font-size: 14px; margin-bottom: 8px; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .tag.in { background: #d1fae5; color: #065f46; }
+  .tag.out { background: #fee2e2; color: #991b1b; }
+  .stat { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .col { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px; }
+  .col h3 { font-size: 13px; margin: 0 0 8px; color: #374151; }
+  .card { border: 1px solid #d1d5db; border-radius: 6px; padding: 6px 8px; margin-bottom: 7px; background: #fff; }
+  .card.bm25only { border: 2px solid #d97706; box-shadow: 0 0 0 2px #fde68a inset; }
+  .chead { font-size: 12.5px; }
+  .score { font-family: "SF Mono", Menlo, monospace; color: #4338ca; }
+  .badge { background: #d97706; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .cmeta { font-size: 11.5px; color: #4b5563; margin: 3px 0; }
+  details summary { font-size: 12.5px; cursor: pointer; color: #111827; }
+  .ctext { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; line-height: 1.5; margin-top: 6px; border-top: 1px dashed #d1d5db; padding-top: 6px; }
+  .empty { color: #9ca3af; font-size: 13px; padding: 12px; text-align: center; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<header>
+  <h1>Vector vs BM25 vs Hybrid (RRF) — 테스트 질문 10개</h1>
+  <p>BM25 토큰: kiwipiepy 내용어(NNG·NNP·VV·VA·XR·SL·SN) · RRF 후보: 각 방식 Top-20 · 열당 Top-5 표시</p>
+</header>
+<div class="legend"><span><span class="sw" style="background:#dbeafe"></span>여러 방식에 함께 나온 청크(같은 색)</span><span><span class="sw" style="background:#fde68a"></span>BM25 열에만 나온 청크(테두리 강조)</span><span>score: Vector = 코사인 유사도 · BM25 = BM25 점수 · RRF = Σ 1/(60+순위)</span></div>
+<main>
+<section class="q"><div class="qhead"><b>q01</b> 치아관련 질병은 어떤 기준으로 정하나요? <span class="tag in">약관 내</span><span class="stat">공통 청크 5개 · BM25에만 2개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · Vector <span class="score">0.875</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>2위</b> · Vector <span class="score">0.8723</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0052</div><details><summary> 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |  - 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, …</summary><div class="ctext"> 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |
+
+- 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, 복 구, 대체치료를 한 경우
+6. 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른 원인(치아 교모증, 치경부 마모증 등)인 경우
+7. 라미네이트, 잇몸성형 등 미용 상의 치료나 치아</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>3위</b> · Vector <span class="score">0.8692</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0012</div><details><summary>## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정  - ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 …</summary><div class="ctext">## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정
+
+- ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 &amp;lt;부표5&amp;gt; "치아관련 질병 분류표"에 해당하는 항목을 말합 니다.
+- ② 이 계약에 있어서 "치아치료"란 치과의사에 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>4위</b> · Vector <span class="score">0.8606</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0051</div><details><summary>은 경우             | 충전치료보험금        | | 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 …</summary><div class="ctext">은 경우             | 충전치료보험금        |
+| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |
+| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(</div></details></div><div class="card" style=""><div class="chead"><b>5위</b> · Vector <span class="score">0.8601</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0067</div><details><summary>았으나 치과의사와 치료일정 협의를 사유로 보험기간 만료후 계속 하여 진단과 관련된 직접적인 치료를 하는 경우, 보험기간 만료이후 180일이내의 치아치료는 해당 치…</summary><div class="ctext">았으나 치과의사와 치료일정 협의를 사유로 보험기간 만료후 계속 하여 진단과 관련된 직접적인 치료를 하는 경우, 보험기간 만료이후 180일이내의 치아치료는 해당 치료보험금을 지급합니다. 이 경우 해당 사실을 입증할만한 문서화된 기록 또는 증거가 있어야 합니다.
+
+&lt;!-- image --&gt;
+
+&lt;!-- image --&gt;</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card bm25only" style=""><div class="chead"><b>1위</b> · BM25 <span class="score">2.8802</span> <span class="badge">BM25에만</span></div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0026</div><details><summary> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다. - ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 …</summary><div class="ctext"> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다.
+- ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 정한 파노라마 촬영 급여 인정기준 외에 파노라마 촬영 급여 인정기준에 해당하는 경 우에는 그 치료도 포함하는 것으로 합니다.
+
+## 제2관 보험금의 지급
+
+</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>2위</b> · BM25 <span class="score">2.7845</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0012</div><details><summary>## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정  - ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 …</summary><div class="ctext">## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정
+
+- ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 &amp;lt;부표5&amp;gt; "치아관련 질병 분류표"에 해당하는 항목을 말합 니다.
+- ② 이 계약에 있어서 "치아치료"란 치과의사에 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정</div></details></div><div class="card bm25only" style=""><div class="chead"><b>3위</b> · BM25 <span class="score">2.6272</span> <span class="badge">BM25에만</span></div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0022</div><details><summary>인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정…</summary><div class="ctext">인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정한 "치석제거(스케일링)치료 급여 인정 기준"을 따릅니다.
+
+</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>4위</b> · BM25 <span class="score">2.5564</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>5위</b> · BM25 <span class="score">2.5279</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0052</div><details><summary> 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |  - 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, …</summary><div class="ctext"> 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |
+
+- 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, 복 구, 대체치료를 한 경우
+6. 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른 원인(치아 교모증, 치경부 마모증 등)인 경우
+7. 라미네이트, 잇몸성형 등 미용 상의 치료나 치아</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#dbeafe"><div class="chead"><b>1위</b> · RRF <span class="score">0.032002</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0012</div><details><summary>## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정  - ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 …</summary><div class="ctext">## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정
+
+- ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 &amp;lt;부표5&amp;gt; "치아관련 질병 분류표"에 해당하는 항목을 말합 니다.
+- ② 이 계약에 있어서 "치아치료"란 치과의사에 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>2위</b> · RRF <span class="score">0.031514</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0052</div><details><summary> 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |  - 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, …</summary><div class="ctext"> 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |
+
+- 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, 복 구, 대체치료를 한 경우
+6. 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른 원인(치아 교모증, 치경부 마모증 등)인 경우
+7. 라미네이트, 잇몸성형 등 미용 상의 치료나 치아</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>3위</b> · RRF <span class="score">0.030777</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0051</div><details><summary>은 경우             | 충전치료보험금        | | 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 …</summary><div class="ctext">은 경우             | 충전치료보험금        |
+| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |
+| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>4위</b> · RRF <span class="score">0.030679</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>5위</b> · RRF <span class="score">0.029324</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q02</b> 크라운치료란 무엇인가요? <span class="tag in">약관 내</span><span class="stat">공통 청크 5개 · BM25에만 1개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style=""><div class="chead"><b>1위</b> · Vector <span class="score">0.8993</span> </div><div class="cmeta">38쪽 · 제2조의5 "크라운치료"의 정의 · c0014</div><details><summary>## 제2조의5 "크라운치료"의 정의  이 계약에 있어서 "크라운치료"란 치관장착(Crown)치료를 말하며 치아에 손상이 생겨 삭제량이 많은 경우 또는 신경치료로…</summary><div class="ctext">## 제2조의5 "크라운치료"의 정의
+
+이 계약에 있어서 "크라운치료"란 치관장착(Crown)치료를 말하며 치아에 손상이 생겨 삭제량이 많은 경우 또는 신경치료로 인해 치아의 강도가 약 해질 것이 예상되는 경우 등에 치아 전체를 금속 등의 재료로 씌우는 치 료를 말합니다.
+
+</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>2위</b> · Vector <span class="score">0.8702</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0054</div><details><summary>는 치료보험금을 지급합니다. - ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로…</summary><div class="ctext">는 치료보험금을 지급합니다.
+- ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치 료, 충전치료 또는 치수치료(신경치료)를 한 경우에는 해당 치료보험금 을 지급합니다.
+- ⑯ 제3조(보험금의 지급사유)에서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>3위</b> · Vector <span class="score">0.8685</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0064</div><details><summary>"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감…</summary><div class="ctext">"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 크라운치료보험금을 지급하 며, 보험금 감액지급과 관련한 사항은 크라운치료 완료일을 기준으로 계산합니다.
+
+- ⑲ 제3조(보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>4위</b> · Vector <span class="score">0.8637</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0028</div><details><summary> 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 크라운치료」를 받았을 때 : 크라운치 료보험금 (치료치아 1개당, 최초계약의 계약일부터 2…</summary><div class="ctext"> 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 크라운치료」를 받았을 때 : 크라운치 료보험금 (치료치아 1개당, 최초계약의 계약일부터 2년 미만 연간 "유치 3개, 영구치 3개" 한도, 최초계약의 계약일부터 2년 이후 및 갱신계약의 경우 개수 제한 없음)
+2. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 </div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>5위</b> · Vector <span class="score">0.8601</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0049</div><details><summary>위에  | 지급하지 않는 사유                                                         | 해당 치료보험금       …</summary><div class="ctext">위에
+
+| 지급하지 않는 사유                                                         | 해당 치료보험금       |
+|--------------------------------------------------------------------|----------------|
+| 「크라운치료보장개시일 전에 치아관</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#fce7f3"><div class="chead"><b>1위</b> · BM25 <span class="score">3.6457</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div><div class="card bm25only" style=""><div class="chead"><b>2위</b> · BM25 <span class="score">3.619</span> <span class="badge">BM25에만</span></div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0058</div><details><summary>--------|------------------------------------------------|-------| | 크라운         | 최초계약의 계…</summary><div class="ctext">--------|------------------------------------------------|-------|
+| 크라운         | 최초계약의 계약일부터 2년미만        | 유치 연간 3개 영구치 연간 3개 | 연간 보장한도(연간 치료한 치아 기준)를 초과하여 치료한 치아는 금을 지급하지 않음 | 개수 보험 |
+| 크라운        </div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>3위</b> · BM25 <span class="score">3.5975</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0054</div><details><summary>는 치료보험금을 지급합니다. - ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로…</summary><div class="ctext">는 치료보험금을 지급합니다.
+- ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치 료, 충전치료 또는 치수치료(신경치료)를 한 경우에는 해당 치료보험금 을 지급합니다.
+- ⑯ 제3조(보험금의 지급사유)에서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>4위</b> · BM25 <span class="score">3.5495</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0049</div><details><summary>위에  | 지급하지 않는 사유                                                         | 해당 치료보험금       …</summary><div class="ctext">위에
+
+| 지급하지 않는 사유                                                         | 해당 치료보험금       |
+|--------------------------------------------------------------------|----------------|
+| 「크라운치료보장개시일 전에 치아관</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>5위</b> · BM25 <span class="score">3.4505</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0064</div><details><summary>"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감…</summary><div class="ctext">"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 크라운치료보험금을 지급하 며, 보험금 감액지급과 관련한 사항은 크라운치료 완료일을 기준으로 계산합니다.
+
+- ⑲ 제3조(보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#fee2e2"><div class="chead"><b>1위</b> · RRF <span class="score">0.032002</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0054</div><details><summary>는 치료보험금을 지급합니다. - ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로…</summary><div class="ctext">는 치료보험금을 지급합니다.
+- ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치 료, 충전치료 또는 치수치료(신경치료)를 한 경우에는 해당 치료보험금 을 지급합니다.
+- ⑯ 제3조(보험금의 지급사유)에서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>2위</b> · RRF <span class="score">0.031258</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0064</div><details><summary>"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감…</summary><div class="ctext">"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 크라운치료보험금을 지급하 며, 보험금 감액지급과 관련한 사항은 크라운치료 완료일을 기준으로 계산합니다.
+
+- ⑲ 제3조(보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>3위</b> · RRF <span class="score">0.03101</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0049</div><details><summary>위에  | 지급하지 않는 사유                                                         | 해당 치료보험금       …</summary><div class="ctext">위에
+
+| 지급하지 않는 사유                                                         | 해당 치료보험금       |
+|--------------------------------------------------------------------|----------------|
+| 「크라운치료보장개시일 전에 치아관</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>4위</b> · RRF <span class="score">0.030777</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0028</div><details><summary> 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 크라운치료」를 받았을 때 : 크라운치 료보험금 (치료치아 1개당, 최초계약의 계약일부터 2…</summary><div class="ctext"> 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 크라운치료」를 받았을 때 : 크라운치 료보험금 (치료치아 1개당, 최초계약의 계약일부터 2년 미만 연간 "유치 3개, 영구치 3개" 한도, 최초계약의 계약일부터 2년 이후 및 갱신계약의 경우 개수 제한 없음)
+2. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 </div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>5위</b> · RRF <span class="score">0.030478</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q03</b> 발치치료의 정의는 무엇인가요? <span class="tag in">약관 내</span><span class="stat">공통 청크 5개 · BM25에만 1개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · Vector <span class="score">0.8785</span> </div><div class="cmeta">38쪽 · 제2조의7 "발치치료"의 정의 · c0017</div><details><summary>## 제2조의7 "발치치료"의 정의  이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, …</summary><div class="ctext">## 제2조의7 "발치치료"의 정의
+
+이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, 아래의 원인으로 발치 하는 경우에는 제외합니다.
+
+1. 의치보철준비
+- 치아관련 질병 또는 재해가 직접적인 원인이 아닌 치아치료를 위 한 준비로써 치아를 발치하는 경우
+2. 치열교정과정
+- 부정치열</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>2위</b> · Vector <span class="score">0.8581</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style=""><div class="chead"><b>3위</b> · Vector <span class="score">0.856</span> </div><div class="cmeta">39쪽 · 제2조의8 "치수치료(신경치료)"의 정의 · c0019</div><details><summary>## 제2조의8 "치수치료(신경치료)"의 정의  이 계약에 있어서 "치수치료(신경치료)"란 치아내부에 있는 치수(혈관이 밀 집한 연조직)가 충치에 감염되거나 치아…</summary><div class="ctext">## 제2조의8 "치수치료(신경치료)"의 정의
+
+이 계약에 있어서 "치수치료(신경치료)"란 치아내부에 있는 치수(혈관이 밀 집한 연조직)가 충치에 감염되거나 치아파절 등의 외상으로 노출되는 경 우, 치수를 제거하여 통증이나 기타증상을 없애고 치아가 제자리에서 기능 을 할 수 있도록 보존하는 치료를 말합니다.
+
+</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>4위</b> · Vector <span class="score">0.8479</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0030</div><details><summary>인  - 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당) …</summary><div class="ctext">인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당)
+4. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 치수치료(신경치료)보장개시일 이후에 치수치료(신경치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>5위</b> · Vector <span class="score">0.8375</span> </div><div class="cmeta">39쪽 · 제2조의7 "발치치료"의 정의 · c0018</div><details><summary>료를 위 한 준비로써 치아를 발치하는 경우 2. 치열교정과정 - 부정치열을 교정하기 위하여 치아를 발치하는 경우 3. 맹출장애 - 부분매복되거나, 완전매복되어 발…</summary><div class="ctext">료를 위 한 준비로써 치아를 발치하는 경우
+2. 치열교정과정
+- 부정치열을 교정하기 위하여 치아를 발치하는 경우
+3. 맹출장애
+- 부분매복되거나, 완전매복되어 발치하는 경우
+
+</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · BM25 <span class="score">6.7575</span> </div><div class="cmeta">38쪽 · 제2조의7 "발치치료"의 정의 · c0017</div><details><summary>## 제2조의7 "발치치료"의 정의  이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, …</summary><div class="ctext">## 제2조의7 "발치치료"의 정의
+
+이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, 아래의 원인으로 발치 하는 경우에는 제외합니다.
+
+1. 의치보철준비
+- 치아관련 질병 또는 재해가 직접적인 원인이 아닌 치아치료를 위 한 준비로써 치아를 발치하는 경우
+2. 치열교정과정
+- 부정치열</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>2위</b> · BM25 <span class="score">5.1441</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0051</div><details><summary>은 경우             | 충전치료보험금        | | 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 …</summary><div class="ctext">은 경우             | 충전치료보험금        |
+| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |
+| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>3위</b> · BM25 <span class="score">5.0472</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0030</div><details><summary>인  - 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당) …</summary><div class="ctext">인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당)
+4. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 치수치료(신경치료)보장개시일 이후에 치수치료(신경치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>4위</b> · BM25 <span class="score">4.5321</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card bm25only" style=""><div class="chead"><b>5위</b> · BM25 <span class="score">4.2672</span> <span class="badge">BM25에만</span></div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0029</div><details><summary>보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전…</summary><div class="ctext">보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전치료」를 받았을 때 : 충전치료보험금 (치료치아 1개당)
+3. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · RRF <span class="score">0.032787</span> </div><div class="cmeta">38쪽 · 제2조의7 "발치치료"의 정의 · c0017</div><details><summary>## 제2조의7 "발치치료"의 정의  이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, …</summary><div class="ctext">## 제2조의7 "발치치료"의 정의
+
+이 계약에 있어서 "발치치료"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, 아래의 원인으로 발치 하는 경우에는 제외합니다.
+
+1. 의치보철준비
+- 치아관련 질병 또는 재해가 직접적인 원인이 아닌 치아치료를 위 한 준비로써 치아를 발치하는 경우
+2. 치열교정과정
+- 부정치열</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>2위</b> · RRF <span class="score">0.031754</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>3위</b> · RRF <span class="score">0.031498</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0030</div><details><summary>인  - 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당) …</summary><div class="ctext">인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당)
+4. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 치수치료(신경치료)보장개시일 이후에 치수치료(신경치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>4위</b> · RRF <span class="score">0.031281</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0051</div><details><summary>은 경우             | 충전치료보험금        | | 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 …</summary><div class="ctext">은 경우             | 충전치료보험금        |
+| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |
+| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>5위</b> · RRF <span class="score">0.030536</span> </div><div class="cmeta">39쪽 · 제2조의7 "발치치료"의 정의 · c0018</div><details><summary>료를 위 한 준비로써 치아를 발치하는 경우 2. 치열교정과정 - 부정치열을 교정하기 위하여 치아를 발치하는 경우 3. 맹출장애 - 부분매복되거나, 완전매복되어 발…</summary><div class="ctext">료를 위 한 준비로써 치아를 발치하는 경우
+2. 치열교정과정
+- 부정치열을 교정하기 위하여 치아를 발치하는 경우
+3. 맹출장애
+- 부분매복되거나, 완전매복되어 발치하는 경우
+
+</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q04</b> 약관에서 질병 분류는 어떤 기준을 따르나요? <span class="tag in">약관 내</span><span class="stat">공통 청크 5개 · BM25에만 0개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#fef9c3"><div class="chead"><b>1위</b> · Vector <span class="score">0.8873</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0006</div><details><summary>의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질…</summary><div class="ctext">의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질의 유 사성에 따라 체계적으로 유형화한 것
+
+## 사례예시
+
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>2위</b> · Vector <span class="score">0.8872</span> </div><div class="cmeta">36쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0004</div><details><summary>경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다. - ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질…</summary><div class="ctext">경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다.
+- ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질병의 진단 및 재해 발생 당시의 한국표준질병·사인분류를 기준으로 하며, 이후 한국표준질 병·사인분류 개정으로 분류코드가 변경되더라도 이 약관(특약포함)에서
+
+보장하는 분류코드의 해당 여부를 다시 판</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>3위</b> · Vector <span class="score">0.8866</span> </div><div class="cmeta">36쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0005</div><details><summary>더라도 이 약관(특약포함)에서  보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.  - ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도…</summary><div class="ctext">더라도 이 약관(특약포함)에서
+
+보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.
+
+- ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도로 정 한 경우에는 그에 따릅니다.
+
+## 한국표준질병 ․ 사인분류
+
+국민의 보건의료 복지행정의 수행과 의학연구를 위해 한국인의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>4위</b> · Vector <span class="score">0.8841</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0007</div><details><summary>서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급…</summary><div class="ctext">서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급사유로 보지 않습니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당되지 않으나, 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>5위</b> · Vector <span class="score">0.8777</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0008</div><details><summary> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다. - 피보험자가 제…</summary><div class="ctext"> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하지 않는 질병으로 보험금 청구가 되어 보험금 지급이 거절되었으나, 이 후 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준에서는 보장</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#fee2e2"><div class="chead"><b>1위</b> · BM25 <span class="score">7.3277</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0007</div><details><summary>서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급…</summary><div class="ctext">서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급사유로 보지 않습니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당되지 않으나, 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>2위</b> · BM25 <span class="score">7.2654</span> </div><div class="cmeta">36쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0005</div><details><summary>더라도 이 약관(특약포함)에서  보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.  - ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도…</summary><div class="ctext">더라도 이 약관(특약포함)에서
+
+보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.
+
+- ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도로 정 한 경우에는 그에 따릅니다.
+
+## 한국표준질병 ․ 사인분류
+
+국민의 보건의료 복지행정의 수행과 의학연구를 위해 한국인의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>3위</b> · BM25 <span class="score">7.1908</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0008</div><details><summary> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다. - 피보험자가 제…</summary><div class="ctext"> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하지 않는 질병으로 보험금 청구가 되어 보험금 지급이 거절되었으나, 이 후 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준에서는 보장</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>4위</b> · BM25 <span class="score">7.1551</span> </div><div class="cmeta">36쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0004</div><details><summary>경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다. - ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질…</summary><div class="ctext">경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다.
+- ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질병의 진단 및 재해 발생 당시의 한국표준질병·사인분류를 기준으로 하며, 이후 한국표준질 병·사인분류 개정으로 분류코드가 변경되더라도 이 약관(특약포함)에서
+
+보장하는 분류코드의 해당 여부를 다시 판</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>5위</b> · BM25 <span class="score">6.3062</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0006</div><details><summary>의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질…</summary><div class="ctext">의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질의 유 사성에 따라 체계적으로 유형화한 것
+
+## 사례예시
+
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#fee2e2"><div class="chead"><b>1위</b> · RRF <span class="score">0.032018</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0007</div><details><summary>서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급…</summary><div class="ctext">서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급사유로 보지 않습니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당되지 않으나, 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>2위</b> · RRF <span class="score">0.032002</span> </div><div class="cmeta">36쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0005</div><details><summary>더라도 이 약관(특약포함)에서  보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.  - ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도…</summary><div class="ctext">더라도 이 약관(특약포함)에서
+
+보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.
+
+- ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도로 정 한 경우에는 그에 따릅니다.
+
+## 한국표준질병 ․ 사인분류
+
+국민의 보건의료 복지행정의 수행과 의학연구를 위해 한국인의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>3위</b> · RRF <span class="score">0.031778</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0006</div><details><summary>의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질…</summary><div class="ctext">의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질의 유 사성에 따라 체계적으로 유형화한 것
+
+## 사례예시
+
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>4위</b> · RRF <span class="score">0.031754</span> </div><div class="cmeta">36쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0004</div><details><summary>경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다. - ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질…</summary><div class="ctext">경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다.
+- ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질병의 진단 및 재해 발생 당시의 한국표준질병·사인분류를 기준으로 하며, 이후 한국표준질 병·사인분류 개정으로 분류코드가 변경되더라도 이 약관(특약포함)에서
+
+보장하는 분류코드의 해당 여부를 다시 판</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>5위</b> · RRF <span class="score">0.031258</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0008</div><details><summary> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다. - 피보험자가 제…</summary><div class="ctext"> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하지 않는 질병으로 보험금 청구가 되어 보험금 지급이 거절되었으나, 이 후 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준에서는 보장</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q05</b> 충전치료에 쓰이는 아말감은 무엇인가요? <span class="tag in">약관 내</span><span class="stat">공통 청크 5개 · BM25에만 0개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#fce7f3"><div class="chead"><b>1위</b> · Vector <span class="score">0.9021</span> </div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0016</div><details><summary>물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다. - ② 제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 …</summary><div class="ctext">물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 수은의 혼합체를 말합니다.
+- ③ 제1항의 충전치료에 사용되는 재료 중 "글래스아이노머"란 불소를 함 유한 유리같은 가루를 포함한 재료를 말합니다.
+
+</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>2위</b> · Vector <span class="score">0.8285</span> </div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0015</div><details><summary>## 제2조의6 "충전치료"의 정의  - ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도…</summary><div class="ctext">## 제2조의6 "충전치료"의 정의
+
+- ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도모하는 치료를 말하 며, 치아에 재료를 직접 수복하는 직접충전과 구강 외에서 수복물을 제 작하고 접착제를 사용하여 치아에 수복물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>3위</b> · Vector <span class="score">0.8258</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>4위</b> · Vector <span class="score">0.8245</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0029</div><details><summary>보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전…</summary><div class="ctext">보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전치료」를 받았을 때 : 충전치료보험금 (치료치아 1개당)
+3. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기</div></details></div><div class="card" style=""><div class="chead"><b>5위</b> · Vector <span class="score">0.8223</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0066</div><details><summary>에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 감액지급과 관련한 사항은 충전치료 완료일을 기준으로 계산합 니다. - ⑳ 피보험자가 각 치…</summary><div class="ctext">에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 감액지급과 관련한 사항은 충전치료 완료일을 기준으로 계산합 니다.
+- ⑳ 피보험자가 각 치아치료 보장개시일 이후 보험기간 중에 제3조(보험금 의 지급사유) 제1호부터 제5호에서 정한 치아치료가 필요하다는 진단 을 받았으나 치과의사와 치료일정 협의를 사유로 보험기간 만료후 계속 하여 진단</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#fce7f3"><div class="chead"><b>1위</b> · BM25 <span class="score">7.3797</span> </div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0016</div><details><summary>물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다. - ② 제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 …</summary><div class="ctext">물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 수은의 혼합체를 말합니다.
+- ③ 제1항의 충전치료에 사용되는 재료 중 "글래스아이노머"란 불소를 함 유한 유리같은 가루를 포함한 재료를 말합니다.
+
+</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>2위</b> · BM25 <span class="score">4.2632</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0029</div><details><summary>보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전…</summary><div class="ctext">보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전치료」를 받았을 때 : 충전치료보험금 (치료치아 1개당)
+3. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>3위</b> · BM25 <span class="score">4.168</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>4위</b> · BM25 <span class="score">4.123</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0054</div><details><summary>는 치료보험금을 지급합니다. - ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로…</summary><div class="ctext">는 치료보험금을 지급합니다.
+- ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치 료, 충전치료 또는 치수치료(신경치료)를 한 경우에는 해당 치료보험금 을 지급합니다.
+- ⑯ 제3조(보험금의 지급사유)에서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>5위</b> · BM25 <span class="score">3.8809</span> </div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0015</div><details><summary>## 제2조의6 "충전치료"의 정의  - ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도…</summary><div class="ctext">## 제2조의6 "충전치료"의 정의
+
+- ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도모하는 치료를 말하 며, 치아에 재료를 직접 수복하는 직접충전과 구강 외에서 수복물을 제 작하고 접착제를 사용하여 치아에 수복물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#fce7f3"><div class="chead"><b>1위</b> · RRF <span class="score">0.032787</span> </div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0016</div><details><summary>물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다. - ② 제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 …</summary><div class="ctext">물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의 충전치료에 사용되는 재료 중 "아말감"이란 구리, 은, 주석 등 의 합금(Alloy)과 수은의 혼합체를 말합니다.
+- ③ 제1항의 충전치료에 사용되는 재료 중 "글래스아이노머"란 불소를 함 유한 유리같은 가루를 포함한 재료를 말합니다.
+
+</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>2위</b> · RRF <span class="score">0.031754</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0029</div><details><summary>보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전…</summary><div class="ctext">보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전치료」를 받았을 때 : 충전치료보험금 (치료치아 1개당)
+3. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인
+
+- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>3위</b> · RRF <span class="score">0.031514</span> </div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0015</div><details><summary>## 제2조의6 "충전치료"의 정의  - ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도…</summary><div class="ctext">## 제2조의6 "충전치료"의 정의
+
+- ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도모하는 치료를 말하 며, 치아에 재료를 직접 수복하는 직접충전과 구강 외에서 수복물을 제 작하고 접착제를 사용하여 치아에 수복물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>4위</b> · RRF <span class="score">0.031025</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>5위</b> · RRF <span class="score">0.030331</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0054</div><details><summary>는 치료보험금을 지급합니다. - ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로…</summary><div class="ctext">는 치료보험금을 지급합니다.
+- ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치 료, 충전치료 또는 치수치료(신경치료)를 한 경우에는 해당 치료보험금 을 지급합니다.
+- ⑯ 제3조(보험금의 지급사유)에서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q06</b> 치석제거(스케일링)치료는 어떻게 정의하나요? <span class="tag in">약관 내</span><span class="stat">공통 청크 6개 · BM25에만 1개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#ccfbf1"><div class="chead"><b>1위</b> · Vector <span class="score">0.91</span> </div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0021</div><details><summary>(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 "치석제거…</summary><div class="ctext">(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 "치석제거(스케일링)치료"를 받은 경우를 말합니 다.
+- ② 제1항에도 불구하고 관련법령 등의 개정으로 "치석제거(스케일링)치료 급여 인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>2위</b> · Vector <span class="score">0.8992</span> </div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0020</div><details><summary>## 제2조의9 "치석제거(스케일링)치료"의 정의  - ① 이 계약에 있어서 "치석제거(스케일링)치료"라 함은 "국민건강보험법에 서 정한 보험급여 또는 의료급여법…</summary><div class="ctext">## 제2조의9 "치석제거(스케일링)치료"의 정의
+
+- ① 이 계약에 있어서 "치석제거(스케일링)치료"라 함은 "국민건강보험법에 서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 치주질환 (잇몸질환)치료를 목적으로 치석제거(스케일링)치료가 필요하다고 인정 한 기준[이하 "치석제거(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>3위</b> · Vector <span class="score">0.8931</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style=""><div class="chead"><b>4위</b> · Vector <span class="score">0.8911</span> </div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0022</div><details><summary>인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정…</summary><div class="ctext">인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정한 "치석제거(스케일링)치료 급여 인정 기준"을 따릅니다.
+
+</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>5위</b> · Vector <span class="score">0.8905</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0031</div><details><summary>치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당) 5. 보험기간 중 …</summary><div class="ctext">치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당)
+5. 보험기간 중 피보험자가 「치석제거(스케일링)치료보장개시일 이후에 치주질환(잇몸질환)치료를 위한 치석제거(스케일링)치료를 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#ede9fe"><div class="chead"><b>1위</b> · BM25 <span class="score">11.6115</span> </div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0020</div><details><summary>## 제2조의9 "치석제거(스케일링)치료"의 정의  - ① 이 계약에 있어서 "치석제거(스케일링)치료"라 함은 "국민건강보험법에 서 정한 보험급여 또는 의료급여법…</summary><div class="ctext">## 제2조의9 "치석제거(스케일링)치료"의 정의
+
+- ① 이 계약에 있어서 "치석제거(스케일링)치료"라 함은 "국민건강보험법에 서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 치주질환 (잇몸질환)치료를 목적으로 치석제거(스케일링)치료가 필요하다고 인정 한 기준[이하 "치석제거(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>2위</b> · BM25 <span class="score">8.5719</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0048</div><details><summary>치한 경우 2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우 3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 …</summary><div class="ctext">치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우
+3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 경우
+4. 다른 치아치료를 위하여 임시 치아치료를 한 경우
+5. 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 부위에
+
+| 지급하지 않는 사유                        </div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>3위</b> · BM25 <span class="score">8.285</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0061</div><details><summary>        | -                                              |       | | 치수치료 (신경치료) |        …</summary><div class="ctext">        | -                                              |       |
+| 치수치료 (신경치료) |                         |                    | -                                              |       |
+| 치석제거 (스케일링)</div></details></div><div class="card bm25only" style=""><div class="chead"><b>4위</b> · BM25 <span class="score">8.0249</span> <span class="badge">BM25에만</span></div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0047</div><details><summary>며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다. - ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험…</summary><div class="ctext">며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험금을 지급하지 않습니다.
+1. 「치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대 하여 해당 치아치료를 받거나 발치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>5위</b> · BM25 <span class="score">7.8468</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0031</div><details><summary>치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당) 5. 보험기간 중 …</summary><div class="ctext">치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당)
+5. 보험기간 중 피보험자가 「치석제거(스케일링)치료보장개시일 이후에 치주질환(잇몸질환)치료를 위한 치석제거(스케일링)치료를 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#ede9fe"><div class="chead"><b>1위</b> · RRF <span class="score">0.032522</span> </div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0020</div><details><summary>## 제2조의9 "치석제거(스케일링)치료"의 정의  - ① 이 계약에 있어서 "치석제거(스케일링)치료"라 함은 "국민건강보험법에 서 정한 보험급여 또는 의료급여법…</summary><div class="ctext">## 제2조의9 "치석제거(스케일링)치료"의 정의
+
+- ① 이 계약에 있어서 "치석제거(스케일링)치료"라 함은 "국민건강보험법에 서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 치주질환 (잇몸질환)치료를 목적으로 치석제거(스케일링)치료가 필요하다고 인정 한 기준[이하 "치석제거(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>2위</b> · RRF <span class="score">0.031025</span> </div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0013</div><details><summary> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 …</summary><div class="ctext"> 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정의), 제2조의7("발치치료"의 정 의), 제2조의8["치수치료(신경치료)"의 정의] 및 제2조의9["치석제거(스 케일링)치료"의 정의]에서 정한 치료를 말합니다.
+- ③ "치아관련 질병" 및 "치아치료"의 진단확정은 의료기관의 치과의사에 의합니다.
+
+</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>3위</b> · RRF <span class="score">0.031025</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0061</div><details><summary>        | -                                              |       | | 치수치료 (신경치료) |        …</summary><div class="ctext">        | -                                              |       |
+| 치수치료 (신경치료) |                         |                    | -                                              |       |
+| 치석제거 (스케일링)</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>4위</b> · RRF <span class="score">0.030886</span> </div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0021</div><details><summary>(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 "치석제거…</summary><div class="ctext">(스케일링)치료 급여 인정 기준"이라 합니다]에 해당하는 경우로서 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 "치석제거(스케일링)치료"를 받은 경우를 말합니 다.
+- ② 제1항에도 불구하고 관련법령 등의 개정으로 "치석제거(스케일링)치료 급여 인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>5위</b> · RRF <span class="score">0.030835</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0048</div><details><summary>치한 경우 2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우 3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 …</summary><div class="ctext">치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우
+3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 경우
+4. 다른 치아치료를 위하여 임시 치아치료를 한 경우
+5. 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 부위에
+
+| 지급하지 않는 사유                        </div></details></div></div></div></section><section class="q"><div class="qhead"><b>q07</b> 파노라마 촬영의 정의를 알려 주세요. <span class="tag in">약관 내</span><span class="stat">공통 청크 5개 · BM25에만 1개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · Vector <span class="score">0.8671</span> </div><div class="cmeta">39쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0023</div><details><summary>## 제2조의10 "파노라마 촬영"의 정의  - ① 이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급…</summary><div class="ctext">## 제2조의10 "파노라마 촬영"의 정의
+
+- ① 이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 파노라마 촬영이 필 요하다고 인정한 기준(이하 "파노라마 촬영 급여 인정 기준"이라고 합
+
+니다)에 해당하는 경우로써 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>2위</b> · Vector <span class="score">0.8512</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0033</div><details><summary> 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관…</summary><div class="ctext"> 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의료급여법에 정한 의료급여 항목에 해당하는 파노라 마 촬영」을 받았을 때 : 파노라마 촬영보험금 (연간 1회 한도)
+
+</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>3위</b> · Vector <span class="score">0.849</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0032</div><details><summary>험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조) 한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의 료급여법에 정한 의료급여…</summary><div class="ctext">험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조) 한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의 료급여법에 정한 의료급여 항목에 해당하는 치석제거(스케일링)치료」 를 받았을 때 : 치석제거(스케일링)치료보험금 (연간 1회 한도)
+6. 보험기간 중 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>4위</b> · Vector <span class="score">0.8463</span> </div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0025</div><details><summary>      | G9701    | | 파노라마 특수(악관절, 악골절단면) | G9761    |  - ② 제1항에도 불구하고 관련법령 등의 개정으로 "파노라마 촬…</summary><div class="ctext">      | G9701    |
+| 파노라마 특수(악관절, 악골절단면) | G9761    |
+
+- ② 제1항에도 불구하고 관련법령 등의 개정으로 "파노라마 촬영 급여 인 정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보 험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>5위</b> · Vector <span class="score">0.8445</span> </div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0026</div><details><summary> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다. - ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 …</summary><div class="ctext"> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다.
+- ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 정한 파노라마 촬영 급여 인정기준 외에 파노라마 촬영 급여 인정기준에 해당하는 경 우에는 그 치료도 포함하는 것으로 합니다.
+
+## 제2관 보험금의 지급
+
+</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · BM25 <span class="score">8.589</span> </div><div class="cmeta">39쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0023</div><details><summary>## 제2조의10 "파노라마 촬영"의 정의  - ① 이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급…</summary><div class="ctext">## 제2조의10 "파노라마 촬영"의 정의
+
+- ① 이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 파노라마 촬영이 필 요하다고 인정한 기준(이하 "파노라마 촬영 급여 인정 기준"이라고 합
+
+니다)에 해당하는 경우로써 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>2위</b> · BM25 <span class="score">6.6919</span> </div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0026</div><details><summary> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다. - ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 …</summary><div class="ctext"> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다.
+- ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 정한 파노라마 촬영 급여 인정기준 외에 파노라마 촬영 급여 인정기준에 해당하는 경 우에는 그 치료도 포함하는 것으로 합니다.
+
+## 제2관 보험금의 지급
+
+</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>3위</b> · BM25 <span class="score">6.6826</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0033</div><details><summary> 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관…</summary><div class="ctext"> 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의료급여법에 정한 의료급여 항목에 해당하는 파노라 마 촬영」을 받았을 때 : 파노라마 촬영보험금 (연간 1회 한도)
+
+</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>4위</b> · BM25 <span class="score">5.988</span> </div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0025</div><details><summary>      | G9701    | | 파노라마 특수(악관절, 악골절단면) | G9761    |  - ② 제1항에도 불구하고 관련법령 등의 개정으로 "파노라마 촬…</summary><div class="ctext">      | G9701    |
+| 파노라마 특수(악관절, 악골절단면) | G9761    |
+
+- ② 제1항에도 불구하고 관련법령 등의 개정으로 "파노라마 촬영 급여 인 정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보 험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급</div></details></div><div class="card bm25only" style=""><div class="chead"><b>5위</b> · BM25 <span class="score">5.8302</span> <span class="badge">BM25에만</span></div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0062</div><details><summary>                 |       | | 치석제거 (스케일링) | 연간 1회                   | 연간 1회              | …</summary><div class="ctext">                 |       |
+| 치석제거 (스케일링) | 연간 1회                   | 연간 1회              |                                                |       |
+| 파노라마 촬영     | 연간 1회                   | 연간 1회      </div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · RRF <span class="score">0.032787</span> </div><div class="cmeta">39쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0023</div><details><summary>## 제2조의10 "파노라마 촬영"의 정의  - ① 이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급…</summary><div class="ctext">## 제2조의10 "파노라마 촬영"의 정의
+
+- ① 이 계약에 있어서 "파노라마 촬영"이라 함은 "국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급여"에서 파노라마 촬영이 필 요하다고 인정한 기준(이하 "파노라마 촬영 급여 인정 기준"이라고 합
+
+니다)에 해당하는 경우로써 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)한 의료기</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>2위</b> · RRF <span class="score">0.032002</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0033</div><details><summary> 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관…</summary><div class="ctext"> 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&amp;lt;별첨1&amp;gt; 참조)한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의료급여법에 정한 의료급여 항목에 해당하는 파노라 마 촬영」을 받았을 때 : 파노라마 촬영보험금 (연간 1회 한도)
+
+</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>3위</b> · RRF <span class="score">0.031514</span> </div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0026</div><details><summary> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다. - ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 …</summary><div class="ctext"> 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급여 인정 기준"을 따릅니다.
+- ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 정한 파노라마 촬영 급여 인정기준 외에 파노라마 촬영 급여 인정기준에 해당하는 경 우에는 그 치료도 포함하는 것으로 합니다.
+
+## 제2관 보험금의 지급
+
+</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>4위</b> · RRF <span class="score">0.03125</span> </div><div class="cmeta">40쪽 · 제2조의10 "파노라마 촬영"의 정의 · c0025</div><details><summary>      | G9701    | | 파노라마 특수(악관절, 악골절단면) | G9761    |  - ② 제1항에도 불구하고 관련법령 등의 개정으로 "파노라마 촬…</summary><div class="ctext">      | G9701    |
+| 파노라마 특수(악관절, 악골절단면) | G9761    |
+
+- ② 제1항에도 불구하고 관련법령 등의 개정으로 "파노라마 촬영 급여 인 정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보 험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 "파노라마 촬영 급</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>5위</b> · RRF <span class="score">0.030798</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0032</div><details><summary>험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조) 한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의 료급여법에 정한 의료급여…</summary><div class="ctext">험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조) 한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의 료급여법에 정한 의료급여 항목에 해당하는 치석제거(스케일링)치료」 를 받았을 때 : 치석제거(스케일링)치료보험금 (연간 1회 한도)
+6. 보험기간 중 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q08</b> 보험금을 지급하는 사유는 무엇인가요? <span class="tag in">약관 내</span><span class="stat">공통 청크 4개 · BM25에만 2개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#fef9c3"><div class="chead"><b>1위</b> · Vector <span class="score">0.8842</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0027</div><details><summary>## 제3조 보험금의 지급사유  회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&amp;lt;부표1&amp;gt;"보험금 지급기…</summary><div class="ctext">## 제3조 보험금의 지급사유
+
+회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&amp;lt;부표1&amp;gt;"보험금 지급기준표" 참조)을 지급합니다.
+
+1. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 </div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>2위</b> · Vector <span class="score">0.8832</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0045</div><details><summary>익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3…</summary><div class="ctext">익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3조(의료기관)에 규정(&amp;lt;별첨1&amp;gt; 참조)한 종합 병원 소속 전문의 중에서 정하며, 보험금 지급사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑫ 계약자와 회사가 보험료 납입면제사</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>3위</b> · Vector <span class="score">0.8765</span> </div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0007</div><details><summary>서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급…</summary><div class="ctext">서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급사유로 보지 않습니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당되지 않으나, 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>4위</b> · Vector <span class="score">0.8752</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0065</div><details><summary>보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서…</summary><div class="ctext">보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 </div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>5위</b> · Vector <span class="score">0.8732</span> </div><div class="cmeta">41쪽 · 제4조 보험금 지급에 관한 세부규정 · c0036</div><details><summary>이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우 - ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보…</summary><div class="ctext">이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우
+- ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보험금 지급사유 중 해당 재해와 관련한 보험금을 지급하 지 않고, 보험료 납입면제사유 중 해당 재해와 관련한 보험료납입을 면제
+
+하지 않습니다.
+
+- ③ 제1항에서 장해지급률이 재해일 또는 질병의 진</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#dcfce7"><div class="chead"><b>1위</b> · BM25 <span class="score">2.4329</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0065</div><details><summary>보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서…</summary><div class="ctext">보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 </div></details></div><div class="card bm25only" style=""><div class="chead"><b>2위</b> · BM25 <span class="score">2.2911</span> <span class="badge">BM25에만</span></div><div class="cmeta">39쪽 · 제2조의9 "치석제거(스케일링)치료"의 정의 · c0022</div><details><summary>인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정…</summary><div class="ctext">인정 기준"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정한 "치석제거(스케일링)치료 급여 인정 기준"을 따릅니다.
+
+</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>3위</b> · BM25 <span class="score">2.22</span> </div><div class="cmeta">41쪽 · 제4조 보험금 지급에 관한 세부규정 · c0036</div><details><summary>이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우 - ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보…</summary><div class="ctext">이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우
+- ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보험금 지급사유 중 해당 재해와 관련한 보험금을 지급하 지 않고, 보험료 납입면제사유 중 해당 재해와 관련한 보험료납입을 면제
+
+하지 않습니다.
+
+- ③ 제1항에서 장해지급률이 재해일 또는 질병의 진</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>4위</b> · BM25 <span class="score">2.2128</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0027</div><details><summary>## 제3조 보험금의 지급사유  회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&amp;lt;부표1&amp;gt;"보험금 지급기…</summary><div class="ctext">## 제3조 보험금의 지급사유
+
+회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&amp;lt;부표1&amp;gt;"보험금 지급기준표" 참조)을 지급합니다.
+
+1. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 </div></details></div><div class="card bm25only" style=""><div class="chead"><b>5위</b> · BM25 <span class="score">2.2097</span> <span class="badge">BM25에만</span></div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0063</div><details><summary> | 연간 1회                   | 연간 1회              | -                                       …</summary><div class="ctext"> | 연간 1회                   | 연간 1회              | -                                              |       |
+
+미만에 크라운치료보험금 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#fef9c3"><div class="chead"><b>1위</b> · RRF <span class="score">0.032018</span> </div><div class="cmeta">40쪽 · 제3조 보험금의 지급사유 · c0027</div><details><summary>## 제3조 보험금의 지급사유  회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&amp;lt;부표1&amp;gt;"보험금 지급기…</summary><div class="ctext">## 제3조 보험금의 지급사유
+
+회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&amp;lt;부표1&amp;gt;"보험금 지급기준표" 참조)을 지급합니다.
+
+1. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 </div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>2위</b> · RRF <span class="score">0.032018</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0065</div><details><summary>보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서…</summary><div class="ctext">보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 </div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>3위</b> · RRF <span class="score">0.031258</span> </div><div class="cmeta">41쪽 · 제4조 보험금 지급에 관한 세부규정 · c0036</div><details><summary>이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우 - ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보…</summary><div class="ctext">이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우
+- ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보험금 지급사유 중 해당 재해와 관련한 보험금을 지급하 지 않고, 보험료 납입면제사유 중 해당 재해와 관련한 보험료납입을 면제
+
+하지 않습니다.
+
+- ③ 제1항에서 장해지급률이 재해일 또는 질병의 진</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>4위</b> · RRF <span class="score">0.030018</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0045</div><details><summary>익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3…</summary><div class="ctext">익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3조(의료기관)에 규정(&amp;lt;별첨1&amp;gt; 참조)한 종합 병원 소속 전문의 중에서 정하며, 보험금 지급사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑫ 계약자와 회사가 보험료 납입면제사</div></details></div><div class="card" style="background:#dbeafe"><div class="chead"><b>5위</b> · RRF <span class="score">0.029631</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0064</div><details><summary>"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감…</summary><div class="ctext">"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 크라운치료보험금을 지급하 며, 보험금 감액지급과 관련한 사항은 크라운치료 완료일을 기준으로 계산합니다.
+
+- ⑲ 제3조(보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q09</b> 반려동물 진료비도 보장되나요? <span class="tag out">약관 외</span><span class="stat">공통 청크 5개 · BM25에만 3개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#fce7f3"><div class="chead"><b>1위</b> · Vector <span class="score">0.8543</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0047</div><details><summary>며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다. - ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험…</summary><div class="ctext">며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험금을 지급하지 않습니다.
+1. 「치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대 하여 해당 치아치료를 받거나 발치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)</div></details></div><div class="card" style="background:#fee2e2"><div class="chead"><b>2위</b> · Vector <span class="score">0.8485</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0048</div><details><summary>치한 경우 2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우 3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 …</summary><div class="ctext">치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우
+3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 경우
+4. 다른 치아치료를 위하여 임시 치아치료를 한 경우
+5. 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 부위에
+
+| 지급하지 않는 사유                        </div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>3위</b> · Vector <span class="score">0.8462</span> </div><div class="cmeta">41쪽 · 제3조 보험금의 지급사유 · c0031</div><details><summary>치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당) 5. 보험기간 중 …</summary><div class="ctext">치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당)
+5. 보험기간 중 피보험자가 「치석제거(스케일링)치료보장개시일 이후에 치주질환(잇몸질환)치료를 위한 치석제거(스케일링)치료를 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규정(&amp;lt;별첨1&amp;gt; 참조)</div></details></div><div class="card" style=""><div class="chead"><b>4위</b> · Vector <span class="score">0.846</span> </div><div class="cmeta">42쪽 · 제4조 보험금 지급에 관한 세부규정 · c0038</div><details><summary>4&amp;gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다. - ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간…</summary><div class="ctext">4&amp;gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다.
+- ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간(계약의 효력이 없어진 경우에는 보험기간이 10년 이상인 계약은 재해일 또는 질병의 진단 확정일부터 2년 이내로 하고, 보험기 간이 10년 미만인 계약은 재해일 또는 질병의 진단 확정일부터 1년 이</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>5위</b> · Vector <span class="score">0.8454</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0051</div><details><summary>은 경우             | 충전치료보험금        | | 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 …</summary><div class="ctext">은 경우             | 충전치료보험금        |
+| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |
+| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card bm25only" style=""><div class="chead"><b>1위</b> · BM25 <span class="score">1.1307</span> <span class="badge">BM25에만</span></div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0057</div><details><summary> | 보장한도                    | 보장한도               | 비고                                      …</summary><div class="ctext"> | 보장한도                    | 보장한도               | 비고                                             | 비고    |
+|-------------|-------------------------|--------------------|-------------------------------</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>2위</b> · BM25 <span class="score">0.9524</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0056</div><details><summary>해당 보험금을 지급합니다. 다만, "연간"이란 계약일부터 매1년 단위로 도래 하는 계약해당일 전일까지의 기간을 의미하며, 연간 보장한도 산정의 기준일자는 해당 치…</summary><div class="ctext">해당 보험금을 지급합니다. 다만, "연간"이란 계약일부터 매1년 단위로 도래 하는 계약해당일 전일까지의 기간을 의미하며, 연간 보장한도 산정의 기준일자는 해당 치아치료 완료일로 합니다.
+- ⑱ 제3조(보험금의 지급사유) 제1호의 경우 최초계약의 계약일부터 1년
+
+| 치아치료        | 보장한도                    | 보장한도       </div></details></div><div class="card bm25only" style="background:#fee2e2"><div class="chead"><b>3위</b> · BM25 <span class="score">0.9245</span> <span class="badge">BM25에만</span></div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0007</div><details><summary>서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급…</summary><div class="ctext">서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급사유로 보지 않습니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당되지 않으나, 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로</div></details></div><div class="card bm25only" style="background:#dbeafe"><div class="chead"><b>4위</b> · BM25 <span class="score">0.9138</span> <span class="badge">BM25에만</span></div><div class="cmeta">37쪽 · 제2조의2 한국표준질병·사인분류 적용 기준 · c0008</div><details><summary> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다. - 피보험자가 제…</summary><div class="ctext"> 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다.
+- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하지 않는 질병으로 보험금 청구가 되어 보험금 지급이 거절되었으나, 이 후 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준에서는 보장</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>5위</b> · BM25 <span class="score">0.8347</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#fee2e2"><div class="chead"><b>1위</b> · RRF <span class="score">0.031054</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0048</div><details><summary>치한 경우 2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우 3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 …</summary><div class="ctext">치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우
+3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 경우
+4. 다른 치아치료를 위하여 임시 치아치료를 한 경우
+5. 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 부위에
+
+| 지급하지 않는 사유                        </div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>2위</b> · RRF <span class="score">0.030679</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0047</div><details><summary>며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다. - ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험…</summary><div class="ctext">며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험금을 지급하지 않습니다.
+1. 「치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대 하여 해당 치아치료를 받거나 발치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)</div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>3위</b> · RRF <span class="score">0.030622</span> </div><div class="cmeta">44쪽 · 제4조 보험금 지급에 관한 세부규정 · c0056</div><details><summary>해당 보험금을 지급합니다. 다만, "연간"이란 계약일부터 매1년 단위로 도래 하는 계약해당일 전일까지의 기간을 의미하며, 연간 보장한도 산정의 기준일자는 해당 치…</summary><div class="ctext">해당 보험금을 지급합니다. 다만, "연간"이란 계약일부터 매1년 단위로 도래 하는 계약해당일 전일까지의 기간을 의미하며, 연간 보장한도 산정의 기준일자는 해당 치아치료 완료일로 합니다.
+- ⑱ 제3조(보험금의 지급사유) 제1호의 경우 최초계약의 계약일부터 1년
+
+| 치아치료        | 보장한도                    | 보장한도       </div></details></div><div class="card" style="background:#ffedd5"><div class="chead"><b>4위</b> · RRF <span class="score">0.03009</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0051</div><details><summary>은 경우             | 충전치료보험금        | | 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 …</summary><div class="ctext">은 경우             | 충전치료보험금        |
+| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |
+| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>5위</b> · RRF <span class="score">0.029083</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0050</div><details><summary>-|----------------| | 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           |…</summary><div class="ctext">-|----------------|
+| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |
+| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |
+| 「발</div></details></div></div></div></section><section class="q"><div class="qhead"><b>q10</b> 자동차 사고로 입원하면 입원비를 받을 수 있나요? <span class="tag out">약관 외</span><span class="stat">공통 청크 5개 · BM25에만 4개</span></div><div class="cols"><div class="col"><h3>Vector Top-5</h3><div class="card" style="background:#dbeafe"><div class="chead"><b>1위</b> · Vector <span class="score">0.854</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0045</div><details><summary>익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3…</summary><div class="ctext">익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3조(의료기관)에 규정(&amp;lt;별첨1&amp;gt; 참조)한 종합 병원 소속 전문의 중에서 정하며, 보험금 지급사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑫ 계약자와 회사가 보험료 납입면제사</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>2위</b> · Vector <span class="score">0.8471</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0065</div><details><summary>보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서…</summary><div class="ctext">보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 </div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>3위</b> · Vector <span class="score">0.8432</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0046</div><details><summary> 용은 회사가 전액 부담합니다. - ⑫ 계약자와 회사가 보험료 납입면제사유에 대해 합의하지 못할 때는 계약 자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 …</summary><div class="ctext"> 용은 회사가 전액 부담합니다.
+- ⑫ 계약자와 회사가 보험료 납입면제사유에 대해 합의하지 못할 때는 계약 자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있습니 다. 제3자는 의료법 제3조(의료기관)에 규정(&amp;lt;별첨1&amp;gt; 참조)한 종합병원 소속 전문의 중에서 정하며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니</div></details></div><div class="card" style="background:#fce7f3"><div class="chead"><b>4위</b> · Vector <span class="score">0.8424</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0047</div><details><summary>며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다. - ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험…</summary><div class="ctext">며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험금을 지급하지 않습니다.
+1. 「치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대 하여 해당 치아치료를 받거나 발치한 경우
+2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>5위</b> · Vector <span class="score">0.8415</span> </div><div class="cmeta">42쪽 · 제4조 보험금 지급에 관한 세부규정 · c0038</div><details><summary>4&amp;gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다. - ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간…</summary><div class="ctext">4&amp;gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다.
+- ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간(계약의 효력이 없어진 경우에는 보험기간이 10년 이상인 계약은 재해일 또는 질병의 진단 확정일부터 2년 이내로 하고, 보험기 간이 10년 미만인 계약은 재해일 또는 질병의 진단 확정일부터 1년 이</div></details></div></div><div class="col"><h3>BM25 Top-5</h3><div class="card" style="background:#ccfbf1"><div class="chead"><b>1위</b> · BM25 <span class="score">3.6423</span> </div><div class="cmeta">42쪽 · 제4조 보험금 지급에 관한 세부규정 · c0040</div><details><summary>t; 참조)의 구분에 준하여 장해지급률을 결정합 니다. - ⑥ 이 계약에서 "동일한 재해"의 경우 하나의 사고로 인한 재해를 말합니다. - ⑦ 제1항의 경우 하나…</summary><div class="ctext">t; 참조)의 구분에 준하여 장해지급률을 결정합 니다.
+- ⑥ 이 계약에서 "동일한 재해"의 경우 하나의 사고로 인한 재해를 말합니다.
+- ⑦ 제1항의 경우 하나의 장해가 관찰방법에 따라서 장해분류표(&amp;lt;부표4&amp;gt; 참조)상 두 가지 이상의 신체부위에서 장해로 평가되는 경우에는 그 중 높은 장해지급률을 적용합니다. 또한, 하나의 장해가 다른 장해와 통</div></details></div><div class="card bm25only" style=""><div class="chead"><b>2위</b> · BM25 <span class="score">1.9231</span> <span class="badge">BM25에만</span></div><div class="cmeta">39쪽 · 제2조의8 "치수치료(신경치료)"의 정의 · c0019</div><details><summary>## 제2조의8 "치수치료(신경치료)"의 정의  이 계약에 있어서 "치수치료(신경치료)"란 치아내부에 있는 치수(혈관이 밀 집한 연조직)가 충치에 감염되거나 치아…</summary><div class="ctext">## 제2조의8 "치수치료(신경치료)"의 정의
+
+이 계약에 있어서 "치수치료(신경치료)"란 치아내부에 있는 치수(혈관이 밀 집한 연조직)가 충치에 감염되거나 치아파절 등의 외상으로 노출되는 경 우, 치수를 제거하여 통증이나 기타증상을 없애고 치아가 제자리에서 기능 을 할 수 있도록 보존하는 치료를 말합니다.
+
+</div></details></div><div class="card bm25only" style=""><div class="chead"><b>3위</b> · BM25 <span class="score">1.6291</span> <span class="badge">BM25에만</span></div><div class="cmeta">37쪽 · 제2조의3 "유치", "영구치" 및 "치아"의 정의 · c0010</div><details><summary>## 제2조의3 "유치", "영구치" 및 "치아"의 정의  - ① 이 계약에 있어서 "유치"란 젖먹이 때 나서 아직 영구치가 나지 않은 치아를 말합니다. - ② …</summary><div class="ctext">## 제2조의3 "유치", "영구치" 및 "치아"의 정의
+
+- ① 이 계약에 있어서 "유치"란 젖먹이 때 나서 아직 영구치가 나지 않은 치아를 말합니다.
+- ② 이 계약에 있어서 "영구치"란 유치(젖니)가 빠진 후 나는 자연치아를 말합니다. 다만, 제3대구치(사랑니), 과잉치[치식에 맞지 않고 여분으로 난 치아] 및 선천적 기형치아(왜소치 등 모양 이상치아</div></details></div><div class="card bm25only" style="background:#dcfce7"><div class="chead"><b>4위</b> · BM25 <span class="score">1.604</span> <span class="badge">BM25에만</span></div><div class="cmeta">38쪽 · 제2조의6 "충전치료"의 정의 · c0015</div><details><summary>## 제2조의6 "충전치료"의 정의  - ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도…</summary><div class="ctext">## 제2조의6 "충전치료"의 정의
+
+- ① 이 계약에 있어서 "충전치료"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도모하는 치료를 말하 며, 치아에 재료를 직접 수복하는 직접충전과 구강 외에서 수복물을 제 작하고 접착제를 사용하여 치아에 수복물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.
+- ② 제1항의</div></details></div><div class="card bm25only" style="background:#dbeafe"><div class="chead"><b>5위</b> · BM25 <span class="score">1.4895</span> <span class="badge">BM25에만</span></div><div class="cmeta">38쪽 · 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정 · c0012</div><details><summary>## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정  - ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 …</summary><div class="ctext">## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정
+
+- ① 이 계약에 있어서 "치아관련 질병"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 &amp;lt;부표5&amp;gt; "치아관련 질병 분류표"에 해당하는 항목을 말합 니다.
+- ② 이 계약에 있어서 "치아치료"란 치과의사에 의한 제2조의5("크라운치 료"의 정의), 제2조의6("충전치료"의 정</div></details></div></div><div class="col"><h3>Hybrid Top-5 (RRF k=60)</h3><div class="card" style="background:#dbeafe"><div class="chead"><b>1위</b> · RRF <span class="score">0.029907</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0045</div><details><summary>익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3…</summary><div class="ctext">익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3조(의료기관)에 규정(&amp;lt;별첨1&amp;gt; 참조)한 종합 병원 소속 전문의 중에서 정하며, 보험금 지급사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.
+- ⑫ 계약자와 회사가 보험료 납입면제사</div></details></div><div class="card" style="background:#ede9fe"><div class="chead"><b>2위</b> · RRF <span class="score">0.029083</span> </div><div class="cmeta">42쪽 · 제4조 보험금 지급에 관한 세부규정 · c0038</div><details><summary>4&amp;gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다. - ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간…</summary><div class="ctext">4&amp;gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다.
+- ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간(계약의 효력이 없어진 경우에는 보험기간이 10년 이상인 계약은 재해일 또는 질병의 진단 확정일부터 2년 이내로 하고, 보험기 간이 10년 미만인 계약은 재해일 또는 질병의 진단 확정일부터 1년 이</div></details></div><div class="card" style="background:#fef9c3"><div class="chead"><b>3위</b> · RRF <span class="score">0.02886</span> </div><div class="cmeta">43쪽 · 제4조 보험금 지급에 관한 세부규정 · c0046</div><details><summary> 용은 회사가 전액 부담합니다. - ⑫ 계약자와 회사가 보험료 납입면제사유에 대해 합의하지 못할 때는 계약 자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 …</summary><div class="ctext"> 용은 회사가 전액 부담합니다.
+- ⑫ 계약자와 회사가 보험료 납입면제사유에 대해 합의하지 못할 때는 계약 자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있습니 다. 제3자는 의료법 제3조(의료기관)에 규정(&amp;lt;별첨1&amp;gt; 참조)한 종합병원 소속 전문의 중에서 정하며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니</div></details></div><div class="card" style="background:#ccfbf1"><div class="chead"><b>4위</b> · RRF <span class="score">0.016393</span> </div><div class="cmeta">42쪽 · 제4조 보험금 지급에 관한 세부규정 · c0040</div><details><summary>t; 참조)의 구분에 준하여 장해지급률을 결정합 니다. - ⑥ 이 계약에서 "동일한 재해"의 경우 하나의 사고로 인한 재해를 말합니다. - ⑦ 제1항의 경우 하나…</summary><div class="ctext">t; 참조)의 구분에 준하여 장해지급률을 결정합 니다.
+- ⑥ 이 계약에서 "동일한 재해"의 경우 하나의 사고로 인한 재해를 말합니다.
+- ⑦ 제1항의 경우 하나의 장해가 관찰방법에 따라서 장해분류표(&amp;lt;부표4&amp;gt; 참조)상 두 가지 이상의 신체부위에서 장해로 평가되는 경우에는 그 중 높은 장해지급률을 적용합니다. 또한, 하나의 장해가 다른 장해와 통</div></details></div><div class="card" style="background:#dcfce7"><div class="chead"><b>5위</b> · RRF <span class="score">0.016129</span> </div><div class="cmeta">45쪽 · 제4조 보험금 지급에 관한 세부규정 · c0065</div><details><summary>보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서…</summary><div class="ctext">보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &amp;lt;부표1&amp;gt; "보 험금 지급기준표"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 </div></details></div></div></div></section>
+</main>
+</body></html>

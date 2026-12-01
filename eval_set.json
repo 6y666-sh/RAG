@@ -1,0 +1,90 @@
+[
+  {
+    "id": "q01",
+    "question": "치아관련 질병은 어떤 기준으로 정하나요?",
+    "in_policy": true,
+    "gold_pages": [
+      38
+    ],
+    "gold_clause": "제2조의4 치아관련 질병·치아치료의 정의 및 진단확정"
+  },
+  {
+    "id": "q02",
+    "question": "크라운치료란 무엇인가요?",
+    "in_policy": true,
+    "gold_pages": [
+      38
+    ],
+    "gold_clause": "제2조의5 크라운치료의 정의"
+  },
+  {
+    "id": "q03",
+    "question": "발치치료의 정의는 무엇인가요?",
+    "in_policy": true,
+    "gold_pages": [
+      38
+    ],
+    "gold_clause": "제2조의7 발치치료의 정의"
+  },
+  {
+    "id": "q04",
+    "question": "약관에서 질병 분류는 어떤 기준을 따르나요?",
+    "in_policy": true,
+    "gold_pages": [
+      36,
+      37
+    ],
+    "gold_clause": "제2조의2 한국표준질병·사인분류 적용 기준"
+  },
+  {
+    "id": "q05",
+    "question": "충전치료에 쓰이는 아말감은 무엇인가요?",
+    "in_policy": true,
+    "gold_pages": [
+      38
+    ],
+    "gold_clause": "제2조의6 충전치료의 정의"
+  },
+  {
+    "id": "q06",
+    "question": "치석제거(스케일링)치료는 어떻게 정의하나요?",
+    "in_policy": true,
+    "gold_pages": [
+      39
+    ],
+    "gold_clause": "제2조의9 치석제거(스케일링)치료의 정의"
+  },
+  {
+    "id": "q07",
+    "question": "파노라마 촬영의 정의를 알려 주세요.",
+    "in_policy": true,
+    "gold_pages": [
+      39
+    ],
+    "gold_clause": "제2조의10 파노라마 촬영의 정의"
+  },
+  {
+    "id": "q08",
+    "question": "보험금을 지급하는 사유는 무엇인가요?",
+    "in_policy": true,
+    "gold_pages": [
+      40,
+      41
+    ],
+    "gold_clause": "제3조 보험금의 지급사유"
+  },
+  {
+    "id": "q09",
+    "question": "반려동물 진료비도 보장되나요?",
+    "in_policy": false,
+    "gold_pages": [],
+    "gold_clause": null
+  },
+  {
+    "id": "q10",
+    "question": "자동차 사고로 입원하면 입원비를 받을 수 있나요?",
+    "in_policy": false,
+    "gold_pages": [],
+    "gold_clause": null
+  }
+]

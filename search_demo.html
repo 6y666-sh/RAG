@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관 벡터 검색 데모</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", sans-serif; background: #f4f5f7; color: #1f2937; }
+  header { background: #1f2937; color: #fff; padding: 12px 18px; }
+  header h1 { font-size: 17px; margin: 0 0 3px; }
+  header p { margin: 0; font-size: 12px; color: #cbd5e1; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; padding: 14px; height: calc(100vh - 66px); }
+  .left { overflow-y: auto; min-width: 0; }
+  .panel { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  input[type=text] { flex: 1; min-width: 240px; padding: 9px 11px; font-size: 15px; border: 1px solid #9ca3af; border-radius: 6px; }
+  select, button { font-size: 14px; padding: 8px 12px; border-radius: 6px; border: 1px solid #9ca3af; background: #fff; cursor: pointer; }
+  button.primary { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  label.slider { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  input[type=range] { width: 200px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .qbtns button { font-size: 12.5px; padding: 5px 9px; background: #eef2ff; border-color: #c7d2fe; }
+  .status { font-size: 13px; color: #4b5563; margin: 4px 0 10px; }
+  .none { text-align: center; padding: 34px 10px; font-size: 20px; font-weight: 700; color: #9ca3af; border: 2px dashed #d1d5db; border-radius: 8px; background: #fff; }
+  .result { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+  .result.dim { opacity: 0.35; }
+  .rhead { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #374151; margin-bottom: 6px; }
+  .rhead b { color: #111827; }
+  .score { font-family: "SF Mono", Menlo, monospace; color: #4338ca; font-weight: 600; }
+  .clause { color: #065f46; }
+  .rtext { white-space: pre-wrap; word-break: break-word; font-size: 13.5px; line-height: 1.55; }
+  /* 오른쪽 탭 */
+  aside { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; display: flex; flex-direction: column; min-height: 0; }
+  .tabs { display: flex; border-bottom: 1px solid #d1d5db; }
+  .tabs button { flex: 1; border: 0; border-radius: 0; padding: 10px; background: #f9fafb; font-weight: 600; }
+  .tabs button.on { background: #fff; border-bottom: 2px solid #4f46e5; color: #4338ca; }
+  .tabbody { overflow-y: auto; padding: 10px; flex: 1; }
+  .chunk { border-bottom: 1px solid #e5e7eb; padding: 8px 2px; }
+  .chunk .m { font-size: 12px; color: #4b5563; margin-bottom: 3px; }
+  .chunk .t { font-size: 12.5px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+  .q { border-bottom: 1px solid #e5e7eb; padding: 8px 2px; font-size: 13px; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+  .tag.in { background: #d1fae5; color: #065f46; }
+  .tag.out { background: #fee2e2; color: #991b1b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>약관 벡터 검색 데모</h1>
+  <p>multilingual-e5-small · Chroma 컬렉션 'policy' (코사인) · 유사도 = 1 - 거리</p>
+</header>
+
+<div class="layout">
+  <div class="left">
+    <div class="panel">
+      <div class="row">
+        <input id="q" type="text" placeholder="질문을 입력하세요 (예: 크라운치료란 무엇인가요?)">
+        <select id="k" title="Top-k">
+          <option>1</option><option>3</option><option selected>5</option><option>10</option><option>20</option>
+        </select>
+        <span style="font-size:13px;color:#4b5563">Top-k</span>
+        <button id="go" class="primary">검색</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="slider">유사도 threshold
+          <input id="th" type="range" min="0" max="1" step="0.01" value="0">
+          <span id="thv" class="score">0.00</span>
+        </label>
+      </div>
+      <div class="qbtns" id="qbtns"></div>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div id="results"></div>
+  </div>
+
+  <aside>
+    <div class="tabs">
+      <button id="tab-chunks" class="on">DB 청크</button>
+      <button id="tab-questions">테스트 질문</button>
+    </div>
+    <div class="tabbody" id="tabbody"></div>
+  </aside>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let lastResults = [];
+let lastQuery = "";
+let chunks = [];
+let questions = [];
+let tab = "chunks";
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderResults() {
+  const th = parseFloat($("th").value);
+  $("thv").textContent = th.toFixed(2);
+  const box = $("results");
+  if (!lastQuery) { box.innerHTML = ""; $("status").textContent = ""; return; }
+
+  const above = lastResults.filter((r) => r.score >= th).length;
+  $("status").textContent =
+    `질문: "${lastQuery}" · 결과 ${lastResults.length}개 · threshold(${th.toFixed(2)}) 이상 ${above}개`;
+
+  if (lastResults.length === 0 || above === 0) {
+    box.innerHTML = `<div class="none">결과 없음</div>`;
+    return;
+  }
+  box.innerHTML = lastResults.map((r, i) => {
+    const dim = r.score < th ? " dim" : "";
+    return `<div class="result${dim}">
+      <div class="rhead">
+        <span><b>${i + 1}위</b></span>
+        <span>유사도 <span class="score">${r.score.toFixed(4)}</span></span>
+        <span><b>${esc(r.page)}쪽</b></span>
+        <span class="clause">${esc(r.clause || "(조항 없음)")}</span>
+        <span style="color:#9ca3af">${esc(r.chunk_id)}</span>
+      </div>
+      <div class="rtext">${esc(r.text)}</div>
+    </div>`;
+  }).join("");
+}
+
+async function search(q) {
+  q = (q ?? $("q").value).trim();
+  if (!q) return;
+  $("q").value = q;
+  $("status").textContent = "검색 중...";
+  try {
+    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&k=${$("k").value}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    lastQuery = q;
+    lastResults = data.results;
+    renderResults();
+  } catch (e) {
+    $("status").textContent = "오류: " + e.message;
+  }
+}
+
+function renderTab() {
+  $("tab-chunks").classList.toggle("on", tab === "chunks");
+  $("tab-questions").classList.toggle("on", tab === "questions");
+  const body = $("tabbody");
+  if (tab === "chunks") {
+    body.innerHTML = `<div class="m" style="font-size:12px;color:#4b5563;margin-bottom:6px">총 ${chunks.length}개 청크</div>` +
+      chunks.map((c) => `<div class="chunk">
+        <div class="m"><b>${esc(c.page)}쪽</b> · <span class="clause">${esc(c.clause || "(조항 없음)")}</span> · ${esc(c.chunk_id)}</div>
+        <div class="t">${esc(c.text)}</div>
+      </div>`).join("");
+  } else {
+    body.innerHTML = questions.map((q) => `<div class="q">
+        <b>${esc(q.id)}</b> ${esc(q.question)}
+        <span class="tag ${q.in_policy ? "in" : "out"}">${q.in_policy ? "약관 내" : "약관 외"}</span>
+      </div>`).join("");
+  }
+}
+
+function setTab(t) { tab = t; renderTab(); }
+
+async function init() {
+  const [cr, qr] = await Promise.all([fetch("/api/chunks"), fetch("/api/questions")]);
+  chunks = (await cr.json()).chunks;
+  questions = await qr.json();
+
+  $("qbtns").innerHTML = questions.map((q) =>
+    `<button data-q="${esc(q.question)}">${esc(q.id)} · ${esc(q.question)}</button>`).join("");
+  $("qbtns").querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => search(b.dataset.q)));
+
+  renderTab();
+}
+
+$("go").addEventListener("click", () => search());
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
+$("k").addEventListener("change", () => { if (lastQuery) search(lastQuery); });
+$("th").addEventListener("input", renderResults);
+$("tab-chunks").addEventListener("click", () => setTab("chunks"));
+$("tab-questions").addEventListener("click", () => setTab("questions"));
+
+init().catch((e) => { $("status").textContent = "초기화 오류: " + e.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "question": "치아관련 질병은 어떤 기준으로 정하나요?", "in_policy": true},
+  {"id": "q02", "question": "크라운치료란 무엇인가요?", "in_policy": true},
+  {"id": "q03", "question": "발치치료의 정의는 무엇인가요?", "in_policy": true},
+  {"id": "q04", "question": "약관에서 질병 분류는 어떤 기준을 따르나요?", "in_policy": true},
+  {"id": "q05", "question": "충전치료에 쓰이는 아말감은 무엇인가요?", "in_policy": true},
+  {"id": "q06", "question": "치석제거(스케일링)치료는 어떻게 정의하나요?", "in_policy": true},
+  {"id": "q07", "question": "파노라마 촬영의 정의를 알려 주세요.", "in_policy": true},
+  {"id": "q08", "question": "보험금을 지급하는 사유는 무엇인가요?", "in_policy": true},
+  {"id": "q09", "question": "반려동물 진료비도 보장되나요?", "in_policy": false},
+  {"id": "q10", "question": "자동차 사고로 입원하면 입원비를 받을 수 있나요?", "in_policy": false}
+]

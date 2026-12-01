@@ -1,0 +1,16 @@
+cryptography==44.0.3
+docling==2.154.0
+docling-core==2.108.0
+docling-ibm-models==4.0.5
+docling-parse==7.28.0
+docling-slim==2.154.0
+markitdown==0.1.9
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+pandas==2.2.3
+pdfminer-six==20260107
+pymupdf==1.28.2
+pymupdf4llm==0.3.4
+torch==2.2.2
+torchvision==0.17.2
+transformers==4.49.0
