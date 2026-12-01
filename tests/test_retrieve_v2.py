@@ -17,6 +17,12 @@ from pipeline.retrieve_v2 import (
 )
 
 
+@pytest.fixture(autouse=True)
+def _isolated_spend(monkeypatch):
+    """실제 캐시의 누적 비용(v3 이후 기본 한도 초과)이 테스트의 가짜 호출을 막지 않게 한다."""
+    monkeypatch.setattr(retrieve_v2, "_SPENT", {"usd": 0.0, "init": True})
+
+
 def _chunks(n=6):
     texts = [
         "[주계약] 제1조(목적) 이 계약은 피보험자의 질병 또는 상해를 보장한다",
