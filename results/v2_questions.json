@@ -7126,5 +7126,2677 @@
         "보험료 연체 해지 시 주계약과 특약의 효력 (계약의 해지, 특약의 소멸)"
       ]
     }
+  ],
+  "hybrid_rerank_p30+qr+llm-sonnet+cf|tune": [
+    {
+      "id": "q023",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00158",
+        "docling-00156",
+        "docling-00131",
+        "docling-00132",
+        "docling-00056"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "직업별 가입한도를 초과하여 청약하고 승낙 전 보험사고가 발생한 경우 초과 부분의 보험료 처리는 어떻게 하는가",
+        "승낙 전 사고 보장 직업별 가입한도 초과 청약 초과분 보험료 반환"
+      ]
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00031",
+        "docling-00197",
+        "docling-00094",
+        "docling-00104",
+        "docling-00030"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "스케일링(치석제거) 치료 시 보험금 지급률은 가입금액의 몇 %이며 연간 보상 횟수 한도는 몇 회인가요?",
+        "스케일링 보험금 지급비율 및 연간 지급횟수 한도"
+      ]
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00454",
+        "docling-00451",
+        "docling-00453",
+        "docling-00456",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": [
+        "보험금 대리청구 지정서비스특약Ⅱ에서 보험금 대리청구인을 지정할 때 성명을 기재하는 방법과 성명을 기재하지 않는 방법의 지정 예시",
+        "보험금 대리청구 지정서비스특약Ⅱ 대리청구인 지정 방법 성명 기재 및 미기재 예시"
+      ]
+    },
+    {
+      "id": "q047",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00450",
+        "docling-00451",
+        "docling-00453",
+        "docling-00455",
+        "docling-00454"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "피보험자가 질병 등으로 보험금을 직접 청구할 수 없는 경우를 대비해 지정대리청구인이 보험수익자를 대신하여 보험금을 청구하도록 하는 지정대리청구서비스특약의 목적",
+        "지정대리청구서비스특약 목적 지정대리청구인 보험금 청구 대리"
+      ]
+    },
+    {
+      "id": "q049",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00569",
+        "docling-00570",
+        "docling-00155",
+        "docling-00264",
+        "docling-00340"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "연명의료중단등결정에 따라 연명의료를 유보 또는 중단하는 경우에도 계속 시행하여야 하는 의료행위(통증 완화, 영양분 공급, 물 공급, 산소의 단순 공급)",
+        "연명의료중단 결정 시 중단 제외 의료행위 및 보험금 지급 조건"
+      ]
+    },
+    {
+      "id": "q066",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00517",
+        "docling-00518",
+        "docling-00512",
+        "docling-00514",
+        "docling-00520"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약의 특정질병분류표에서 배꼽탈장(배꼽 부위 탈장)에 해당하는 질병분류코드",
+        "특정질병분류표 배꼽탈장 분류코드 특정신체부위·질병보장제한부 인수특약"
+      ]
+    },
+    {
+      "id": "q072",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00101",
+        "docling-00307",
+        "docling-00229",
+        "docling-00100",
+        "docling-00102"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "치아가 자연적으로 마모되어 치료를 받은 경우 보험금 지급 대상에 해당하는지 여부",
+        "보험금을 지급하지 않는 사항 치아 마모 질병 보장 제외"
+      ]
+    },
+    {
+      "id": "q073",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00534",
+        "docling-00540",
+        "docling-00537",
+        "docling-00529"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": [
+        "표준하체인수특약이 부가된 계약에서 계약자가 변경할 수 없는 계약내용은 무엇인가요?",
+        "표준하체인수특약 계약내용 변경 불가 사항"
+      ]
+    },
+    {
+      "id": "q079",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00054",
+        "docling-00268",
+        "docling-00345",
+        "docling-00429"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 납입이 연체되어 회사가 납입최고(독촉)하는 경우 납입최고기간(납입유예기간)은 최소 며칠이며 보험기간 1년 미만 계약은 며칠로 하는가?",
+        "보험료 납입최고(독촉) 납입유예기간 최소 일수 보험기간 1년 미만"
+      ]
+    },
+    {
+      "id": "q084",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00221",
+        "docling-00232",
+        "docling-00231",
+        "docling-00278",
+        "docling-00285"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": [
+        "보철치료보장특약에서 틀니 보철치료 시 보험수익자에게 지급하는 보험금의 연간 보철물 지급 한도 개수는 몇 개인가?",
+        "보철치료보장특약 틀니 보험금 지급 조건 연간 보철물 개수 한도"
+      ]
+    },
+    {
+      "id": "q088",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00661",
+        "docling-00659",
+        "docling-00662",
+        "docling-00660",
+        "docling-00096"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "안구의 운동장해(눈동자 운동장해)는 그 원인이 되는 질병 진단 또는 상해 발생 후 장해판정 시기를 언제부터로 하는가?",
+        "장해분류표 눈 안구 운동장해 판정 시기 진단 또는 외상 후 경과기간"
+      ]
+    },
+    {
+      "id": "q090",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00718",
+        "docling-00098",
+        "docling-00711",
+        "docling-00712",
+        "docling-00714"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "한 팔의 두 관절에 장해가 발생한 경우 각 관절의 장해지급률을 합산하여 지급하는지 여부",
+        "장해분류표 동일 상지 두 관절 장해 합산 지급률 적용 기준"
+      ]
+    },
+    {
+      "id": "q095",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00689",
+        "docling-00690",
+        "docling-00664",
+        "docling-00656",
+        "docling-00098"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "장해분류표 외모의 심한 추형(얼굴 흉터) 장해 판정 시 더 높은 장해 정도에 해당하는 장해지급률은 얼마인가?",
+        "장해분류표 외모 추상 얼굴 심한 흉터 장해지급률"
+      ]
+    },
+    {
+      "id": "q110",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00195",
+        "docling-00029",
+        "docling-00194",
+        "docling-00196",
+        "docling-00028"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "치아를 발치하여 치료한 경우 유치(젖니)와 영구치(어른 이)에 대해 각각 가입금액의 몇 %를 보험금으로 지급하는지",
+        "발치 치료 보험금 지급 유치 영구치 가입금액 지급비율"
+      ]
+    },
+    {
+      "id": "q111",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00691",
+        "docling-00690",
+        "docling-00689",
+        "docling-00692",
+        "docling-00693"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "얼굴 부위에 남은 흉터가 외모에 뚜렷한 추형(흉터)으로 인정되는 길이 및 크기 기준",
+        "장해분류표 외모의 뚜렷한 흉터 기준 얼굴 흉터 길이 크기"
+      ]
+    },
+    {
+      "id": "q116",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00161",
+        "docling-00470",
+        "docling-00163",
+        "docling-00165",
+        "docling-00133"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "금융기관을 통해 보험료를 납입한 경우 회사가 별도의 영수증을 발행하지 않을 때 보험료 납입의 증명 방법은 어떻게 됩니까?",
+        "보험료의 납입 영수증 발행 금융기관 납입 증명"
+      ]
+    },
+    {
+      "id": "q124",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00118",
+        "docling-00165",
+        "docling-00207",
+        "docling-00143",
+        "docling-00144"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약자가 주소 또는 연락처 변경을 회사에 알리지 않은 경우 회사가 알고 있는 마지막 주소로 발송한 통지는 도달한 것으로 보는지",
+        "주소변경 통지의무 및 최종 주소 발송 통지의 효력"
+      ]
+    },
+    {
+      "id": "q138",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00041",
+        "docling-00149",
+        "docling-00148",
+        "docling-00259",
+        "docling-00418"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "갱신형 특약의 보험기간 만료 후 갱신 시 갱신 계약의 보험료가 갱신 전과 달라질 수 있는가",
+        "갱신계약 보험료 변경 갱신 보험료 산출"
+      ]
+    },
+    {
+      "id": "q139",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00184",
+        "docling-00185",
+        "docling-00189",
+        "docling-00540",
+        "docling-00139"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "약관의 규정이 명확하지 않거나 해석이 다를 경우 계약자에게 유리하게 해석한다는 약관의 해석 원칙",
+        "약관의 해석 조항 작성자 불이익 원칙 계약자에게 유리하게 해석"
+      ]
+    },
+    {
+      "id": "q143",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00669",
+        "docling-00668",
+        "docling-00670",
+        "docling-00672",
+        "docling-00674"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "한 귀의 청력을 완전히 잃은 경우(한쪽 귀의 청력 상실)의 장해 기준으로 평균순음역치가 몇 dB 이상 손실된 것을 말하는가?",
+        "청력장해 한 귀의 청력을 완전히 잃은 것 평균순음역치 dB 기준 장해분류표"
+      ]
+    },
+    {
+      "id": "q147",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00094",
+        "docling-00031",
+        "docling-00197",
+        "docling-00104",
+        "docling-00038"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "주계약에서 구강 전체 방사선 촬영(파노라마 촬영) 진단확정 시 보험금 지급사유와 지급횟수 및 지급한도는 어떻게 됩니까?",
+        "파노라마 방사선 촬영 보험금 지급사유 지급한도 횟수"
+      ]
+    },
+    {
+      "id": "q149",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00619",
+        "docling-00545",
+        "docling-00614",
+        "docling-00595",
+        "docling-00648"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "정부가 재난 복구비용을 지원하는 경우 피보험자가 대피명령을 위반하여 입은 손해도 보상 또는 지원 대상에 해당하는지 여부",
+        "재난 복구비용 지원 대피명령 위반 손해 보상하지 않는 사항"
+      ]
+    },
+    {
+      "id": "q161",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00154",
+        "docling-00263",
+        "docling-00339",
+        "docling-00423",
+        "docling-00463"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "실종선고를 받은 경우 사망한 것으로 보는 시점은 언제이며, 위난(재난)으로 인한 실종선고는 사망 시기를 어떻게 보는가?",
+        "실종선고 사망 간주 시기 및 위난 실종선고(특별실종) 보험금 지급 사유"
+      ]
+    },
+    {
+      "id": "q162",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00165",
+        "docling-00164",
+        "docling-00054",
+        "docling-00167",
+        "docling-00168"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 납입이 연체되어 납입최고(독촉)를 한 후 납입최고기간이 지나도 보험료를 내지 않으면 계약이 해지되는 시기",
+        "보험료 납입연체 시 납입최고(독촉) 및 해지 계약의 해지 시기"
+      ]
+    },
+    {
+      "id": "q163",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00478",
+        "docling-00476",
+        "docling-00477",
+        "docling-00479",
+        "docling-00473"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": [
+        "장애인전용보험전환특약 적용 대상에서 피보험자가 장애인이 아니고 보험수익자 2인 중 1인만 장애인인 경우 특약 가입이 가능한가?",
+        "장애인전용보험전환특약 가입 요건 장애인 피보험자 보험수익자 범위"
+      ]
+    },
+    {
+      "id": "q170",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00152",
+        "docling-00154",
+        "docling-00198",
+        "docling-00119",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "피보험자가 사망한 경우 보험계약은 어떻게 처리되며 계약이 해지 또는 종료되는지",
+        "피보험자 사망 시 계약의 소멸 및 해지 (보험계약의 효력 상실)"
+      ]
+    },
+    {
+      "id": "q177",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00679",
+        "docling-00680",
+        "docling-00668",
+        "docling-00681",
+        "docling-00659"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "코의 후각기능을 완전히 상실한 경우와 코의 호흡기능에 영구적 장해가 남은 경우의 장해지급률 비교",
+        "장해분류표 코의 장해 후각 기능 완전히 상실 호흡 기능 장해 지급률"
+      ]
+    },
+    {
+      "id": "q181",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00647",
+        "docling-00650",
+        "docling-00649",
+        "docling-00648",
+        "docling-00080"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "감염병예방법에 따른 제1급감염병에 감염되어 진단 확정된 경우 질병을 재해(상해)로 보아 보장하는지 여부",
+        "제1급감염병 재해 인정 재해의 정의 및 재해분류표"
+      ]
+    },
+    {
+      "id": "q182",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00102",
+        "docling-00307",
+        "docling-00229",
+        "docling-00388",
+        "docling-00101"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "미용 목적의 치아 보철(씌우기)이나 잇몸 성형 등 치과 치료는 보험금 지급 대상에서 제외되는 보상하지 않는 손해에 해당합니까?",
+        "보상하지 않는 사항 미용 목적 치과치료 치아성형 잇몸성형 보철"
+      ]
+    },
+    {
+      "id": "q187",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00587",
+        "docling-00544",
+        "docling-00543",
+        "docling-00586",
+        "docling-00549"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "종합병원이 아닌 병원이 응급의료시설을 설치·운영하려는 경우 신고하여야 하는 기관과 신고 의무가 면제되는 의료기관",
+        "응급의료시설 설치 신고 대상 기관 및 신고 면제 의료기관"
+      ]
+    },
+    {
+      "id": "q192",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00490",
+        "docling-00495",
+        "docling-00504",
+        "docling-00491",
+        "docling-00505"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약은 피보험자의 건강상태 등으로 계약 인수가 어려운 경우 보장을 제한하는 조건으로 주계약 또는 다른 특약에 부가하여 가입한다.",
+        "특정신체부위·질병보장제한부 인수특약 목적 부가 대상 보장제한 조건"
+      ]
+    },
+    {
+      "id": "q195",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 9,
+      "chunk_ids": [
+        "docling-00174",
+        "docling-00130",
+        "docling-00141",
+        "docling-00061",
+        "docling-00109"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험수익자가 치료비를 허위로 부풀리거나 서류를 위조·변조하여 보험금을 청구한 경우 실제 지급 대상 금액 부분의 보험금 지급 여부",
+        "보험금 청구 서류 위조·변조 사기 시 실제 보험금 지급사유 해당 부분 처리"
+      ]
+    },
+    {
+      "id": "q202",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00067",
+        "docling-00250",
+        "docling-00326",
+        "docling-00409"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "청약과 함께 제1회 보험료를 받은 경우 회사가 보험료를 받은 날부터 일정 기간 안에 승낙 또는 거절의 통지를 하지 않으면 승낙한 것으로 보는 기간",
+        "청약의 승낙 의제 기간 및 승낙 또는 거절 통지 (제1회 보험료 납입 후)"
+      ]
+    },
+    {
+      "id": "q205",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00668",
+        "docling-00669",
+        "docling-00670",
+        "docling-00098",
+        "docling-00679"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "청력장해에서 한 귀의 청력을 완전히 잃었을 때(한 귀가 완전 청력상실) 장해지급률은 얼마인가",
+        "장해분류표 청력 장해 한 귀의 청력을 완전히 잃은 때 장해지급률"
+      ]
+    },
+    {
+      "id": "q220",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00466",
+        "docling-00467",
+        "docling-00468",
+        "docling-00471",
+        "docling-00470"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": [
+        "신한단체취급보험료할인특약Ⅱ에서 할인 대상 단체 분류 중 제1종(첫 번째 종류)에 해당하는 단체의 범위는 무엇인가?",
+        "신한단체취급보험료할인특약Ⅱ 단체의 분류 제1종 단체"
+      ]
+    },
+    {
+      "id": "q234",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00156",
+        "docling-00164",
+        "docling-00054",
+        "docling-00169",
+        "docling-00133"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "자동이체 방식으로 제1회 보험료를 납입하기로 했으나 계좌 잔액 부족으로 이체되지 않은 경우 제1회 보험료를 받은 것으로 보는지 여부",
+        "제1회 보험료 자동이체 납입 잔액 부족 이체 불능 보험료 납입 인정"
+      ]
+    }
+  ],
+  "hybrid_rerank_p30+qr+llm-sonnet+cf|val": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00745",
+        "docling-00741",
+        "docling-00740",
+        "docling-00665"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "질병이나 재해와 무관하게 예방 목적으로 장기를 절제하거나 적출한 경우 흉복부 장기 장해로 인정되는지 여부",
+        "흉복부 장기 장해 판정기준 예방적 장기 적출 제외"
+      ]
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00381",
+        "docling-00439"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": [
+        "특정임플란트치조골이식술치료보장특약에서 보장하는 치조골이식술 중 골이식 후 차폐막(재생막)을 덮어 연조직 침투를 막는 골유도재생술의 정의와 설명",
+        "특정임플란트치조골이식술치료보장특약 치조골이식술 골유도재생술 차폐막 정의"
+      ]
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00005",
+        "docling-00008",
+        "docling-00187"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "마케팅 목적의 개인정보 수집·이용 및 제3자 제공에 동의하지 않더라도 계약 체결이 가능하며 동의 거부 시 불이익이 있는지 여부",
+        "개인정보 마케팅 활용 동의 거부 시 계약 가입 제한 및 불이익"
+      ]
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00608",
+        "docling-00609",
+        "docling-00610"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "장해인 등록증(장애인수첩)을 타인에게 대여하거나 양도하여 사용한 경우 보험금 지급 및 계약 효력에 영향이 있는지",
+        "장해분류표 장해인 등록증 타인 대여 양도 금지 및 보험금 지급 제한"
+      ]
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00140",
+        "docling-00047",
+        "docling-00141",
+        "docling-00019",
+        "docling-00139"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험계약자가 보험증권 및 약관을 받지 못하였거나 약관의 중요한 내용을 설명받지 못한 경우 계약이 성립한 날부터 3개월 이내에 계약을 취소할 수 있는 기간",
+        "약관 교부 및 설명의무 위반 시 보험계약의 취소 가능 기간"
+      ]
+    },
+    {
+      "id": "q021",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00005",
+        "docling-00008",
+        "docling-00006",
+        "docling-00187"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "개인정보 제3자 제공 동의를 철회하는 경우 회사가 철회 요청을 받은 날부터 처리를 완료해야 하는 최대 기간은 얼마입니까?",
+        "개인정보 제3자 제공 동의 철회 처리기한"
+      ]
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00045",
+        "docling-00141",
+        "docling-00047",
+        "docling-00133"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "청약을 철회하는 경우 회사는 청약 철회를 접수한 날부터 3일 이내에 납입한 보험료를 반환하며 반환이 늦어질 때는 일수에 따라 이자를 더하여 지급한다",
+        "청약 철회 보험료 반환 기일 및 반환 지연 시 이자 지급 기준"
+      ]
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00122",
+        "docling-00071",
+        "docling-00147"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험수익자를 다른 사람으로 변경하려는 경우 회사의 동의 또는 승낙이 필요한지 여부",
+        "보험수익자 지정 변경 회사 동의 통지"
+      ]
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00113",
+        "docling-00060",
+        "docling-00069",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험금 지급사유 조사가 필요한 경우가 아니면 청구서류를 접수한 날부터 영업일 기준 며칠 이내에 보험금을 지급하며 조사가 필요하면 지급기일은 며칠로 연장되는가?",
+        "보험금의 지급절차 지급기일 접수 후 영업일 이내 지급사유 확인 필요 시 지급예정일 연장"
+      ]
+    },
+    {
+      "id": "q044",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00498",
+        "docling-00503",
+        "docling-00495",
+        "docling-00520",
+        "docling-00499"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약에서 보장제한 부위의 질병이 원인이 되어 다른 부위에 합병증이나 전이가 발생한 경우 보험금 지급 여부",
+        "특정신체부위·질병보장제한부 인수특약 보험금 지급 제한 범위 합병증 전이암 제외"
+      ]
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00052",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약 체결 당시 피보험자의 나이가 가입 가능 연령 범위를 벗어났고 회사가 나이의 착오를 발견했을 때 이미 그 연령에 도달해 있는 경우 계약의 효력과 처리는 어떻게 됩니까?",
+        "보험나이 착오 정정 가입연령 초과 계약 취소 무효 해지 환급"
+      ]
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00525",
+        "docling-00523",
+        "docling-00538",
+        "docling-00526"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": [
+        "표준하체인수특약에서 위험도가 높은 피보험자의 실제 나이에 일정 연령을 더한 연령의 표준체로 보아 보험료를 적용하는 연령가산 방식과 연증수의 정의",
+        "표준하체인수특약 연령가산 방식 연증수 정의"
+      ]
+    },
+    {
+      "id": "q067",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 12,
+      "chunk_ids": [
+        "docling-00157",
+        "docling-00133",
+        "docling-00123",
+        "docling-00126",
+        "docling-00134"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "건강진단 없이 가입한 무진단 계약에서 건강진단을 받지 않은 상태로 보험사고가 발생한 경우 보험금 지급 여부 및 사고 종류(상해·질병)별 보장 제한",
+        "무진단 가입 건강진단 미실시 보험금 지급 제한 상해 질병"
+      ]
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00232",
+        "docling-00231",
+        "docling-00278",
+        "docling-00279",
+        "docling-00222"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": [
+        "보철치료보장특약에서 보험가입 후 지급한도표상 틀니의 연간 지급 횟수 및 가입 2년 미만 브릿지의 연간 지급 개수는 얼마인가?",
+        "보철치료보장특약 연간 보장한도표 틀니 연 횟수 브릿지 가입 2년 미만 연 개수"
+      ]
+    },
+    {
+      "id": "q087",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 16,
+      "chunk_ids": [
+        "docling-00190",
+        "docling-00044",
+        "docling-00176",
+        "docling-00177",
+        "docling-00040"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험회사가 파산하거나 보험금 지급불능 상태가 된 경우 보험계약자의 보험금 및 해약환급금은 어떻게 보호되는지",
+        "보험회사 파산 시 예금자보호법 보호한도 해약환급금 보험금 지급"
+      ]
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00495",
+        "docling-00490",
+        "docling-00492",
+        "docling-00491"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약에서 보장을 제한할 수 있는 부위 또는 질병의 범위와 그 요건(청약서 고지, 의학적 근거 등)",
+        "특정신체부위·질병보장제한부 인수특약 보장제한 대상 부위 및 질병 범위"
+      ]
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00111",
+        "docling-00068",
+        "docling-00060"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험금 청구서류표에서 사망 시 보험금을 청구할 때 제출해야 하는 서류와 모든 청구에 공통으로 필요한 서류는 무엇인가?",
+        "보험금 청구서류 사망 청구 구비서류 및 공통 서류"
+      ]
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00542"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "대체공휴일로 정한 날이 토요일에 해당하는 경우 휴일 적용 방법 및 그 다음 첫 번째 평일 지정",
+        "대체공휴일 토요일 적용 제외 및 대체 휴무일 규정"
+      ]
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 9,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00066",
+        "docling-00177",
+        "docling-00145",
+        "docling-00152"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약이 해지되는 경우 지급하는 해약환급금이 이미 납입한 보험료보다 적을 수 있는 이유",
+        "해약환급금 산출 방법 및 납입보험료 환급 비율"
+      ]
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00698",
+        "docling-00701",
+        "docling-00695",
+        "docling-00703"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "척추 압박골절로 척추체 1개의 압축률이 60% 이상인 경우 척추체 변형(기형) 장해의 정도와 여러 척추체 압박 합산 기준",
+        "장해분류표 척추체 압박률 60% 이상 척추변형 장해 등급 및 복수 척추체 합산"
+      ]
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00466",
+        "docling-00471",
+        "docling-00467",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": [
+        "신한단체취급보험료할인특약Ⅱ에서 피보험자가 19세 미만인 경우 단체 소속이 아니어도 단체취급 보험료 할인을 적용받을 수 있는 조건",
+        "신한단체취급보험료할인특약Ⅱ 보험료 할인 적용 대상 피보험자 19세 미만 단체 소속 요건"
+      ]
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00005",
+        "docling-00000",
+        "docling-00008",
+        "docling-00006"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약 체결 후 일정 기간 동안 개인정보 제공 동의를 받기 위한 청약(권유)을 할 수 없는 기간은 얼마인가?",
+        "신계약 체결 후 개인정보 제공 동의 요청 제한 기간"
+      ]
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00594",
+        "docling-00596",
+        "docling-00544",
+        "docling-00595"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보호자 상주 없이 간호사 등 의료기관 간호인력이 환자를 전적으로 간호하는 입원 서비스인 간호·간병통합서비스의 정의",
+        "간호·간병통합서비스 정의 (보호자 등이 상주하지 아니하고 간호인력이 포괄적으로 제공하는 입원서비스)"
+      ]
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 19,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00113",
+        "docling-00186",
+        "docling-00115"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "회사가 보험금 지급 청구를 받고 보험금을 지급하지 않기로 한 경우 그 사유를 보험수익자에게 서면으로 통지하는지 여부",
+        "보험금 지급사유 조사 및 지급 거절 시 사유 통지, 보험금의 지급절차"
+      ]
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00113",
+        "docling-00060",
+        "docling-00069",
+        "docling-00114",
+        "docling-00238"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "회사는 보험금 청구에 필요한 서류를 접수한 날부터 지급예정일 이내에 보험금을 지급하며, 지급사유 조사·확인이 필요한 경우 지급예정일을 추가로 정한다.",
+        "보험금의 지급절차 지급예정일 접수 후 지급기한 및 지급사유 조사확인 소요기간"
+      ]
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00503",
+        "docling-00498",
+        "docling-00490",
+        "docling-00496"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약에서 보장제한 유형이 1종인 경우와 2종인 경우 각각 적용되는 보장제한 조건은 무엇입니까?",
+        "특정신체부위·질병보장제한부 인수특약 보장제한 유형 1종 2종 보장 제한 조건"
+      ]
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00121",
+        "docling-00120",
+        "docling-00240",
+        "docling-00316"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "수익자를 지정하지 아니한 경우 피보험자가 사망하였을 때 사망보험금을 받을 사람은 법정상속인으로 한다",
+        "사망보험금 수익자 미지정 시 법정상속인 지급"
+      ]
+    },
+    {
+      "id": "q174",
+      "rank": 2,
+      "bge_rank": 5,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00125",
+        "docling-00126",
+        "docling-00051",
+        "docling-00050",
+        "docling-00123"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험설계사가 계약 전 알릴 의무(고지의무) 이행 기회를 주지 않았거나 사실대로 알리지 않도록 권유한 경우 보험계약 해지 가능 여부",
+        "계약 전 알릴 의무 위반 계약 해지 제한 보험설계사 고지 방해 부실고지 권유"
+      ]
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00451",
+        "docling-00454",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": [
+        "보험금 대리청구 지정서비스특약Ⅱ에서 보험수익자가 대리청구인을 성명으로 직접 지정하는 경우 지정할 수 있는 대리청구인의 최대 인원과 2명을 지정할 때 추가로 정해야 하는 사항",
+        "보험금 대리청구 지정서비스특약Ⅱ 지정대리청구인 지정 방법 인원 2명 대표자 지정"
+      ]
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00125",
+        "docling-00048",
+        "docling-00123",
+        "docling-00049"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약 전 알릴 의무를 위반하여 청약서에 건강 상태를 사실과 다르게 알린 경우 계약 해지 및 보험금 지급 제한과 해약환급금 지급은 어떻게 되는가?",
+        "계약 전 알릴 의무 위반의 효과 계약 해지 해약환급금"
+      ]
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00381",
+        "docling-00439"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": [
+        "특정임플란트치조골이식술치료보장특약에서 치조골이식술을 받았으나 이식재를 사용하여 치조골을 보충하는 과정이 없는 경우 치료로 인정하는지 여부",
+        "특정임플란트치조골이식술치료보장특약 치조골이식술 정의 이식재 사용 보장 제외"
+      ]
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00024",
+        "docling-00021",
+        "docling-00140",
+        "docling-00017"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험안내자료(광고 책자)의 내용과 보험약관의 내용이 서로 다른 경우 어느 것이 우선하여 적용되는가?",
+        "보험안내자료 효력 약관 우선 적용 계약 내용 상이"
+      ]
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00113",
+        "docling-00060",
+        "docling-00069",
+        "docling-00238",
+        "docling-00314"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "회사는 보험금 청구에 필요한 서류를 접수한 날부터 영업일 기준 며칠 이내에 보험금을 지급하며, 조사가 필요한 경우 지급예정일을 최대 며칠로 정하는가?",
+        "보험금의 지급절차 지급예정일 접수한 날부터 영업일 이내 조사 필요시 지급기간"
+      ]
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00168",
+        "docling-00272",
+        "docling-00350",
+        "docling-00434",
+        "docling-00055"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 미납으로 해지된 특약의 부활(효력회복)을 청구할 수 있는 기간은 해지된 날부터 몇 년 이내인가요?",
+        "특약 해지 후 부활(효력회복) 청약 기간"
+      ]
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00486",
+        "docling-00483",
+        "docling-00479"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": [
+        "장애인전용보험전환특약으로 전환한 보험연도에 전환 요건을 충족하지 못하게 되거나 특약이 해지된 경우 해당 연도 보험료의 영수증 표시 방법",
+        "장애인전용보험전환특약 전환 해지 요건 미충족 보험료 영수증 표시"
+      ]
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00205",
+        "docling-00361",
+        "docling-00287",
+        "docling-00445",
+        "docling-00206"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험금 지급사유가 발생한 날의 다음날부터 청구일까지의 기간에 대한 해약환급금 지급 시 이율은 1년 이내 기간과 1년 초과 기간에 각각 어떻게 적용되나요?",
+        "보험금 지급 지연이자 적용이율 지급사유 발생일 다음날부터 청구일까지 1년 이내 1년 초과"
+      ]
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00162",
+        "docling-00164",
+        "docling-00165",
+        "docling-00054"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 자동대출납입 제도가 종료되는 경우 회사는 계약자에게 그 사실을 며칠 이내에 안내합니다.",
+        "보험료 자동대출납입 종료 안내 기간"
+      ]
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00267",
+        "docling-00344",
+        "docling-00428",
+        "docling-00260",
+        "docling-00531"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 납입이 연체되어 주계약이 해지되는 경우 이에 부가된 특약도 함께 해지되는지 여부",
+        "보험료 연체 해지 시 주계약과 특약의 효력 (계약의 해지, 특약의 소멸)"
+      ]
+    }
+  ],
+  "hybrid_rerank_p30+qr+llm-opus+cf|tune": [
+    {
+      "id": "q023",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00158",
+        "docling-00133",
+        "docling-00156",
+        "docling-00131",
+        "docling-00132"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "직업별 가입한도를 초과하여 청약하고 승낙 전 보험사고가 발생한 경우 초과 부분의 보험료 처리는 어떻게 하는가",
+        "승낙 전 사고 보장 직업별 가입한도 초과 청약 초과분 보험료 반환"
+      ]
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00197",
+        "docling-00196",
+        "docling-00031",
+        "docling-00030",
+        "docling-00094"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "스케일링(치석제거) 치료 시 보험금 지급률은 가입금액의 몇 %이며 연간 보상 횟수 한도는 몇 회인가요?",
+        "스케일링 보험금 지급비율 및 연간 지급횟수 한도"
+      ]
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00454",
+        "docling-00453",
+        "docling-00451",
+        "docling-00455",
+        "docling-00456"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": [
+        "보험금 대리청구 지정서비스특약Ⅱ에서 보험금 대리청구인을 지정할 때 성명을 기재하는 방법과 성명을 기재하지 않는 방법의 지정 예시",
+        "보험금 대리청구 지정서비스특약Ⅱ 대리청구인 지정 방법 성명 기재 및 미기재 예시"
+      ]
+    },
+    {
+      "id": "q047",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00450",
+        "docling-00451",
+        "docling-00453",
+        "docling-00455",
+        "docling-00452"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "피보험자가 질병 등으로 보험금을 직접 청구할 수 없는 경우를 대비해 지정대리청구인이 보험수익자를 대신하여 보험금을 청구하도록 하는 지정대리청구서비스특약의 목적",
+        "지정대리청구서비스특약 목적 지정대리청구인 보험금 청구 대리"
+      ]
+    },
+    {
+      "id": "q049",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00569",
+        "docling-00570",
+        "docling-00155",
+        "docling-00543",
+        "docling-00264"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "연명의료중단등결정에 따라 연명의료를 유보 또는 중단하는 경우에도 계속 시행하여야 하는 의료행위(통증 완화, 영양분 공급, 물 공급, 산소의 단순 공급)",
+        "연명의료중단 결정 시 중단 제외 의료행위 및 보험금 지급 조건"
+      ]
+    },
+    {
+      "id": "q066",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00517",
+        "docling-00518",
+        "docling-00516",
+        "docling-00514",
+        "docling-00512"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약의 특정질병분류표에서 배꼽탈장(배꼽 부위 탈장)에 해당하는 질병분류코드",
+        "특정질병분류표 배꼽탈장 분류코드 특정신체부위·질병보장제한부 인수특약"
+      ]
+    },
+    {
+      "id": "q072",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00101",
+        "docling-00100",
+        "docling-00102",
+        "docling-00092",
+        "docling-00093"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "치아가 자연적으로 마모되어 치료를 받은 경우 보험금 지급 대상에 해당하는지 여부",
+        "보험금을 지급하지 않는 사항 치아 마모 질병 보장 제외"
+      ]
+    },
+    {
+      "id": "q073",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00533",
+        "docling-00534",
+        "docling-00537",
+        "docling-00540",
+        "docling-00529"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": [
+        "표준하체인수특약이 부가된 계약에서 계약자가 변경할 수 없는 계약내용은 무엇인가요?",
+        "표준하체인수특약 계약내용 변경 불가 사항"
+      ]
+    },
+    {
+      "id": "q079",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00054",
+        "docling-00165",
+        "docling-00167",
+        "docling-00268"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 납입이 연체되어 회사가 납입최고(독촉)하는 경우 납입최고기간(납입유예기간)은 최소 며칠이며 보험기간 1년 미만 계약은 며칠로 하는가?",
+        "보험료 납입최고(독촉) 납입유예기간 최소 일수 보험기간 1년 미만"
+      ]
+    },
+    {
+      "id": "q084",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00221",
+        "docling-00278",
+        "docling-00231",
+        "docling-00232",
+        "docling-00285"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": [
+        "보철치료보장특약에서 틀니 보철치료 시 보험수익자에게 지급하는 보험금의 연간 보철물 지급 한도 개수는 몇 개인가?",
+        "보철치료보장특약 틀니 보험금 지급 조건 연간 보철물 개수 한도"
+      ]
+    },
+    {
+      "id": "q088",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00661",
+        "docling-00659",
+        "docling-00662",
+        "docling-00660",
+        "docling-00096"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "안구의 운동장해(눈동자 운동장해)는 그 원인이 되는 질병 진단 또는 상해 발생 후 장해판정 시기를 언제부터로 하는가?",
+        "장해분류표 눈 안구 운동장해 판정 시기 진단 또는 외상 후 경과기간"
+      ]
+    },
+    {
+      "id": "q090",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00718",
+        "docling-00098",
+        "docling-00711",
+        "docling-00712",
+        "docling-00713"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "한 팔의 두 관절에 장해가 발생한 경우 각 관절의 장해지급률을 합산하여 지급하는지 여부",
+        "장해분류표 동일 상지 두 관절 장해 합산 지급률 적용 기준"
+      ]
+    },
+    {
+      "id": "q095",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00689",
+        "docling-00690",
+        "docling-00664",
+        "docling-00663",
+        "docling-00656"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "장해분류표 외모의 심한 추형(얼굴 흉터) 장해 판정 시 더 높은 장해 정도에 해당하는 장해지급률은 얼마인가?",
+        "장해분류표 외모 추상 얼굴 심한 흉터 장해지급률"
+      ]
+    },
+    {
+      "id": "q110",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00195",
+        "docling-00194",
+        "docling-00029",
+        "docling-00028",
+        "docling-00196"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "치아를 발치하여 치료한 경우 유치(젖니)와 영구치(어른 이)에 대해 각각 가입금액의 몇 %를 보험금으로 지급하는지",
+        "발치 치료 보험금 지급 유치 영구치 가입금액 지급비율"
+      ]
+    },
+    {
+      "id": "q111",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00691",
+        "docling-00690",
+        "docling-00689",
+        "docling-00692",
+        "docling-00664"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "얼굴 부위에 남은 흉터가 외모에 뚜렷한 추형(흉터)으로 인정되는 길이 및 크기 기준",
+        "장해분류표 외모의 뚜렷한 흉터 기준 얼굴 흉터 길이 크기"
+      ]
+    },
+    {
+      "id": "q116",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00161",
+        "docling-00470",
+        "docling-00483",
+        "docling-00163",
+        "docling-00133"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "금융기관을 통해 보험료를 납입한 경우 회사가 별도의 영수증을 발행하지 않을 때 보험료 납입의 증명 방법은 어떻게 됩니까?",
+        "보험료의 납입 영수증 발행 금융기관 납입 증명"
+      ]
+    },
+    {
+      "id": "q124",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00118",
+        "docling-00165",
+        "docling-00207",
+        "docling-00127",
+        "docling-00143"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약자가 주소 또는 연락처 변경을 회사에 알리지 않은 경우 회사가 알고 있는 마지막 주소로 발송한 통지는 도달한 것으로 보는지",
+        "주소변경 통지의무 및 최종 주소 발송 통지의 효력"
+      ]
+    },
+    {
+      "id": "q138",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00041",
+        "docling-00149",
+        "docling-00148",
+        "docling-00095",
+        "docling-00198"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "갱신형 특약의 보험기간 만료 후 갱신 시 갱신 계약의 보험료가 갱신 전과 달라질 수 있는가",
+        "갱신계약 보험료 변경 갱신 보험료 산출"
+      ]
+    },
+    {
+      "id": "q139",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00184",
+        "docling-00185",
+        "docling-00189",
+        "docling-00022",
+        "docling-00139"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "약관의 규정이 명확하지 않거나 해석이 다를 경우 계약자에게 유리하게 해석한다는 약관의 해석 원칙",
+        "약관의 해석 조항 작성자 불이익 원칙 계약자에게 유리하게 해석"
+      ]
+    },
+    {
+      "id": "q143",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00669",
+        "docling-00668",
+        "docling-00670",
+        "docling-00676",
+        "docling-00672"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "한 귀의 청력을 완전히 잃은 경우(한쪽 귀의 청력 상실)의 장해 기준으로 평균순음역치가 몇 dB 이상 손실된 것을 말하는가?",
+        "청력장해 한 귀의 청력을 완전히 잃은 것 평균순음역치 dB 기준 장해분류표"
+      ]
+    },
+    {
+      "id": "q147",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00094",
+        "docling-00197",
+        "docling-00031",
+        "docling-00104",
+        "docling-00038"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "주계약에서 구강 전체 방사선 촬영(파노라마 촬영) 진단확정 시 보험금 지급사유와 지급횟수 및 지급한도는 어떻게 됩니까?",
+        "파노라마 방사선 촬영 보험금 지급사유 지급한도 횟수"
+      ]
+    },
+    {
+      "id": "q149",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00619",
+        "docling-00545",
+        "docling-00463",
+        "docling-00532",
+        "docling-00648"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "정부가 재난 복구비용을 지원하는 경우 피보험자가 대피명령을 위반하여 입은 손해도 보상 또는 지원 대상에 해당하는지 여부",
+        "재난 복구비용 지원 대피명령 위반 손해 보상하지 않는 사항"
+      ]
+    },
+    {
+      "id": "q161",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00154",
+        "docling-00263",
+        "docling-00339",
+        "docling-00423",
+        "docling-00506"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "실종선고를 받은 경우 사망한 것으로 보는 시점은 언제이며, 위난(재난)으로 인한 실종선고는 사망 시기를 어떻게 보는가?",
+        "실종선고 사망 간주 시기 및 위난 실종선고(특별실종) 보험금 지급 사유"
+      ]
+    },
+    {
+      "id": "q162",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00164",
+        "docling-00165",
+        "docling-00054",
+        "docling-00167",
+        "docling-00162"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 납입이 연체되어 납입최고(독촉)를 한 후 납입최고기간이 지나도 보험료를 내지 않으면 계약이 해지되는 시기",
+        "보험료 납입연체 시 납입최고(독촉) 및 해지 계약의 해지 시기"
+      ]
+    },
+    {
+      "id": "q163",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00478",
+        "docling-00476",
+        "docling-00477",
+        "docling-00473",
+        "docling-00480"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": [
+        "장애인전용보험전환특약 적용 대상에서 피보험자가 장애인이 아니고 보험수익자 2인 중 1인만 장애인인 경우 특약 가입이 가능한가?",
+        "장애인전용보험전환특약 가입 요건 장애인 피보험자 보험수익자 범위"
+      ]
+    },
+    {
+      "id": "q170",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00152",
+        "docling-00154",
+        "docling-00198",
+        "docling-00119",
+        "docling-00052"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "피보험자가 사망한 경우 보험계약은 어떻게 처리되며 계약이 해지 또는 종료되는지",
+        "피보험자 사망 시 계약의 소멸 및 해지 (보험계약의 효력 상실)"
+      ]
+    },
+    {
+      "id": "q177",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00679",
+        "docling-00680",
+        "docling-00751",
+        "docling-00097",
+        "docling-00098"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "코의 후각기능을 완전히 상실한 경우와 코의 호흡기능에 영구적 장해가 남은 경우의 장해지급률 비교",
+        "장해분류표 코의 장해 후각 기능 완전히 상실 호흡 기능 장해 지급률"
+      ]
+    },
+    {
+      "id": "q181",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00647",
+        "docling-00650",
+        "docling-00649",
+        "docling-00648",
+        "docling-00492"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "감염병예방법에 따른 제1급감염병에 감염되어 진단 확정된 경우 질병을 재해(상해)로 보아 보장하는지 여부",
+        "제1급감염병 재해 인정 재해의 정의 및 재해분류표"
+      ]
+    },
+    {
+      "id": "q182",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00102",
+        "docling-00307",
+        "docling-00229",
+        "docling-00388",
+        "docling-00101"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "미용 목적의 치아 보철(씌우기)이나 잇몸 성형 등 치과 치료는 보험금 지급 대상에서 제외되는 보상하지 않는 손해에 해당합니까?",
+        "보상하지 않는 사항 미용 목적 치과치료 치아성형 잇몸성형 보철"
+      ]
+    },
+    {
+      "id": "q187",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00587",
+        "docling-00586",
+        "docling-00544",
+        "docling-00543",
+        "docling-00549"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "종합병원이 아닌 병원이 응급의료시설을 설치·운영하려는 경우 신고하여야 하는 기관과 신고 의무가 면제되는 의료기관",
+        "응급의료시설 설치 신고 대상 기관 및 신고 면제 의료기관"
+      ]
+    },
+    {
+      "id": "q192",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00490",
+        "docling-00504",
+        "docling-00495",
+        "docling-00505",
+        "docling-00491"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약은 피보험자의 건강상태 등으로 계약 인수가 어려운 경우 보장을 제한하는 조건으로 주계약 또는 다른 특약에 부가하여 가입한다.",
+        "특정신체부위·질병보장제한부 인수특약 목적 부가 대상 보장제한 조건"
+      ]
+    },
+    {
+      "id": "q195",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 9,
+      "chunk_ids": [
+        "docling-00174",
+        "docling-00130",
+        "docling-00109",
+        "docling-00110",
+        "docling-00061"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험수익자가 치료비를 허위로 부풀리거나 서류를 위조·변조하여 보험금을 청구한 경우 실제 지급 대상 금액 부분의 보험금 지급 여부",
+        "보험금 청구 서류 위조·변조 사기 시 실제 보험금 지급사유 해당 부분 처리"
+      ]
+    },
+    {
+      "id": "q202",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00133",
+        "docling-00067",
+        "docling-00250",
+        "docling-00326",
+        "docling-00409"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "청약과 함께 제1회 보험료를 받은 경우 회사가 보험료를 받은 날부터 일정 기간 안에 승낙 또는 거절의 통지를 하지 않으면 승낙한 것으로 보는 기간",
+        "청약의 승낙 의제 기간 및 승낙 또는 거절 통지 (제1회 보험료 납입 후)"
+      ]
+    },
+    {
+      "id": "q205",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00668",
+        "docling-00669",
+        "docling-00670",
+        "docling-00098",
+        "docling-00097"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "청력장해에서 한 귀의 청력을 완전히 잃었을 때(한 귀가 완전 청력상실) 장해지급률은 얼마인가",
+        "장해분류표 청력 장해 한 귀의 청력을 완전히 잃은 때 장해지급률"
+      ]
+    },
+    {
+      "id": "q220",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00466",
+        "docling-00467",
+        "docling-00468",
+        "docling-00471",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": [
+        "신한단체취급보험료할인특약Ⅱ에서 할인 대상 단체 분류 중 제1종(첫 번째 종류)에 해당하는 단체의 범위는 무엇인가?",
+        "신한단체취급보험료할인특약Ⅱ 단체의 분류 제1종 단체"
+      ]
+    },
+    {
+      "id": "q234",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00156",
+        "docling-00133",
+        "docling-00137",
+        "docling-00169",
+        "docling-00164"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "자동이체 방식으로 제1회 보험료를 납입하기로 했으나 계좌 잔액 부족으로 이체되지 않은 경우 제1회 보험료를 받은 것으로 보는지 여부",
+        "제1회 보험료 자동이체 납입 잔액 부족 이체 불능 보험료 납입 인정"
+      ]
+    }
+  ],
+  "hybrid_rerank_p30+qr+llm-opus+cf|val": [
+    {
+      "id": "q004",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00744",
+        "docling-00745",
+        "docling-00742",
+        "docling-00743",
+        "docling-00740"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "질병이나 재해와 무관하게 예방 목적으로 장기를 절제하거나 적출한 경우 흉복부 장기 장해로 인정되는지 여부",
+        "흉복부 장기 장해 판정기준 예방적 장기 적출 제외"
+      ]
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00381",
+        "docling-00394"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": [
+        "특정임플란트치조골이식술치료보장특약에서 보장하는 치조골이식술 중 골이식 후 차폐막(재생막)을 덮어 연조직 침투를 막는 골유도재생술의 정의와 설명",
+        "특정임플란트치조골이식술치료보장특약 치조골이식술 골유도재생술 차폐막 정의"
+      ]
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 4,
+      "chunk_ids": [
+        "docling-00000",
+        "docling-00004",
+        "docling-00187",
+        "docling-00001",
+        "docling-00005"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "마케팅 목적의 개인정보 수집·이용 및 제3자 제공에 동의하지 않더라도 계약 체결이 가능하며 동의 거부 시 불이익이 있는지 여부",
+        "개인정보 마케팅 활용 동의 거부 시 계약 가입 제한 및 불이익"
+      ]
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00607",
+        "docling-00606",
+        "docling-00608",
+        "docling-00609",
+        "docling-00610"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "장해인 등록증(장애인수첩)을 타인에게 대여하거나 양도하여 사용한 경우 보험금 지급 및 계약 효력에 영향이 있는지",
+        "장해분류표 장해인 등록증 타인 대여 양도 금지 및 보험금 지급 제한"
+      ]
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00140",
+        "docling-00047",
+        "docling-00141",
+        "docling-00139",
+        "docling-00019"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험계약자가 보험증권 및 약관을 받지 못하였거나 약관의 중요한 내용을 설명받지 못한 경우 계약이 성립한 날부터 3개월 이내에 계약을 취소할 수 있는 기간",
+        "약관 교부 및 설명의무 위반 시 보험계약의 취소 가능 기간"
+      ]
+    },
+    {
+      "id": "q021",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00005",
+        "docling-00187",
+        "docling-00006",
+        "docling-00008"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "개인정보 제3자 제공 동의를 철회하는 경우 회사가 철회 요청을 받은 날부터 처리를 완료해야 하는 최대 기간은 얼마입니까?",
+        "개인정보 제3자 제공 동의 철회 처리기한"
+      ]
+    },
+    {
+      "id": "q025",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00137",
+        "docling-00045",
+        "docling-00133",
+        "docling-00141",
+        "docling-00177"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "청약을 철회하는 경우 회사는 청약 철회를 접수한 날부터 3일 이내에 납입한 보험료를 반환하며 반환이 늦어질 때는 일수에 따라 이자를 더하여 지급한다",
+        "청약 철회 보험료 반환 기일 및 반환 지연 시 이자 지급 기준"
+      ]
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00143",
+        "docling-00144",
+        "docling-00071",
+        "docling-00147",
+        "docling-00122"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험수익자를 다른 사람으로 변경하려는 경우 회사의 동의 또는 승낙이 필요한지 여부",
+        "보험수익자 지정 변경 회사 동의 통지"
+      ]
+    },
+    {
+      "id": "q030",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00113",
+        "docling-00060",
+        "docling-00069",
+        "docling-00114",
+        "docling-00238"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험금 지급사유 조사가 필요한 경우가 아니면 청구서류를 접수한 날부터 영업일 기준 며칠 이내에 보험금을 지급하며 조사가 필요하면 지급기일은 며칠로 연장되는가?",
+        "보험금의 지급절차 지급기일 접수 후 영업일 이내 지급사유 확인 필요 시 지급예정일 연장"
+      ]
+    },
+    {
+      "id": "q044",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00498",
+        "docling-00495",
+        "docling-00503",
+        "docling-00502",
+        "docling-00499"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약에서 보장제한 부위의 질병이 원인이 되어 다른 부위에 합병증이나 전이가 발생한 경우 보험금 지급 여부",
+        "특정신체부위·질병보장제한부 인수특약 보험금 지급 제한 범위 합병증 전이암 제외"
+      ]
+    },
+    {
+      "id": "q048",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00142",
+        "docling-00052",
+        "docling-00412",
+        "docling-00253",
+        "docling-00329"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약 체결 당시 피보험자의 나이가 가입 가능 연령 범위를 벗어났고 회사가 나이의 착오를 발견했을 때 이미 그 연령에 도달해 있는 경우 계약의 효력과 처리는 어떻게 됩니까?",
+        "보험나이 착오 정정 가입연령 초과 계약 취소 무효 해지 환급"
+      ]
+    },
+    {
+      "id": "q061",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00528",
+        "docling-00538",
+        "docling-00525",
+        "docling-00526",
+        "docling-00523"
+      ],
+      "filter_contract": "표준하체인수특약",
+      "rewrites": [
+        "표준하체인수특약에서 위험도가 높은 피보험자의 실제 나이에 일정 연령을 더한 연령의 표준체로 보아 보험료를 적용하는 연령가산 방식과 연증수의 정의",
+        "표준하체인수특약 연령가산 방식 연증수 정의"
+      ]
+    },
+    {
+      "id": "q067",
+      "rank": 1,
+      "bge_rank": 2,
+      "pool_rank": 12,
+      "chunk_ids": [
+        "docling-00157",
+        "docling-00647",
+        "docling-00133",
+        "docling-00123",
+        "docling-00648"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "건강진단 없이 가입한 무진단 계약에서 건강진단을 받지 않은 상태로 보험사고가 발생한 경우 보험금 지급 여부 및 사고 종류(상해·질병)별 보장 제한",
+        "무진단 가입 건강진단 미실시 보험금 지급 제한 상해 질병"
+      ]
+    },
+    {
+      "id": "q077",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00231",
+        "docling-00232",
+        "docling-00221",
+        "docling-00222",
+        "docling-00279"
+      ],
+      "filter_contract": "보철치료보장특약A10",
+      "rewrites": [
+        "보철치료보장특약에서 보험가입 후 지급한도표상 틀니의 연간 지급 횟수 및 가입 2년 미만 브릿지의 연간 지급 개수는 얼마인가?",
+        "보철치료보장특약 연간 보장한도표 틀니 연 횟수 브릿지 가입 2년 미만 연 개수"
+      ]
+    },
+    {
+      "id": "q087",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 16,
+      "chunk_ids": [
+        "docling-00190",
+        "docling-00044",
+        "docling-00176",
+        "docling-00177",
+        "docling-00040"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험회사가 파산하거나 보험금 지급불능 상태가 된 경우 보험계약자의 보험금 및 해약환급금은 어떻게 보호되는지",
+        "보험회사 파산 시 예금자보호법 보호한도 해약환급금 보험금 지급"
+      ]
+    },
+    {
+      "id": "q096",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00505",
+        "docling-00492",
+        "docling-00495",
+        "docling-00490",
+        "docling-00491"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약에서 보장을 제한할 수 있는 부위 또는 질병의 범위와 그 요건(청약서 고지, 의학적 근거 등)",
+        "특정신체부위·질병보장제한부 인수특약 보장제한 대상 부위 및 질병 범위"
+      ]
+    },
+    {
+      "id": "q108",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00061",
+        "docling-00109",
+        "docling-00111",
+        "docling-00060",
+        "docling-00068"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험금 청구서류표에서 사망 시 보험금을 청구할 때 제출해야 하는 서류와 모든 청구에 공통으로 필요한 서류는 무엇인가?",
+        "보험금 청구서류 사망 청구 구비서류 및 공통 서류"
+      ]
+    },
+    {
+      "id": "q112",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00557",
+        "docling-00556",
+        "docling-00079",
+        "docling-00078",
+        "docling-00542"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "대체공휴일로 정한 날이 토요일에 해당하는 경우 휴일 적용 방법 및 그 다음 첫 번째 평일 지정",
+        "대체공휴일 토요일 적용 제외 및 대체 휴무일 규정"
+      ]
+    },
+    {
+      "id": "q114",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 9,
+      "chunk_ids": [
+        "docling-00040",
+        "docling-00066",
+        "docling-00177",
+        "docling-00146",
+        "docling-00152"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약이 해지되는 경우 지급하는 해약환급금이 이미 납입한 보험료보다 적을 수 있는 이유",
+        "해약환급금 산출 방법 및 납입보험료 환급 비율"
+      ]
+    },
+    {
+      "id": "q117",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00702",
+        "docling-00698",
+        "docling-00701",
+        "docling-00695",
+        "docling-00697"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "척추 압박골절로 척추체 1개의 압축률이 60% 이상인 경우 척추체 변형(기형) 장해의 정도와 여러 척추체 압박 합산 기준",
+        "장해분류표 척추체 압박률 60% 이상 척추변형 장해 등급 및 복수 척추체 합산"
+      ]
+    },
+    {
+      "id": "q119",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00468",
+        "docling-00471",
+        "docling-00467",
+        "docling-00466",
+        "docling-00469"
+      ],
+      "filter_contract": "신한단체취급보험료할인특약Ⅱ",
+      "rewrites": [
+        "신한단체취급보험료할인특약Ⅱ에서 피보험자가 19세 미만인 경우 단체 소속이 아니어도 단체취급 보험료 할인을 적용받을 수 있는 조건",
+        "신한단체취급보험료할인특약Ⅱ 보험료 할인 적용 대상 피보험자 19세 미만 단체 소속 요건"
+      ]
+    },
+    {
+      "id": "q126",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00004",
+        "docling-00005",
+        "docling-00000",
+        "docling-00187",
+        "docling-00008"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약 체결 후 일정 기간 동안 개인정보 제공 동의를 받기 위한 청약(권유)을 할 수 없는 기간은 얼마인가?",
+        "신계약 체결 후 개인정보 제공 동의 요청 제한 기간"
+      ]
+    },
+    {
+      "id": "q134",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00593",
+        "docling-00596",
+        "docling-00594",
+        "docling-00595",
+        "docling-00597"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보호자 상주 없이 간호사 등 의료기관 간호인력이 환자를 전적으로 간호하는 입원 서비스인 간호·간병통합서비스의 정의",
+        "간호·간병통합서비스 정의 (보호자 등이 상주하지 아니하고 간호인력이 포괄적으로 제공하는 입원서비스)"
+      ]
+    },
+    {
+      "id": "q150",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 19,
+      "chunk_ids": [
+        "docling-00069",
+        "docling-00114",
+        "docling-00113",
+        "docling-00115",
+        "docling-00116"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "회사가 보험금 지급 청구를 받고 보험금을 지급하지 않기로 한 경우 그 사유를 보험수익자에게 서면으로 통지하는지 여부",
+        "보험금 지급사유 조사 및 지급 거절 시 사유 통지, 보험금의 지급절차"
+      ]
+    },
+    {
+      "id": "q156",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00113",
+        "docling-00060",
+        "docling-00069",
+        "docling-00114",
+        "docling-00115"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "회사는 보험금 청구에 필요한 서류를 접수한 날부터 지급예정일 이내에 보험금을 지급하며, 지급사유 조사·확인이 필요한 경우 지급예정일을 추가로 정한다.",
+        "보험금의 지급절차 지급예정일 접수 후 지급기한 및 지급사유 조사확인 소요기간"
+      ]
+    },
+    {
+      "id": "q160",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00495",
+        "docling-00503",
+        "docling-00490",
+        "docling-00496",
+        "docling-00498"
+      ],
+      "filter_contract": "특정신체부위·질병보장제한부 인수특약",
+      "rewrites": [
+        "특정신체부위·질병보장제한부 인수특약에서 보장제한 유형이 1종인 경우와 2종인 경우 각각 적용되는 보장제한 조건은 무엇입니까?",
+        "특정신체부위·질병보장제한부 인수특약 보장제한 유형 1종 2종 보장 제한 조건"
+      ]
+    },
+    {
+      "id": "q168",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00119",
+        "docling-00120",
+        "docling-00121",
+        "docling-00240",
+        "docling-00316"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "수익자를 지정하지 아니한 경우 피보험자가 사망하였을 때 사망보험금을 받을 사람은 법정상속인으로 한다",
+        "사망보험금 수익자 미지정 시 법정상속인 지급"
+      ]
+    },
+    {
+      "id": "q174",
+      "rank": 1,
+      "bge_rank": 5,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00126",
+        "docling-00125",
+        "docling-00051",
+        "docling-00124",
+        "docling-00050"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험설계사가 계약 전 알릴 의무(고지의무) 이행 기회를 주지 않았거나 사실대로 알리지 않도록 권유한 경우 보험계약 해지 가능 여부",
+        "계약 전 알릴 의무 위반 계약 해지 제한 보험설계사 고지 방해 부실고지 권유"
+      ]
+    },
+    {
+      "id": "q180",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00453",
+        "docling-00460",
+        "docling-00451",
+        "docling-00454",
+        "docling-00455"
+      ],
+      "filter_contract": "보험금 대리청구 지정서비스특약Ⅱ",
+      "rewrites": [
+        "보험금 대리청구 지정서비스특약Ⅱ에서 보험수익자가 대리청구인을 성명으로 직접 지정하는 경우 지정할 수 있는 대리청구인의 최대 인원과 2명을 지정할 때 추가로 정해야 하는 사항",
+        "보험금 대리청구 지정서비스특약Ⅱ 지정대리청구인 지정 방법 인원 2명 대표자 지정"
+      ]
+    },
+    {
+      "id": "q184",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 3,
+      "chunk_ids": [
+        "docling-00066",
+        "docling-00125",
+        "docling-00048",
+        "docling-00049",
+        "docling-00124"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "계약 전 알릴 의무를 위반하여 청약서에 건강 상태를 사실과 다르게 알린 경우 계약 해지 및 보험금 지급 제한과 해약환급금 지급은 어떻게 되는가?",
+        "계약 전 알릴 의무 위반의 효과 계약 해지 해약환급금"
+      ]
+    },
+    {
+      "id": "q189",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 5,
+      "chunk_ids": [
+        "docling-00380",
+        "docling-00379",
+        "docling-00388",
+        "docling-00381",
+        "docling-00387"
+      ],
+      "filter_contract": "특정임플란트치조골이식술치료보장특약A10",
+      "rewrites": [
+        "특정임플란트치조골이식술치료보장특약에서 치조골이식술을 받았으나 이식재를 사용하여 치조골을 보충하는 과정이 없는 경우 치료로 인정하는지 여부",
+        "특정임플란트치조골이식술치료보장특약 치조골이식술 정의 이식재 사용 보장 제외"
+      ]
+    },
+    {
+      "id": "q198",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00185",
+        "docling-00140",
+        "docling-00141",
+        "docling-00024",
+        "docling-00147"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험안내자료(광고 책자)의 내용과 보험약관의 내용이 서로 다른 경우 어느 것이 우선하여 적용되는가?",
+        "보험안내자료 효력 약관 우선 적용 계약 내용 상이"
+      ]
+    },
+    {
+      "id": "q200",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 2,
+      "chunk_ids": [
+        "docling-00113",
+        "docling-00060",
+        "docling-00069",
+        "docling-00114",
+        "docling-00115"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "회사는 보험금 청구에 필요한 서류를 접수한 날부터 영업일 기준 며칠 이내에 보험금을 지급하며, 조사가 필요한 경우 지급예정일을 최대 며칠로 정하는가?",
+        "보험금의 지급절차 지급예정일 접수한 날부터 영업일 이내 조사 필요시 지급기간"
+      ]
+    },
+    {
+      "id": "q222",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00272",
+        "docling-00350",
+        "docling-00434",
+        "docling-00168",
+        "docling-00055"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 미납으로 해지된 특약의 부활(효력회복)을 청구할 수 있는 기간은 해지된 날부터 몇 년 이내인가요?",
+        "특약 해지 후 부활(효력회복) 청약 기간"
+      ]
+    },
+    {
+      "id": "q223",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00484",
+        "docling-00485",
+        "docling-00486",
+        "docling-00483",
+        "docling-00488"
+      ],
+      "filter_contract": "장애인전용보험전환특약",
+      "rewrites": [
+        "장애인전용보험전환특약으로 전환한 보험연도에 전환 요건을 충족하지 못하게 되거나 특약이 해지된 경우 해당 연도 보험료의 영수증 표시 방법",
+        "장애인전용보험전환특약 전환 해지 요건 미충족 보험료 영수증 표시"
+      ]
+    },
+    {
+      "id": "q240",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00205",
+        "docling-00177",
+        "docling-00361",
+        "docling-00287",
+        "docling-00445"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험금 지급사유가 발생한 날의 다음날부터 청구일까지의 기간에 대한 해약환급금 지급 시 이율은 1년 이내 기간과 1년 초과 기간에 각각 어떻게 적용되나요?",
+        "보험금 지급 지연이자 적용이율 지급사유 발생일 다음날부터 청구일까지 1년 이내 1년 초과"
+      ]
+    },
+    {
+      "id": "q246",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00163",
+        "docling-00162",
+        "docling-00164",
+        "docling-00165",
+        "docling-00054"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 자동대출납입 제도가 종료되는 경우 회사는 계약자에게 그 사실을 며칠 이내에 안내합니다.",
+        "보험료 자동대출납입 종료 안내 기간"
+      ]
+    },
+    {
+      "id": "q247",
+      "rank": 1,
+      "bge_rank": 1,
+      "pool_rank": 1,
+      "chunk_ids": [
+        "docling-00267",
+        "docling-00344",
+        "docling-00428",
+        "docling-00260",
+        "docling-00336"
+      ],
+      "filter_contract": null,
+      "rewrites": [
+        "보험료 납입이 연체되어 주계약이 해지되는 경우 이에 부가된 특약도 함께 해지되는지 여부",
+        "보험료 연체 해지 시 주계약과 특약의 효력 (계약의 해지, 특약의 소멸)"
+      ]
+    }
   ]
 }

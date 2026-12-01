@@ -250,5 +250,93 @@
     "recall_pool": 1.0,
     "llm_cost_usd": 0.44915719999999987,
     "llm_calls": 38
+  },
+  {
+    "stage": "C",
+    "split": "tune",
+    "variant": "hybrid_rerank_p30+qr+llm-opus+cf",
+    "config": {
+      "first_stage": "hybrid",
+      "pool": 30,
+      "rewrite": true,
+      "llm": "claude-opus-5-5",
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "n": 36,
+    "sec_per_query": 28.895492810673,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 3.706805,
+    "llm_calls": 72,
+    "recall_topn": 1.0
+  },
+  {
+    "stage": "C",
+    "split": "val",
+    "variant": "hybrid_rerank_p30+qr+llm-opus+cf",
+    "config": {
+      "first_stage": "hybrid",
+      "pool": 30,
+      "rewrite": true,
+      "llm": "claude-opus-5-5",
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "n": 38,
+    "sec_per_query": 26.14846117694821,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 3.8487928,
+    "llm_calls": 76,
+    "recall_topn": 1.0
+  },
+  {
+    "stage": "C",
+    "split": "tune",
+    "variant": "hybrid_rerank_p30+qr+llm-sonnet+cf",
+    "config": {
+      "first_stage": "hybrid",
+      "pool": 30,
+      "rewrite": true,
+      "llm": "claude-sonnet-5-5",
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 1.0,
+    "hit1": 1.0,
+    "hit5": 1.0,
+    "n": 36,
+    "sec_per_query": 26.608008297867727,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 1.9881044000000003,
+    "llm_calls": 72,
+    "recall_topn": 1.0
+  },
+  {
+    "stage": "C",
+    "split": "val",
+    "variant": "hybrid_rerank_p30+qr+llm-sonnet+cf",
+    "config": {
+      "first_stage": "hybrid",
+      "pool": 30,
+      "rewrite": true,
+      "llm": "claude-sonnet-5-5",
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 0.9868421052631579,
+    "hit1": 0.9736842105263158,
+    "hit5": 1.0,
+    "n": 38,
+    "sec_per_query": 23.91978986160621,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 2.0854150000000002,
+    "llm_calls": 76,
+    "recall_topn": 1.0
   }
 ]

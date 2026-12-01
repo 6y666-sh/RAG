@@ -1,0 +1,15 @@
+{
+  "pipeline": "v2",
+  "parser": "docling",
+  "first_stage": "hybrid",
+  "pool": 30,
+  "rewrite": true,
+  "llm": "claude-opus-5-5",
+  "top_n": 20,
+  "contract_filter": true,
+  "variant": "hybrid_rerank_p30+qr+llm-opus+cf",
+  "stages": {"A_fusion3_or_pool50": false, "B_query_rewrite": true, "C_llm_rerank": true},
+  "rewrite_model": "claude-sonnet-5-5",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "reason": "Stage A dropped (best tune gain -0.0023 < +0.01). Stage B kept: tune 0.9037 -> 0.9167 (+0.0130), val 0.9000 -> 0.9395. Stage C kept with opus: tune 1.0000 (+0.0833), val 1.0000 (+0.0605); sonnet ties on tune (1.0000) and is one question behind on val (0.9868), so opus wins the val tie-break."
+}

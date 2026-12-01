@@ -56,8 +56,8 @@ Built on the best pipeline so far (`hybrid_rerank_p30+cf`); `fusion3_rerank_p30+
 | `fusion3_rerank_p30+qr+cf` (info) | 0.9167 | 0.8333 | 1.0000 | 0.9395 | 0.8947 | 1.0000 | 1.000/1.000 | 24.64 | $0.86* |
 
 \* includes one $0.23 call made before the CLI isolation flags were added (the `claude -p` subprocess was
-loading ~56k tokens of the user's MCP/skill definitions); with `CLI_ISOLATION` a rewrite costs ~$0.012, so
-74 rewrites cost ~$0.86 cold.
+loading ~56k tokens of the user's MCP/skill definitions); with `CLI_ISOLATION` a rewrite costs ~$0.009, so
+the 74 rewrites would cost ~$0.65 cold.
 
 Per-question changes vs `hybrid_rerank_p30+cf`: tune **q072** 3 → 2, **q195** 5 → 2; val **q067** miss →
 2 (pool rank 12), **q087** miss → 1 (pool rank 16). No question got worse.
@@ -65,3 +65,31 @@ Per-question changes vs `hybrid_rerank_p30+cf`: tune **q072** 3 → 2, **q195** 
 **Decision: KEEP Stage B** (`hybrid_rerank_p30+qr+cf`): tune +0.0130 (>= 0.01), val +0.0395. fusion3+qr gives
 identical metrics, so the simpler 2-way first stage stays. Best pipeline so far:
 `hybrid_rerank_p30+qr+cf`.
+
+## Stage C: LLM reranker (`+llm-sonnet` / `+llm-opus`)
+
+`llm_rerank`: the LLM sees the question and the top-20 bge-ordered candidates of `hybrid_rerank_p30+qr+cf`
+(chunk id + full chunk text incl. header) and returns up to 5 ids in order (JSON schema). Unknown /
+duplicate ids are dropped and the rest is filled from the bge order; the contract filter is re-applied.
+Cached under `data/cache/llm_rerank/` keyed by model + question + candidate ids (+ prompt). The prompt was
+written once from the plan's instruction and not tuned on the eval set.
+
+| variant | tune MRR@5 | tune Hit@1 | tune Hit@5 | val MRR@5 | val Hit@1 | val Hit@5 | recall@pool t/v | sec/q | LLM cost (tune+val, cold) |
+|---|---|---|---|---|---|---|---|---|---|
+| `hybrid_rerank_p30+qr+cf` (best so far) | 0.9167 | 0.8333 | 1.0000 | 0.9395 | 0.8947 | 1.0000 | 1.000/1.000 | 23.88 | $0.86 |
+| `hybrid_rerank_p30+qr+llm-sonnet+cf` | **1.0000** | 1.0000 | 1.0000 | 0.9868 | 0.9737 | 1.0000 | 1.000/1.000 | 25.27 | $4.08 |
+| `hybrid_rerank_p30+qr+llm-opus+cf` | **1.0000** | 1.0000 | 1.0000 | **1.0000** | 1.0000 | 1.0000 | 1.000/1.000 | 27.53 | $7.56 |
+
+recall@top-20 (gold inside what the LLM sees) = 1.000 on both splits. LLM-rerank cost alone (excluding
+rewrites): sonnet ~$0.044 / question, opus ~$0.091 / question. The LLM adds ~1.4 s (sonnet) / ~3.6 s (opus)
+per query on top of the ~24 s of cold bge reranking.
+
+Per-question (vs Stage B): sonnet moves tune q049, q072, q090, q147, q181, q195 and val q021, q044, q067
+from rank 2 to rank 1, and val **q174** 5 → 2; nothing gets worse. Opus does the same and also puts q174
+at rank 1 (bge rank 5).
+
+**Decision: KEEP Stage C with claude-opus-5-5.** Both models clear the rule (tune +0.0833 >= 0.01; val
++0.0473 sonnet / +0.0605 opus). They tie on tune (both 1.0, the ceiling), so the tie is broken on val, where
+opus is ahead by one question (q174: rank 1 vs 2). Opus costs ~2x sonnet per question; the full 250-question
+build fits the $40 cap. Caveat: a one-question val difference is within noise, and with tune at 1.0 the eval
+set can no longer separate the models; the eval golds were drafted by opus (bias caveat above).
