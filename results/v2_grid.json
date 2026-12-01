@@ -166,5 +166,89 @@
     "recall_pool": 0.9473684210526315,
     "llm_cost_usd": 0.0,
     "llm_calls": 0
+  },
+  {
+    "stage": "B",
+    "split": "tune",
+    "variant": "fusion3_rerank_p30+qr+cf",
+    "config": {
+      "first_stage": "fusion3",
+      "pool": 30,
+      "rewrite": true,
+      "llm": null,
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 0.9166666666666666,
+    "hit1": 0.8333333333333334,
+    "hit5": 1.0,
+    "n": 36,
+    "sec_per_query": 26.56591634140066,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 0.41060680000000005,
+    "llm_calls": 36
+  },
+  {
+    "stage": "B",
+    "split": "val",
+    "variant": "fusion3_rerank_p30+qr+cf",
+    "config": {
+      "first_stage": "fusion3",
+      "pool": 30,
+      "rewrite": true,
+      "llm": null,
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 0.9394736842105263,
+    "hit1": 0.8947368421052632,
+    "hit5": 1.0,
+    "n": 38,
+    "sec_per_query": 22.713113382982083,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 0.44915719999999987,
+    "llm_calls": 38
+  },
+  {
+    "stage": "B",
+    "split": "tune",
+    "variant": "hybrid_rerank_p30+qr+cf",
+    "config": {
+      "first_stage": "hybrid",
+      "pool": 30,
+      "rewrite": true,
+      "llm": null,
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 0.9166666666666666,
+    "hit1": 0.8333333333333334,
+    "hit5": 1.0,
+    "n": 36,
+    "sec_per_query": 25.32439451986783,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 0.41060680000000005,
+    "llm_calls": 36
+  },
+  {
+    "stage": "B",
+    "split": "val",
+    "variant": "hybrid_rerank_p30+qr+cf",
+    "config": {
+      "first_stage": "hybrid",
+      "pool": 30,
+      "rewrite": true,
+      "llm": null,
+      "top_n": 20,
+      "contract_filter": true
+    },
+    "mrr5": 0.9394736842105263,
+    "hit1": 0.8947368421052632,
+    "hit5": 1.0,
+    "n": 38,
+    "sec_per_query": 22.44018553992201,
+    "recall_pool": 1.0,
+    "llm_cost_usd": 0.44915719999999987,
+    "llm_calls": 38
   }
 ]
