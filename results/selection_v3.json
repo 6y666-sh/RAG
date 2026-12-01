@@ -1,0 +1,34 @@
+{
+  "pipeline": "v3",
+  "base": {
+    "pipeline": "v2",
+    "parser": "docling",
+    "first_stage": "hybrid",
+    "pool": 30,
+    "rewrite": true,
+    "llm": "claude-opus-5-5",
+    "top_n": 20,
+    "contract_filter": true,
+    "variant": "hybrid_rerank_p30+qr+llm-opus+cf",
+    "rewrite_model": "claude-sonnet-5-5",
+    "reranker": "BAAI/bge-reranker-v2-m3"
+  },
+  "uncertain_rule": "opus top-1 != sonnet top-1 (after contract filter) OR bge rank of opus top-1 > 5 OR opus < 5 valid ids",
+  "votes": {
+    "candidates": "bge top-30 (contract-filtered order)",
+    "opus_seeds": [
+      1,
+      2,
+      3
+    ],
+    "sonnet_seed": 4,
+    "plus": "existing v2 opus pick",
+    "aggregation": "Borda 5..1 over each vote's top-5; ties -> more first-place votes -> bge order"
+  },
+  "diversify": {
+    "near_duplicate": "bigram coverage of either body (header line removed) by the other >= 0.8",
+    "threshold": 0.8
+  },
+  "spend_baseline_usd": 29.3066,
+  "spend_cap_usd": 25.0
+}

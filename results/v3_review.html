@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>v3 rank-1 review</title>
+<style>
+:root { --bg:#fff; --fg:#1d1d1f; --muted:#666; --card:#f5f5f7; --line:#ddd; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#eee; --muted:#aaa; --card:#1f1f1f; --line:#333; } }
+body { background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; margin:0 auto; max-width:1200px; padding:16px; }
+.q { border-top:1px solid var(--line); padding:12px 0; } h2 { font-size:17px; margin:0 0 4px; }
+h3 { font-size:14px; margin:0 0 6px; } .meta { color:var(--muted); font-size:13px; margin:0 0 8px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:700px) { .pair { grid-template-columns:1fr; } }
+.col { background:var(--card); border-radius:8px; padding:10px; min-width:0; }
+pre { white-space:pre-wrap; word-break:break-word; margin:0; font:13px/1.5 ui-monospace, monospace; }
+</style></head><body><h1>v3 rank-1 changes (1)</h1>
+<p class="meta">Each section: question, the v2 top-1 passage (left) and the v3 Borda top-1 passage (right). Judge which passage directly answers the question.</p>
+<section class="q"><h2>q239 — 의대·치대 졸업을 앞둔 예정자가 면허를 따는 데 문제없으려면 졸업 시기와 학위 취득이 어떻게 되어야 하나요?</h2>
+<p class="meta">reasons: disagree · contract: None · Borda: docling-00555=24, docling-00554=21, docling-00553=15, docling-00073=8, docling-00542=7</p>
+<div class="pair"><div class="col"><h3>v2 top-1 <code>docling-00554</code></h3><pre>[별첨1 약관 내용 중 법 관련 인용 조문] &amp;lt;향후 관련법령이 개정된 경우 개정된 내용을 적용합니다.&amp;gt; 4. 의료법 제5조(의사 ․ 치과의사 및 한의사 면허) 의료법 제5조(의사·치과의사 및 한의사 면허)
+2. 평가인증기구의 인증을 받은 의학·치의학 또는 한의학을 전공하는 전문대학원을 졸업하고 석사학위 또는 박사학위를 받은 자
+3. 외국의 제1호나 제2호에 해당하는 학교(보건복지부장관이 정하여 고시하는 인정 기준에 해당하는 학교를 말한다)를 졸업하고 외국의 의사·치과의사 또는 한의사 면허를 받은 자로서 제9조에 따른 예비시험에 합격한 자
+3. ② 평가인증기구의 인증을 받은 의학·치의학 또는 한의학을 전공하는 대학 또는 전문대 학원을 6개월 이내에 졸업하고 해당 학위를 받을 것으로 예정된 자는 제1항제1호 및 제2호의 자격을 가진 자로 본다. 다만, 그 졸업예정시기에 졸업하고 해당 학위를 받아야 면허를 받을 수 있다.</pre></div>
+<div class="col"><h3>v3 top-1 <code>docling-00555</code></h3><pre>[별첨1 약관 내용 중 법 관련 인용 조문] &amp;lt;향후 관련법령이 개정된 경우 개정된 내용을 적용합니다.&amp;gt; 4. 의료법 제5조(의사 ․ 치과의사 및 한의사 면허) 의료법 제5조(의사·치과의사 및 한의사 면허)
+3. ② 평가인증기구의 인증을 받은 의학·치의학 또는 한의학을 전공하는 대학 또는 전문대 학원을 6개월 이내에 졸업하고 해당 학위를 받을 것으로 예정된 자는 제1항제1호 및 제2호의 자격을 가진 자로 본다. 다만, 그 졸업예정시기에 졸업하고 해당 학위를 받아야 면허를 받을 수 있다.
+4. ③ 제1항에도 불구하고 입학 당시 평가인증기구의 인증을 받은 의학ㆍ치의학 또는 한의 학을 전공하는 대학 또는 전문대학원에 입학한 사람으로서 그 대학 또는 전문대학원 을 졸업하고 해당 학위를 받은 사람은 같은 항 제1호 및 제2호의 자격을 가진 사람 으로 본다.
+&amp;lt;향후 관련법령이 개정된 경우 개정된 내용을 적용합니다.&amp;gt;</pre></div></div>
+<details><summary>votes</summary><ul><li>opus-5-5 / 1: docling-00555, docling-00554, docling-00553, docling-00073, docling-00542</li><li>opus-5-5 / 2: docling-00555, docling-00554, docling-00553, docling-00542, docling-00073</li><li>opus-5-5 / 3: docling-00555, docling-00554, docling-00553, docling-00542, docling-00073</li><li>sonnet-5-5 / 4: docling-00555, docling-00554, docling-00553, docling-00073, docling-00542</li><li>opus-5-5 / v2: docling-00554, docling-00555, docling-00553, docling-00073, docling-00542</li></ul></details></section></body></html>
