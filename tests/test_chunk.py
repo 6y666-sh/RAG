@@ -29,6 +29,8 @@ def test_unknown_contract_is_marked_not_inherited():
 
 # ---------- 추가 테스트 (rulings 1-6) ----------
 
+import re
+
 import pytest
 
 from pipeline.chunk import Chunk
@@ -235,3 +237,43 @@ def test_page_contract_names_from_footer():
     assert names[221] == "표준하체인수특약"
     assert names[232].startswith("[별첨1]")
     assert len(names) == 294
+
+
+# ---------- Fix round 1: 비조 본문은 논리 단위로 묶고 겹친다 ----------
+
+def _wrapped_guide_page(n: int = 12) -> PageText:
+    # 각 문장이 인쇄 줄바꿈으로 두 줄에 걸친다(첫 줄은 문장 끝이 아님).
+    lines = ["## 총칙"]
+    for i in range(n):
+        lines.append(f"{i}) 문장{i}의 앞부분은 " + "가" * 40 + " 그리고 이어서")
+        lines.append(f"문장{i}의 뒷부분 " + "나" * 20 + " 끝납니다.")
+    return PageText(page=265, text="\n\n".join(lines), parser="t")
+
+
+def test_text_pieces_never_end_on_wrapped_mid_sentence_line():
+    chunks = chunk_pages([_wrapped_guide_page()], contract_by_page={265: "[별첨2] 표 3. 장해분류표"})
+    assert len(chunks) >= 3 and all(len(c.text) <= 500 for c in chunks)
+    for c in chunks:
+        assert c.text.startswith("[별첨2 표 3. 장해분류표] 총칙\n")
+        assert c.text.rstrip().endswith("끝납니다."), c.text[-40:]
+        body_first = c.text.split("\n")[1]
+        assert re.match(r"^\d+\) 문장", body_first), body_first  # 문장 중간에서 시작하지 않는다
+
+
+def test_text_continuation_pieces_overlap_by_one_unit():
+    chunks = chunk_pages([_wrapped_guide_page()], contract_by_page={265: "[별첨2] 표 3. 장해분류표"})
+    for a, b in zip(chunks, chunks[1:]):
+        a_body = a.text.split("\n", 1)[1].split("\n")
+        last_unit = "\n".join(a_body[-2:])  # 마지막 논리 단위 = 문장 하나(두 줄)
+        assert b.text.split("\n", 1)[1].startswith(last_unit)
+
+
+def test_table_header_row_repeated_in_continuation_pieces():
+    rows = "\n".join(f"|항목{i}|" + "지급사유 설명 " * 6 + f"|가입금액의 {i}%|" for i in range(20))
+    text = "## 보험금 지급기준표\n\n|구분|지급사유|지급금액|\n|---|---|---|\n" + rows
+    chunks = chunk_pages([PageText(page=78, text=text, parser="t")])
+    assert len(chunks) >= 3 and all(len(c.text) <= 500 for c in chunks)
+    for c in chunks:
+        assert c.text.split("\n")[1] == "구분 지급사유 지급금액"
+    for i in range(20):
+        assert any(f"항목{i} " in c.text for c in chunks)

@@ -425,6 +425,7 @@ class _Unit:
     text: str
     marks: list[tuple[int, int]]  # (문자 위치, 쪽)
     clause: str = ""
+    table_header: "_Unit | None" = None  # 표 행이면 그 표의 머리 행(머리 행 자신은 자기 자신)
 
     def page_at(self, pos: int) -> int:
         page = self.marks[0][1]
@@ -540,6 +541,110 @@ def _split_lines_for_budget(lines: list[_Line], budget: int, clause: str) -> lis
     return [unit]
 
 
+# 비조 본문의 논리 단위: 인쇄 줄바꿈을 이어 붙여 문장·항목 단위로 만든다.
+_SENT_END = re.compile(r"[.?!]\s*[)>\]」』”’]*$")
+_UNIT_MARK = re.compile(
+    r"^(\d+(?:-\d+)?[.)]|\(\d+\)|[가-하][.)]|[-•※*➡⇒▶■□○●◆◇·]|주\)|<|\[|STEP\s)"
+)
+
+
+def _text_units(lines: list[_Line]) -> list[_Unit]:
+    """문장 끝("…다." 등)에서 끊고, 번호·항·목·기호 줄이나 표 행은 새 단위로 시작한다.
+    표 행은 한 행이 한 단위이고, 표의 첫 행을 머리 행으로 기억한다."""
+    units: list[_Unit] = []
+    buf: list[_Line] = []
+    header: _Unit | None = None
+
+    def flush() -> None:
+        if buf:
+            units.append(_make_unit(buf))
+            buf.clear()
+
+    prev: _Line | None = None
+    for ln in lines:
+        if ln.table:
+            flush()
+            u = _make_unit([ln])
+            if prev is None or not prev.table:
+                header = u
+            u.table_header = header
+            units.append(u)
+        else:
+            if buf and (_HANG.match(ln.text) or _UNIT_MARK.match(ln.text)):
+                flush()
+            buf.append(ln)
+            if _SENT_END.search(ln.text):
+                flush()
+        prev = ln
+    flush()
+    return units
+
+
+def _pack_text(units: list[_Unit], budget: int, min_body: int) -> list[tuple[str, int, str]]:
+    """비조 본문 묶기: 논리 단위를 통째로 채우고, 이어지는 조각은 앞 조각의 마지막 단위를
+    다시 실어(겹침) 시작한다. 표가 이어지면 머리 행을 맨 위에 반복한다."""
+
+    def size(us: list[_Unit]) -> int:
+        return sum(len(x.text) for x in us) + max(0, len(us) - 1)
+
+    pieces: list[tuple[str, int, str]] = []
+    groups: list[tuple[list[_Unit], int]] = []  # (단위들, 새 단위가 시작하는 위치)
+    buf: list[_Unit] = []
+    fresh_from = 0
+
+    def close() -> None:
+        nonlocal buf, fresh_from
+        if buf:
+            groups.append((buf, fresh_from))
+        buf, fresh_from = [], 0
+
+    def opening(prev: list[_Unit], u: _Unit) -> list[_Unit]:
+        hdr = u.table_header if u.table_header is not None and u.table_header is not u else None
+        carry = prev[-1] if prev and prev[-1] is not u else None
+        if carry is hdr:
+            carry = None
+        for cand in ([hdr, carry], [hdr], [carry], []):
+            lead = [x for x in cand if x is not None]
+            if size(lead + [u]) <= budget:
+                return lead
+        return []
+
+    for u in units:
+        if len(u.text) > budget:  # 더 쪼갤 수 없는 긴 단위: 1/3 겹치는 창
+            fresh = buf[fresh_from:]
+            if fresh and size(fresh) < min_body:  # 짧은 앞 단위는 창에 함께 넣는다
+                u = _join_units(fresh + [u])
+                buf = []
+            close()
+            groups.append(([u], -1))
+            continue
+        if buf and size(buf + [u]) > budget:
+            prev = buf
+            close()
+            buf = opening(prev, u)
+            fresh_from = len(buf)
+        buf.append(u)
+    close()
+
+    # 짧은 마지막 묶음은 새 단위만 앞 묶음에 붙인다(겹친 단위 중복 방지)
+    if len(groups) > 1:
+        last, start = groups[-1]
+        prev, pstart = groups[-2]
+        if start >= 0 and pstart >= 0 and size(last) < min_body:
+            extra = last[start:]
+            if extra and size(prev + extra) <= budget:
+                groups[-2] = (prev + extra, pstart)
+                groups.pop()
+
+    for g, start in groups:
+        if start < 0:
+            pieces.extend(_window(g[0], budget))
+        else:
+            j = _join_units(g)
+            pieces.append((j.text, j.page_at(0), j.clause))
+    return pieces
+
+
 def _merge_small(pieces: list[tuple[str, int, str]], header_len: int, max_len: int, min_len: int):
     out = list(pieces)
     i = 0
@@ -576,7 +681,7 @@ def _seg_pieces(seg: _Seg, header: str, max_len: int, min_len: int):
             clause = g[0].text[0] if _HANG.match(g[0].text) else ""
             units.extend(_split_lines_for_budget(g, budget, clause))
     else:
-        units = [_make_unit([ln]) for ln in seg.lines]
+        return _pack_text(_text_units(seg.lines), budget, min_len - len(header))
     pieces = _pack(units, budget, min_len - len(header))
     return _merge_small(pieces, len(header), max_len, min_len)
 
