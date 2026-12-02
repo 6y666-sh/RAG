@@ -11,13 +11,26 @@
   "top_n": 40,
   "contract_filter": true,
   "pick": "listwise pick of 5 from bge top-40 (RERANK_SYSTEM/SCHEMA as v2, candidates in bge order); cache key llm_rerank_wide + top_n=40",
-  "diversify": {"ranks": "2-5", "near_duplicate_threshold": 0.8, "as": "retrieve_v3.diversify"},
+  "diversify": {
+    "ranks": "2-5",
+    "near_duplicate_threshold": 0.8,
+    "as": "retrieve_v3.diversify"
+  },
   "base_records": "results/v3_records.json",
   "window_submission": "submission_v4_safe_plus.json",
-  "window_ids": ["q102", "q107", "q117", "q162", "q172", "q217"],
+  "window_ids": [
+    "q102",
+    "q107",
+    "q117",
+    "q162",
+    "q172",
+    "q217"
+  ],
   "window_rule": "keep v4_safe_plus contexts if new rank-1 chunk == v3 rank-1 chunk, else new result",
   "diff_against": "submission_v4_safe_plus.json",
-  "est_call_usd": 0.18,
+  "est_call_usd": 0.095,
   "spend_baseline_usd": 57.0862,
-  "spend_cap_usd": 25.0
+  "spend_cap_usd": 25.0,
+  "disable_prompt_caching": true,
+  "cost_note": "DISABLE_PROMPT_CACHING=1 for the claude CLI: a 40-passage pick costs ~$0.088 instead of ~$0.16 (1h cache write); outputs unaffected"
 }

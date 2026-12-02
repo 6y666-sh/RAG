@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -151,6 +152,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
     sel = json.loads(Path(args.selection).read_text(encoding="utf-8"))
+    if sel.get("disable_prompt_caching"):  # claude CLI 1h 캐시 쓰기(2배 단가)를 끈다; 응답 내용은 같다
+        os.environ["DISABLE_PROMPT_CACHING"] = "1"
     tag = sel.get("tag", "v5_wide")
     out = Path(args.out) if args.out else ROOT / f"submission_{tag}.json"
     protected = [p for p in ROOT.glob("submission*.json") if p.name != f"submission_{tag}.json"]
