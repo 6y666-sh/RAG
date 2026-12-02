@@ -1,0 +1,11252 @@
+[
+{
+"id": "q001",
+"rank": 1,
+"chunk": "docling-00389",
+"old_len": 411,
+"status": "extended",
+"stream": "docling",
+"added": 89
+},
+{
+"id": "q001",
+"rank": 2,
+"chunk": "docling-00439",
+"old_len": 480,
+"status": "extended",
+"stream": "docling",
+"added": 20
+},
+{
+"id": "q001",
+"rank": 3,
+"chunk": "docling-00440",
+"old_len": 434,
+"status": "extended",
+"stream": "docling",
+"added": 66
+},
+{
+"id": "q001",
+"rank": 4,
+"chunk": "docling-00444",
+"old_len": 325,
+"status": "extended",
+"stream": "docling",
+"added": 155
+},
+{
+"id": "q001",
+"rank": 5,
+"chunk": "docling-00390",
+"old_len": 444,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q002",
+"rank": 1,
+"chunk": "docling-00512",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q002",
+"rank": 2,
+"chunk": "docling-00517",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q002",
+"rank": 3,
+"chunk": "docling-00511",
+"old_len": 480,
+"status": "extended",
+"stream": "docling",
+"added": 20
+},
+{
+"id": "q002",
+"rank": 4,
+"chunk": "docling-00513",
+"old_len": 213,
+"status": "extended",
+"stream": "docling",
+"added": 282
+},
+{
+"id": "q002",
+"rank": 5,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q003",
+"rank": 1,
+"chunk": "docling-00480",
+"old_len": 399,
+"status": "extended",
+"stream": "docling",
+"added": 88
+},
+{
+"id": "q003",
+"rank": 2,
+"chunk": "docling-00481",
+"old_len": 212,
+"status": "extended",
+"stream": "docling",
+"added": 282
+},
+{
+"id": "q003",
+"rank": 3,
+"chunk": "docling-00477",
+"old_len": 426,
+"status": "extended",
+"stream": "docling",
+"added": 74
+},
+{
+"id": "q003",
+"rank": 4,
+"chunk": "docling-00476",
+"old_len": 405,
+"status": "extended",
+"stream": "docling",
+"added": 95
+},
+{
+"id": "q003",
+"rank": 5,
+"chunk": "docling-00482",
+"old_len": 177,
+"status": "extended",
+"stream": "docling",
+"added": 323
+},
+{
+"id": "q004",
+"rank": 1,
+"chunk": "docling-00744",
+"old_len": 438,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q004",
+"rank": 2,
+"chunk": "docling-00745",
+"old_len": 246,
+"status": "extended",
+"stream": "docling",
+"added": 250
+},
+{
+"id": "q004",
+"rank": 3,
+"chunk": "docling-00742",
+"old_len": 491,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q004",
+"rank": 4,
+"chunk": "docling-00743",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 52
+},
+{
+"id": "q004",
+"rank": 5,
+"chunk": "docling-00740",
+"old_len": 225,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q005",
+"rank": 1,
+"chunk": "docling-00095",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q005",
+"rank": 2,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q005",
+"rank": 3,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q005",
+"rank": 4,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q005",
+"rank": 5,
+"chunk": "docling-00357",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q006",
+"rank": 1,
+"chunk": "docling-00380",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 26
+},
+{
+"id": "q006",
+"rank": 2,
+"chunk": "docling-00379",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q006",
+"rank": 3,
+"chunk": "docling-00388",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 49
+},
+{
+"id": "q006",
+"rank": 4,
+"chunk": "docling-00381",
+"old_len": 417,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q006",
+"rank": 5,
+"chunk": "docling-00394",
+"old_len": 407,
+"status": "extended",
+"stream": "docling",
+"added": 93
+},
+{
+"id": "q007",
+"rank": 1,
+"chunk": "docling-00049",
+"old_len": 278,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q007",
+"rank": 2,
+"chunk": "docling-00066",
+"old_len": 304,
+"status": "extended",
+"stream": "docling",
+"added": 195
+},
+{
+"id": "q007",
+"rank": 3,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q007",
+"rank": 4,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q007",
+"rank": 5,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q008",
+"rank": 1,
+"chunk": "docling-00000",
+"old_len": 295,
+"status": "extended",
+"stream": "docling",
+"added": 175
+},
+{
+"id": "q008",
+"rank": 2,
+"chunk": "docling-00004",
+"old_len": 424,
+"status": "extended",
+"stream": "docling",
+"added": 76
+},
+{
+"id": "q008",
+"rank": 3,
+"chunk": "docling-00187",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 204
+},
+{
+"id": "q008",
+"rank": 4,
+"chunk": "docling-00001",
+"old_len": 69,
+"status": "extended",
+"stream": "docling",
+"added": 431
+},
+{
+"id": "q008",
+"rank": 5,
+"chunk": "docling-00005",
+"old_len": 180,
+"status": "extended",
+"stream": "docling",
+"added": 319
+},
+{
+"id": "q009",
+"rank": 1,
+"chunk": "docling-00056",
+"old_len": 115,
+"status": "extended",
+"stream": "docling",
+"added": 358
+},
+{
+"id": "q009",
+"rank": 2,
+"chunk": "docling-00169",
+"old_len": 455,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q009",
+"rank": 3,
+"chunk": "docling-00168",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q009",
+"rank": 4,
+"chunk": "docling-00134",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 106
+},
+{
+"id": "q009",
+"rank": 5,
+"chunk": "docling-00129",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q010",
+"rank": 1,
+"chunk": "docling-00738",
+"old_len": 213,
+"status": "extended",
+"stream": "docling",
+"added": 286
+},
+{
+"id": "q010",
+"rank": 2,
+"chunk": "docling-00737",
+"old_len": 461,
+"status": "extended",
+"stream": "docling",
+"added": 39
+},
+{
+"id": "q010",
+"rank": 3,
+"chunk": "docling-00735",
+"old_len": 364,
+"status": "extended",
+"stream": "docling",
+"added": 132
+},
+{
+"id": "q010",
+"rank": 4,
+"chunk": "docling-00727",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 334
+},
+{
+"id": "q010",
+"rank": 5,
+"chunk": "docling-00656",
+"old_len": 360,
+"status": "extended",
+"stream": "docling",
+"added": 140
+},
+{
+"id": "q011",
+"rank": 1,
+"chunk": "docling-00638",
+"old_len": 386,
+"status": "extended",
+"stream": "docling",
+"added": 86
+},
+{
+"id": "q011",
+"rank": 2,
+"chunk": "docling-00642",
+"old_len": 397,
+"status": "extended",
+"stream": "docling",
+"added": 102
+},
+{
+"id": "q011",
+"rank": 3,
+"chunk": "docling-00643",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q011",
+"rank": 4,
+"chunk": "docling-00546",
+"old_len": 110,
+"status": "extended",
+"stream": "docling",
+"added": 388
+},
+{
+"id": "q011",
+"rank": 5,
+"chunk": "docling-00637",
+"old_len": 401,
+"status": "extended",
+"stream": "docling",
+"added": 78
+},
+{
+"id": "q012",
+"rank": 1,
+"chunk": "docling-00019",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q012",
+"rank": 2,
+"chunk": "docling-00020",
+"old_len": 218,
+"status": "extended",
+"stream": "docling",
+"added": 268
+},
+{
+"id": "q012",
+"rank": 3,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q012",
+"rank": 4,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q012",
+"rank": 5,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q013",
+"rank": 1,
+"chunk": "docling-00581",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q013",
+"rank": 2,
+"chunk": "docling-00582",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 33
+},
+{
+"id": "q013",
+"rank": 3,
+"chunk": "docling-00583",
+"old_len": 200,
+"status": "extended",
+"stream": "docling",
+"added": 300
+},
+{
+"id": "q013",
+"rank": 4,
+"chunk": "docling-00576",
+"old_len": 484,
+"status": "extended",
+"stream": "docling",
+"added": 16
+},
+{
+"id": "q013",
+"rank": 5,
+"chunk": "docling-00580",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 35
+},
+{
+"id": "q014",
+"rank": 1,
+"chunk": "docling-00636",
+"old_len": 381,
+"status": "extended",
+"stream": "docling",
+"added": 112
+},
+{
+"id": "q014",
+"rank": 2,
+"chunk": "docling-00545",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q014",
+"rank": 3,
+"chunk": "docling-00635",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q014",
+"rank": 4,
+"chunk": "docling-00602",
+"old_len": 116,
+"status": "extended",
+"stream": "docling",
+"added": 374
+},
+{
+"id": "q014",
+"rank": 5,
+"chunk": "docling-00605",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 28
+},
+{
+"id": "q015",
+"rank": 1,
+"chunk": "docling-00607",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 23
+},
+{
+"id": "q015",
+"rank": 2,
+"chunk": "docling-00606",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 41
+},
+{
+"id": "q015",
+"rank": 3,
+"chunk": "docling-00608",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q015",
+"rank": 4,
+"chunk": "docling-00609",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 116
+},
+{
+"id": "q015",
+"rank": 5,
+"chunk": "docling-00610",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 48
+},
+{
+"id": "q016",
+"rank": 1,
+"chunk": "docling-00161",
+"old_len": 295,
+"status": "extended",
+"stream": "docling",
+"added": 200
+},
+{
+"id": "q016",
+"rank": 2,
+"chunk": "docling-00265",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q016",
+"rank": 3,
+"chunk": "docling-00162",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q016",
+"rank": 4,
+"chunk": "docling-00163",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 39
+},
+{
+"id": "q016",
+"rank": 5,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q017",
+"rank": 1,
+"chunk": "docling-00042",
+"old_len": 138,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q017",
+"rank": 2,
+"chunk": "docling-00041",
+"old_len": 120,
+"status": "extended",
+"stream": "docling",
+"added": 380
+},
+{
+"id": "q017",
+"rank": 3,
+"chunk": "docling-00015",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 100
+},
+{
+"id": "q017",
+"rank": 4,
+"chunk": "docling-00259",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q017",
+"rank": 5,
+"chunk": "docling-00425",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q018",
+"rank": 1,
+"chunk": "docling-00171",
+"old_len": 329,
+"status": "extended",
+"stream": "docling",
+"added": 171
+},
+{
+"id": "q018",
+"rank": 2,
+"chunk": "docling-00170",
+"old_len": 476,
+"status": "extended",
+"stream": "docling",
+"added": 23
+},
+{
+"id": "q018",
+"rank": 3,
+"chunk": "docling-00168",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q018",
+"rank": 4,
+"chunk": "docling-00175",
+"old_len": 215,
+"status": "extended",
+"stream": "docling",
+"added": 272
+},
+{
+"id": "q018",
+"rank": 5,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q019",
+"rank": 1,
+"chunk": "docling-00721",
+"old_len": 453,
+"status": "extended",
+"stream": "docling",
+"added": 47
+},
+{
+"id": "q019",
+"rank": 2,
+"chunk": "docling-00731",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q019",
+"rank": 3,
+"chunk": "docling-00736",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 86
+},
+{
+"id": "q019",
+"rank": 4,
+"chunk": "docling-00723",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 48
+},
+{
+"id": "q019",
+"rank": 5,
+"chunk": "docling-00720",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 10
+},
+{
+"id": "q020",
+"rank": 1,
+"chunk": "docling-00140",
+"old_len": 390,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q020",
+"rank": 2,
+"chunk": "docling-00047",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q020",
+"rank": 3,
+"chunk": "docling-00141",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q020",
+"rank": 4,
+"chunk": "docling-00139",
+"old_len": 415,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q020",
+"rank": 5,
+"chunk": "docling-00019",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q021",
+"rank": 1,
+"chunk": "docling-00004",
+"old_len": 424,
+"status": "extended",
+"stream": "docling",
+"added": 76
+},
+{
+"id": "q021",
+"rank": 2,
+"chunk": "docling-00005",
+"old_len": 180,
+"status": "extended",
+"stream": "docling",
+"added": 319
+},
+{
+"id": "q021",
+"rank": 3,
+"chunk": "docling-00187",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 204
+},
+{
+"id": "q021",
+"rank": 4,
+"chunk": "docling-00006",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q021",
+"rank": 5,
+"chunk": "docling-00008",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q022",
+"rank": 1,
+"chunk": "docling-00663",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 94
+},
+{
+"id": "q022",
+"rank": 2,
+"chunk": "docling-00659",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q022",
+"rank": 3,
+"chunk": "docling-00662",
+"old_len": 425,
+"status": "extended",
+"stream": "docling",
+"added": 75
+},
+{
+"id": "q022",
+"rank": 4,
+"chunk": "docling-00664",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 142
+},
+{
+"id": "q022",
+"rank": 5,
+"chunk": "docling-00661",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q023",
+"rank": 1,
+"chunk": "docling-00158",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q023",
+"rank": 2,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q023",
+"rank": 3,
+"chunk": "docling-00156",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 57
+},
+{
+"id": "q023",
+"rank": 4,
+"chunk": "docling-00131",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q023",
+"rank": 5,
+"chunk": "docling-00132",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q024",
+"rank": 1,
+"chunk": "docling-00172",
+"old_len": 109,
+"status": "extended",
+"stream": "docling",
+"added": 391
+},
+{
+"id": "q024",
+"rank": 2,
+"chunk": "docling-00040",
+"old_len": 167,
+"status": "extended",
+"stream": "docling",
+"added": 333
+},
+{
+"id": "q024",
+"rank": 3,
+"chunk": "docling-00173",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q024",
+"rank": 4,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q024",
+"rank": 5,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q025",
+"rank": 1,
+"chunk": "docling-00137",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q025",
+"rank": 2,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q025",
+"rank": 3,
+"chunk": "docling-00141",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q025",
+"rank": 4,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q025",
+"rank": 5,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q026",
+"rank": 1,
+"chunk": "docling-00534",
+"old_len": 292,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q026",
+"rank": 2,
+"chunk": "docling-00533",
+"old_len": 330,
+"status": "extended",
+"stream": "docling",
+"added": 166
+},
+{
+"id": "q026",
+"rank": 3,
+"chunk": "docling-00538",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q026",
+"rank": 4,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q026",
+"rank": 5,
+"chunk": "docling-00131",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q027",
+"rank": 1,
+"chunk": "docling-00503",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 72
+},
+{
+"id": "q027",
+"rank": 2,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q027",
+"rank": 3,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q027",
+"rank": 4,
+"chunk": "docling-00505",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 251
+},
+{
+"id": "q027",
+"rank": 5,
+"chunk": "docling-00491",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q028",
+"rank": 1,
+"chunk": "docling-00549",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q028",
+"rank": 2,
+"chunk": "docling-00550",
+"old_len": 243,
+"status": "extended",
+"stream": "docling",
+"added": 233
+},
+{
+"id": "q028",
+"rank": 3,
+"chunk": "docling-00551",
+"old_len": 441,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q028",
+"rank": 4,
+"chunk": "docling-00548",
+"old_len": 286,
+"status": "extended",
+"stream": "docling",
+"added": 214
+},
+{
+"id": "q028",
+"rank": 5,
+"chunk": "docling-00547",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 60
+},
+{
+"id": "q029",
+"rank": 1,
+"chunk": "docling-00143",
+"old_len": 420,
+"status": "extended",
+"stream": "docling",
+"added": 80
+},
+{
+"id": "q029",
+"rank": 2,
+"chunk": "docling-00144",
+"old_len": 344,
+"status": "extended",
+"stream": "docling",
+"added": 140
+},
+{
+"id": "q029",
+"rank": 3,
+"chunk": "docling-00071",
+"old_len": 482,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q029",
+"rank": 4,
+"chunk": "docling-00147",
+"old_len": 119,
+"status": "extended",
+"stream": "docling",
+"added": 373
+},
+{
+"id": "q029",
+"rank": 5,
+"chunk": "docling-00122",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q030",
+"rank": 1,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q030",
+"rank": 2,
+"chunk": null,
+"old_len": 363,
+"status": "extended",
+"stream": "pymupdf",
+"added": 107
+},
+{
+"id": "q030",
+"rank": 3,
+"chunk": "docling-00060",
+"old_len": 110,
+"status": "extended",
+"stream": "docling",
+"added": 388
+},
+{
+"id": "q030",
+"rank": 4,
+"chunk": "docling-00069",
+"old_len": 214,
+"status": "extended",
+"stream": "docling",
+"added": 280
+},
+{
+"id": "q030",
+"rank": 5,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q031",
+"rank": 1,
+"chunk": "docling-00482",
+"old_len": 177,
+"status": "extended",
+"stream": "docling",
+"added": 323
+},
+{
+"id": "q031",
+"rank": 2,
+"chunk": "docling-00479",
+"old_len": 229,
+"status": "extended",
+"stream": "docling",
+"added": 270
+},
+{
+"id": "q031",
+"rank": 3,
+"chunk": "docling-00487",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 159
+},
+{
+"id": "q031",
+"rank": 4,
+"chunk": "docling-00486",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q031",
+"rank": 5,
+"chunk": "docling-00485",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q032",
+"rank": 1,
+"chunk": "docling-00197",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q032",
+"rank": 2,
+"chunk": "docling-00196",
+"old_len": 412,
+"status": "extended",
+"stream": "docling",
+"added": 88
+},
+{
+"id": "q032",
+"rank": 3,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q032",
+"rank": 4,
+"chunk": "docling-00089",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 65
+},
+{
+"id": "q032",
+"rank": 5,
+"chunk": "docling-00191",
+"old_len": 318,
+"status": "extended",
+"stream": "docling",
+"added": 182
+},
+{
+"id": "q033",
+"rank": 1,
+"chunk": "docling-00034",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q033",
+"rank": 2,
+"chunk": "docling-00201",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q033",
+"rank": 3,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q033",
+"rank": 4,
+"chunk": "docling-00159",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q033",
+"rank": 5,
+"chunk": "docling-00035",
+"old_len": 401,
+"status": "extended",
+"stream": "docling",
+"added": 99
+},
+{
+"id": "q034",
+"rank": 1,
+"chunk": "docling-00707",
+"old_len": 157,
+"status": "extended",
+"stream": "docling",
+"added": 342
+},
+{
+"id": "q034",
+"rank": 2,
+"chunk": null,
+"old_len": 420,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q034",
+"rank": 3,
+"chunk": "docling-00708",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 24
+},
+{
+"id": "q034",
+"rank": 4,
+"chunk": "docling-00709",
+"old_len": 253,
+"status": "extended",
+"stream": "docling",
+"added": 229
+},
+{
+"id": "q034",
+"rank": 5,
+"chunk": "docling-00695",
+"old_len": 300,
+"status": "extended",
+"stream": "docling",
+"added": 198
+},
+{
+"id": "q035",
+"rank": 1,
+"chunk": "docling-00044",
+"old_len": 216,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q035",
+"rank": 2,
+"chunk": "docling-00190",
+"old_len": 223,
+"status": "extended",
+"stream": "docling",
+"added": 277
+},
+{
+"id": "q035",
+"rank": 3,
+"chunk": "docling-00567",
+"old_len": 417,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q035",
+"rank": 4,
+"chunk": "docling-00562",
+"old_len": 265,
+"status": "extended",
+"stream": "docling",
+"added": 234
+},
+{
+"id": "q035",
+"rank": 5,
+"chunk": "docling-00588",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 61
+},
+{
+"id": "q036",
+"rank": 1,
+"chunk": "docling-00460",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q036",
+"rank": 2,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q036",
+"rank": 3,
+"chunk": "docling-00461",
+"old_len": 204,
+"status": "extended",
+"stream": "docling",
+"added": 296
+},
+{
+"id": "q036",
+"rank": 4,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q036",
+"rank": 5,
+"chunk": "docling-00452",
+"old_len": 79,
+"status": "extended",
+"stream": "docling",
+"added": 412
+},
+{
+"id": "q037",
+"rank": 1,
+"chunk": null,
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q037",
+"rank": 2,
+"chunk": "docling-00245",
+"old_len": 397,
+"status": "extended",
+"stream": "docling",
+"added": 103
+},
+{
+"id": "q037",
+"rank": 3,
+"chunk": "docling-00246",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q037",
+"rank": 4,
+"chunk": "docling-00244",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q037",
+"rank": 5,
+"chunk": "docling-00504",
+"old_len": 305,
+"status": "extended",
+"stream": "pymupdf",
+"added": 168
+},
+{
+"id": "q038",
+"rank": 1,
+"chunk": "docling-00136",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 113
+},
+{
+"id": "q038",
+"rank": 2,
+"chunk": "docling-00046",
+"old_len": 125,
+"status": "extended",
+"stream": "docling",
+"added": 349
+},
+{
+"id": "q038",
+"rank": 3,
+"chunk": "docling-00135",
+"old_len": 311,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q038",
+"rank": 4,
+"chunk": "docling-00045",
+"old_len": 258,
+"status": "extended",
+"stream": "docling",
+"added": 242
+},
+{
+"id": "q038",
+"rank": 5,
+"chunk": "docling-00134",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 106
+},
+{
+"id": "q039",
+"rank": 1,
+"chunk": "docling-00008",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q039",
+"rank": 2,
+"chunk": "docling-00009",
+"old_len": 88,
+"status": "extended",
+"stream": "docling",
+"added": 412
+},
+{
+"id": "q039",
+"rank": 3,
+"chunk": "docling-00006",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q039",
+"rank": 4,
+"chunk": "docling-00004",
+"old_len": 424,
+"status": "extended",
+"stream": "docling",
+"added": 76
+},
+{
+"id": "q039",
+"rank": 5,
+"chunk": "docling-00001",
+"old_len": 69,
+"status": "extended",
+"stream": "docling",
+"added": 431
+},
+{
+"id": "q040",
+"rank": 1,
+"chunk": "docling-00538",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q040",
+"rank": 2,
+"chunk": "docling-00534",
+"old_len": 292,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q040",
+"rank": 3,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q040",
+"rank": 4,
+"chunk": "docling-00526",
+"old_len": 255,
+"status": "extended",
+"stream": "docling",
+"added": 222
+},
+{
+"id": "q040",
+"rank": 5,
+"chunk": "docling-00537",
+"old_len": 286,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q041",
+"rank": 1,
+"chunk": "docling-00149",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q041",
+"rank": 2,
+"chunk": "docling-00148",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q041",
+"rank": 3,
+"chunk": "docling-00335",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q041",
+"rank": 4,
+"chunk": "docling-00128",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q041",
+"rank": 5,
+"chunk": "docling-00211",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q042",
+"rank": 1,
+"chunk": "docling-00106",
+"old_len": 354,
+"status": "extended",
+"stream": "docling",
+"added": 134
+},
+{
+"id": "q042",
+"rank": 2,
+"chunk": null,
+"old_len": 470,
+"status": "extended",
+"stream": "docling",
+"added": 30
+},
+{
+"id": "q042",
+"rank": 3,
+"chunk": "docling-00309",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 111
+},
+{
+"id": "q042",
+"rank": 4,
+"chunk": "docling-00390",
+"old_len": 444,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q042",
+"rank": 5,
+"chunk": "docling-00110",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q043",
+"rank": 1,
+"chunk": "docling-00059",
+"old_len": 132,
+"status": "extended",
+"stream": "docling",
+"added": 368
+},
+{
+"id": "q043",
+"rank": 2,
+"chunk": "docling-00178",
+"old_len": 399,
+"status": "extended",
+"stream": "docling",
+"added": 99
+},
+{
+"id": "q043",
+"rank": 3,
+"chunk": "docling-00179",
+"old_len": 154,
+"status": "extended",
+"stream": "docling",
+"added": 345
+},
+{
+"id": "q043",
+"rank": 4,
+"chunk": "docling-00162",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q043",
+"rank": 5,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q044",
+"rank": 1,
+"chunk": "docling-00498",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q044",
+"rank": 2,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q044",
+"rank": 3,
+"chunk": "docling-00503",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 72
+},
+{
+"id": "q044",
+"rank": 4,
+"chunk": "docling-00502",
+"old_len": 240,
+"status": "extended",
+"stream": "docling",
+"added": 260
+},
+{
+"id": "q044",
+"rank": 5,
+"chunk": "docling-00499",
+"old_len": 290,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q045",
+"rank": 1,
+"chunk": "docling-00380",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 26
+},
+{
+"id": "q045",
+"rank": 2,
+"chunk": "docling-00379",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q045",
+"rank": 3,
+"chunk": "docling-00388",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 49
+},
+{
+"id": "q045",
+"rank": 4,
+"chunk": "docling-00381",
+"old_len": 417,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q045",
+"rank": 5,
+"chunk": "docling-00378",
+"old_len": 355,
+"status": "extended",
+"stream": "docling",
+"added": 145
+},
+{
+"id": "q046",
+"rank": 1,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q046",
+"rank": 2,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q046",
+"rank": 3,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q046",
+"rank": 4,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q046",
+"rank": 5,
+"chunk": "docling-00456",
+"old_len": 219,
+"status": "extended",
+"stream": "docling",
+"added": 281
+},
+{
+"id": "q047",
+"rank": 1,
+"chunk": "docling-00450",
+"old_len": 163,
+"status": "extended",
+"stream": "docling",
+"added": 337
+},
+{
+"id": "q047",
+"rank": 2,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q047",
+"rank": 3,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q047",
+"rank": 4,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q047",
+"rank": 5,
+"chunk": "docling-00452",
+"old_len": 79,
+"status": "extended",
+"stream": "docling",
+"added": 412
+},
+{
+"id": "q048",
+"rank": 1,
+"chunk": "docling-00142",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 91
+},
+{
+"id": "q048",
+"rank": 2,
+"chunk": "docling-00052",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q048",
+"rank": 3,
+"chunk": "docling-00151",
+"old_len": 374,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q048",
+"rank": 4,
+"chunk": "docling-00150",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 29
+},
+{
+"id": "q048",
+"rank": 5,
+"chunk": "docling-00402",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q049",
+"rank": 1,
+"chunk": "docling-00569",
+"old_len": 445,
+"status": "extended",
+"stream": "docling",
+"added": 55
+},
+{
+"id": "q049",
+"rank": 2,
+"chunk": "docling-00570",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q049",
+"rank": 3,
+"chunk": "docling-00155",
+"old_len": 474,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q049",
+"rank": 4,
+"chunk": "docling-00543",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q049",
+"rank": 5,
+"chunk": "docling-00268",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q050",
+"rank": 1,
+"chunk": "docling-00616",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q050",
+"rank": 2,
+"chunk": "docling-00615",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 113
+},
+{
+"id": "q050",
+"rank": 3,
+"chunk": "docling-00614",
+"old_len": 244,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q050",
+"rank": 4,
+"chunk": "docling-00613",
+"old_len": 420,
+"status": "extended",
+"stream": "docling",
+"added": 80
+},
+{
+"id": "q050",
+"rank": 5,
+"chunk": "docling-00544",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q051",
+"rank": 1,
+"chunk": "docling-00585",
+"old_len": 487,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q051",
+"rank": 2,
+"chunk": "docling-00584",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 66
+},
+{
+"id": "q051",
+"rank": 3,
+"chunk": "docling-00543",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q051",
+"rank": 4,
+"chunk": "docling-00080",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q051",
+"rank": 5,
+"chunk": "docling-00081",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q052",
+"rank": 1,
+"chunk": "docling-00043",
+"old_len": 152,
+"status": "extended",
+"stream": "docling",
+"added": 348
+},
+{
+"id": "q052",
+"rank": 2,
+"chunk": "docling-00064",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q052",
+"rank": 3,
+"chunk": "docling-00146",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q052",
+"rank": 4,
+"chunk": "docling-00152",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q052",
+"rank": 5,
+"chunk": "docling-00476",
+"old_len": 405,
+"status": "extended",
+"stream": "docling",
+"added": 95
+},
+{
+"id": "q053",
+"rank": 1,
+"chunk": "docling-00479",
+"old_len": 229,
+"status": "extended",
+"stream": "docling",
+"added": 270
+},
+{
+"id": "q053",
+"rank": 2,
+"chunk": "docling-00487",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 159
+},
+{
+"id": "q053",
+"rank": 3,
+"chunk": "docling-00473",
+"old_len": 331,
+"status": "extended",
+"stream": "docling",
+"added": 169
+},
+{
+"id": "q053",
+"rank": 4,
+"chunk": "docling-00488",
+"old_len": 119,
+"status": "extended",
+"stream": "docling",
+"added": 118
+},
+{
+"id": "q053",
+"rank": 5,
+"chunk": "docling-00476",
+"old_len": 405,
+"status": "extended",
+"stream": "docling",
+"added": 95
+},
+{
+"id": "q054",
+"rank": 1,
+"chunk": "docling-00526",
+"old_len": 255,
+"status": "extended",
+"stream": "docling",
+"added": 222
+},
+{
+"id": "q054",
+"rank": 2,
+"chunk": "docling-00527",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 87
+},
+{
+"id": "q054",
+"rank": 3,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q054",
+"rank": 4,
+"chunk": "docling-00529",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q054",
+"rank": 5,
+"chunk": "docling-00525",
+"old_len": 392,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q055",
+"rank": 1,
+"chunk": "docling-00507",
+"old_len": 353,
+"status": "extended",
+"stream": "docling",
+"added": 147
+},
+{
+"id": "q055",
+"rank": 2,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q055",
+"rank": 3,
+"chunk": "docling-00508",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 177
+},
+{
+"id": "q055",
+"rank": 4,
+"chunk": "docling-00506",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q055",
+"rank": 5,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q056",
+"rank": 1,
+"chunk": "docling-00094",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 68
+},
+{
+"id": "q056",
+"rank": 2,
+"chunk": "docling-00196",
+"old_len": 412,
+"status": "extended",
+"stream": "docling",
+"added": 88
+},
+{
+"id": "q056",
+"rank": 3,
+"chunk": "docling-00104",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q056",
+"rank": 4,
+"chunk": "docling-00038",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q056",
+"rank": 5,
+"chunk": "docling-00089",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 65
+},
+{
+"id": "q057",
+"rank": 1,
+"chunk": "docling-00182",
+"old_len": 99,
+"status": "extended",
+"stream": "docling",
+"added": 373
+},
+{
+"id": "q057",
+"rank": 2,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q057",
+"rank": 3,
+"chunk": "docling-00099",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 61
+},
+{
+"id": "q057",
+"rank": 4,
+"chunk": "docling-00544",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q057",
+"rank": 5,
+"chunk": "docling-00288",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 29
+},
+{
+"id": "q058",
+"rank": 1,
+"chunk": "docling-00151",
+"old_len": 374,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q058",
+"rank": 2,
+"chunk": "docling-00150",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 29
+},
+{
+"id": "q058",
+"rank": 3,
+"chunk": "docling-00052",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q058",
+"rank": 4,
+"chunk": "docling-00048",
+"old_len": 142,
+"status": "extended",
+"stream": "docling",
+"added": 358
+},
+{
+"id": "q058",
+"rank": 5,
+"chunk": "docling-00066",
+"old_len": 304,
+"status": "extended",
+"stream": "docling",
+"added": 195
+},
+{
+"id": "q059",
+"rank": 1,
+"chunk": "docling-00469",
+"old_len": 78,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q059",
+"rank": 2,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q059",
+"rank": 3,
+"chunk": "docling-00470",
+"old_len": 147,
+"status": "extended",
+"stream": "docling",
+"added": 231
+},
+{
+"id": "q059",
+"rank": 4,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q059",
+"rank": 5,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q060",
+"rank": 1,
+"chunk": "docling-00201",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q060",
+"rank": 2,
+"chunk": "docling-00076",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q060",
+"rank": 3,
+"chunk": "docling-00077",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q060",
+"rank": 4,
+"chunk": "docling-00158",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q060",
+"rank": 5,
+"chunk": "docling-00159",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q061",
+"rank": 1,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q061",
+"rank": 2,
+"chunk": "docling-00538",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q061",
+"rank": 3,
+"chunk": "docling-00525",
+"old_len": 392,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q061",
+"rank": 4,
+"chunk": "docling-00526",
+"old_len": 255,
+"status": "extended",
+"stream": "docling",
+"added": 222
+},
+{
+"id": "q061",
+"rank": 5,
+"chunk": "docling-00523",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 79
+},
+{
+"id": "q062",
+"rank": 1,
+"chunk": "docling-00503",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 72
+},
+{
+"id": "q062",
+"rank": 2,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q062",
+"rank": 3,
+"chunk": "docling-00498",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q062",
+"rank": 4,
+"chunk": "docling-00499",
+"old_len": 290,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q062",
+"rank": 5,
+"chunk": "docling-00496",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q063",
+"rank": 1,
+"chunk": "docling-00682",
+"old_len": 483,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q063",
+"rank": 2,
+"chunk": "docling-00683",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 25
+},
+{
+"id": "q063",
+"rank": 3,
+"chunk": "docling-00684",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 18
+},
+{
+"id": "q063",
+"rank": 4,
+"chunk": "docling-00681",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q063",
+"rank": 5,
+"chunk": "docling-00685",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q064",
+"rank": 1,
+"chunk": "docling-00107",
+"old_len": 424,
+"status": "extended",
+"stream": "docling",
+"added": 76
+},
+{
+"id": "q064",
+"rank": 2,
+"chunk": "docling-00175",
+"old_len": 215,
+"status": "extended",
+"stream": "docling",
+"added": 272
+},
+{
+"id": "q064",
+"rank": 3,
+"chunk": "docling-00174",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q064",
+"rank": 4,
+"chunk": "docling-00460",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q064",
+"rank": 5,
+"chunk": "docling-00122",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q065",
+"rank": 1,
+"chunk": "docling-00173",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q065",
+"rank": 2,
+"chunk": "docling-00591",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q065",
+"rank": 3,
+"chunk": "docling-00592",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q065",
+"rank": 4,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q065",
+"rank": 5,
+"chunk": "docling-00135",
+"old_len": 311,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q066",
+"rank": 1,
+"chunk": "docling-00517",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q066",
+"rank": 2,
+"chunk": "docling-00518",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q066",
+"rank": 3,
+"chunk": "docling-00516",
+"old_len": 497,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q066",
+"rank": 4,
+"chunk": "docling-00514",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q066",
+"rank": 5,
+"chunk": "docling-00512",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q067",
+"rank": 1,
+"chunk": "docling-00157",
+"old_len": 355,
+"status": "extended",
+"stream": "docling",
+"added": 129
+},
+{
+"id": "q067",
+"rank": 2,
+"chunk": "docling-00647",
+"old_len": 163,
+"status": "extended",
+"stream": "docling",
+"added": 337
+},
+{
+"id": "q067",
+"rank": 3,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q067",
+"rank": 4,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q067",
+"rank": 5,
+"chunk": "docling-00648",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q068",
+"rank": 1,
+"chunk": "docling-00496",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q068",
+"rank": 2,
+"chunk": "docling-00491",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q068",
+"rank": 3,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q068",
+"rank": 4,
+"chunk": "docling-00497",
+"old_len": 476,
+"status": "extended",
+"stream": "docling",
+"added": 23
+},
+{
+"id": "q068",
+"rank": 5,
+"chunk": "docling-00499",
+"old_len": 290,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q069",
+"rank": 1,
+"chunk": "docling-00196",
+"old_len": 412,
+"status": "extended",
+"stream": "docling",
+"added": 88
+},
+{
+"id": "q069",
+"rank": 2,
+"chunk": "docling-00195",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q069",
+"rank": 3,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q069",
+"rank": 4,
+"chunk": "docling-00104",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q069",
+"rank": 5,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q070",
+"rank": 1,
+"chunk": "docling-00017",
+"old_len": 259,
+"status": "extended",
+"stream": "docling",
+"added": 211
+},
+{
+"id": "q070",
+"rank": 2,
+"chunk": "docling-00021",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q070",
+"rank": 3,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q070",
+"rank": 4,
+"chunk": "docling-00367",
+"old_len": 160,
+"status": "extended",
+"stream": "docling",
+"added": 313
+},
+{
+"id": "q070",
+"rank": 5,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q071",
+"rank": 1,
+"chunk": "docling-00096",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q071",
+"rank": 2,
+"chunk": "docling-00652",
+"old_len": 333,
+"status": "extended",
+"stream": "docling",
+"added": 151
+},
+{
+"id": "q071",
+"rank": 3,
+"chunk": "docling-00752",
+"old_len": 240,
+"status": "extended",
+"stream": "docling",
+"added": 260
+},
+{
+"id": "q071",
+"rank": 4,
+"chunk": "docling-00699",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q071",
+"rank": 5,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q072",
+"rank": 1,
+"chunk": "docling-00101",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q072",
+"rank": 2,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q072",
+"rank": 3,
+"chunk": "docling-00092",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q072",
+"rank": 4,
+"chunk": "docling-00100",
+"old_len": 205,
+"status": "extended",
+"stream": "docling",
+"added": 295
+},
+{
+"id": "q072",
+"rank": 5,
+"chunk": "docling-00307",
+"old_len": 490,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q073",
+"rank": 1,
+"chunk": "docling-00533",
+"old_len": 330,
+"status": "extended",
+"stream": "docling",
+"added": 166
+},
+{
+"id": "q073",
+"rank": 2,
+"chunk": "docling-00534",
+"old_len": 292,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q073",
+"rank": 3,
+"chunk": "docling-00537",
+"old_len": 286,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q073",
+"rank": 4,
+"chunk": "docling-00540",
+"old_len": 75,
+"status": "extended",
+"stream": "docling",
+"added": 24
+},
+{
+"id": "q073",
+"rank": 5,
+"chunk": "docling-00529",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q074",
+"rank": 1,
+"chunk": "docling-00052",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q074",
+"rank": 2,
+"chunk": "docling-00142",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 91
+},
+{
+"id": "q074",
+"rank": 3,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q074",
+"rank": 4,
+"chunk": "docling-00152",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q074",
+"rank": 5,
+"chunk": "docling-00281",
+"old_len": 427,
+"status": "extended",
+"stream": "docling",
+"added": 73
+},
+{
+"id": "q075",
+"rank": 1,
+"chunk": "docling-00096",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q075",
+"rank": 2,
+"chunk": "docling-00652",
+"old_len": 333,
+"status": "extended",
+"stream": "docling",
+"added": 151
+},
+{
+"id": "q075",
+"rank": 3,
+"chunk": "docling-00661",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q075",
+"rank": 4,
+"chunk": "docling-00753",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q075",
+"rank": 5,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q076",
+"rank": 1,
+"chunk": "docling-00724",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 35
+},
+{
+"id": "q076",
+"rank": 2,
+"chunk": "docling-00720",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 10
+},
+{
+"id": "q076",
+"rank": 3,
+"chunk": "docling-00725",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 29
+},
+{
+"id": "q076",
+"rank": 4,
+"chunk": "docling-00722",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q076",
+"rank": 5,
+"chunk": "docling-00714",
+"old_len": 442,
+"status": "extended",
+"stream": "docling",
+"added": 57
+},
+{
+"id": "q077",
+"rank": 1,
+"chunk": "docling-00231",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q077",
+"rank": 2,
+"chunk": "docling-00279",
+"old_len": 373,
+"status": "extended",
+"stream": "docling",
+"added": 127
+},
+{
+"id": "q077",
+"rank": 3,
+"chunk": "docling-00221",
+"old_len": 269,
+"status": "extended",
+"stream": "docling",
+"added": 231
+},
+{
+"id": "q077",
+"rank": 4,
+"chunk": "docling-00285",
+"old_len": 343,
+"status": "extended",
+"stream": "docling",
+"added": 150
+},
+{
+"id": "q077",
+"rank": 5,
+"chunk": "docling-00286",
+"old_len": 449,
+"status": "extended",
+"stream": "docling",
+"added": 51
+},
+{
+"id": "q078",
+"rank": 1,
+"chunk": "docling-00487",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 159
+},
+{
+"id": "q078",
+"rank": 2,
+"chunk": "docling-00479",
+"old_len": 229,
+"status": "extended",
+"stream": "docling",
+"added": 270
+},
+{
+"id": "q078",
+"rank": 3,
+"chunk": "docling-00482",
+"old_len": 177,
+"status": "extended",
+"stream": "docling",
+"added": 323
+},
+{
+"id": "q078",
+"rank": 4,
+"chunk": "docling-00488",
+"old_len": 119,
+"status": "extended",
+"stream": "docling",
+"added": 118
+},
+{
+"id": "q078",
+"rank": 5,
+"chunk": "docling-00477",
+"old_len": 426,
+"status": "extended",
+"stream": "docling",
+"added": 74
+},
+{
+"id": "q079",
+"rank": 1,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q079",
+"rank": 2,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q079",
+"rank": 3,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q079",
+"rank": 4,
+"chunk": "docling-00167",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 310
+},
+{
+"id": "q079",
+"rank": 5,
+"chunk": "docling-00148",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q080",
+"rank": 1,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q080",
+"rank": 2,
+"chunk": "docling-00197",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q080",
+"rank": 3,
+"chunk": "docling-00194",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q080",
+"rank": 4,
+"chunk": "docling-00280",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 97
+},
+{
+"id": "q080",
+"rank": 5,
+"chunk": "docling-00440",
+"old_len": 434,
+"status": "extended",
+"stream": "docling",
+"added": 66
+},
+{
+"id": "q081",
+"rank": 1,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q081",
+"rank": 2,
+"chunk": "docling-00651",
+"old_len": 436,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q081",
+"rank": 3,
+"chunk": "docling-00652",
+"old_len": 333,
+"status": "extended",
+"stream": "docling",
+"added": 151
+},
+{
+"id": "q081",
+"rank": 4,
+"chunk": "docling-00225",
+"old_len": 429,
+"status": "extended",
+"stream": "docling",
+"added": 71
+},
+{
+"id": "q081",
+"rank": 5,
+"chunk": "docling-00744",
+"old_len": 438,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q082",
+"rank": 1,
+"chunk": "docling-00137",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q082",
+"rank": 2,
+"chunk": "docling-00136",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 113
+},
+{
+"id": "q082",
+"rank": 3,
+"chunk": "docling-00139",
+"old_len": 415,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q082",
+"rank": 4,
+"chunk": "docling-00140",
+"old_len": 390,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q082",
+"rank": 5,
+"chunk": "docling-00049",
+"old_len": 278,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q083",
+"rank": 1,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q083",
+"rank": 2,
+"chunk": "docling-00461",
+"old_len": 204,
+"status": "extended",
+"stream": "docling",
+"added": 296
+},
+{
+"id": "q083",
+"rank": 3,
+"chunk": "docling-00459",
+"old_len": 393,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q083",
+"rank": 4,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q083",
+"rank": 5,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q084",
+"rank": 1,
+"chunk": "docling-00221",
+"old_len": 269,
+"status": "extended",
+"stream": "docling",
+"added": 231
+},
+{
+"id": "q084",
+"rank": 2,
+"chunk": "docling-00278",
+"old_len": 297,
+"status": "extended",
+"stream": "docling",
+"added": 203
+},
+{
+"id": "q084",
+"rank": 3,
+"chunk": "docling-00231",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q084",
+"rank": 4,
+"chunk": "docling-00285",
+"old_len": 343,
+"status": "extended",
+"stream": "docling",
+"added": 150
+},
+{
+"id": "q084",
+"rank": 5,
+"chunk": "docling-00229",
+"old_len": 434,
+"status": "extended",
+"stream": "docling",
+"added": 66
+},
+{
+"id": "q085",
+"rank": 1,
+"chunk": "docling-00684",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 18
+},
+{
+"id": "q085",
+"rank": 2,
+"chunk": "docling-00685",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q085",
+"rank": 3,
+"chunk": "docling-00681",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q085",
+"rank": 4,
+"chunk": "docling-00686",
+"old_len": 473,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q085",
+"rank": 5,
+"chunk": "docling-00683",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 25
+},
+{
+"id": "q086",
+"rank": 1,
+"chunk": "docling-00456",
+"old_len": 219,
+"status": "extended",
+"stream": "docling",
+"added": 281
+},
+{
+"id": "q086",
+"rank": 2,
+"chunk": "docling-00461",
+"old_len": 204,
+"status": "extended",
+"stream": "docling",
+"added": 296
+},
+{
+"id": "q086",
+"rank": 3,
+"chunk": "docling-00452",
+"old_len": 79,
+"status": "extended",
+"stream": "docling",
+"added": 412
+},
+{
+"id": "q086",
+"rank": 4,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q086",
+"rank": 5,
+"chunk": "docling-00457",
+"old_len": 414,
+"status": "extended",
+"stream": "docling",
+"added": 86
+},
+{
+"id": "q087",
+"rank": 1,
+"chunk": "docling-00190",
+"old_len": 223,
+"status": "extended",
+"stream": "docling",
+"added": 277
+},
+{
+"id": "q087",
+"rank": 2,
+"chunk": "docling-00044",
+"old_len": 216,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q087",
+"rank": 3,
+"chunk": "docling-00176",
+"old_len": 267,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q087",
+"rank": 4,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q087",
+"rank": 5,
+"chunk": "docling-00040",
+"old_len": 167,
+"status": "extended",
+"stream": "docling",
+"added": 333
+},
+{
+"id": "q088",
+"rank": 1,
+"chunk": "docling-00661",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q088",
+"rank": 2,
+"chunk": "docling-00659",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q088",
+"rank": 3,
+"chunk": "docling-00662",
+"old_len": 425,
+"status": "extended",
+"stream": "docling",
+"added": 75
+},
+{
+"id": "q088",
+"rank": 4,
+"chunk": "docling-00660",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 65
+},
+{
+"id": "q088",
+"rank": 5,
+"chunk": "docling-00096",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q089",
+"rank": 1,
+"chunk": "docling-00023",
+"old_len": 167,
+"status": "extended",
+"stream": "docling",
+"added": 331
+},
+{
+"id": "q089",
+"rank": 2,
+"chunk": "docling-00068",
+"old_len": 198,
+"status": "extended",
+"stream": "docling",
+"added": 301
+},
+{
+"id": "q089",
+"rank": 3,
+"chunk": "docling-00021",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q089",
+"rank": 4,
+"chunk": "docling-00022",
+"old_len": 231,
+"status": "extended",
+"stream": "docling",
+"added": 268
+},
+{
+"id": "q089",
+"rank": 5,
+"chunk": "docling-00017",
+"old_len": 259,
+"status": "extended",
+"stream": "docling",
+"added": 211
+},
+{
+"id": "q090",
+"rank": 1,
+"chunk": "docling-00718",
+"old_len": 165,
+"status": "extended",
+"stream": "docling",
+"added": 326
+},
+{
+"id": "q090",
+"rank": 2,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q090",
+"rank": 3,
+"chunk": "docling-00711",
+"old_len": 348,
+"status": "extended",
+"stream": "docling",
+"added": 132
+},
+{
+"id": "q090",
+"rank": 4,
+"chunk": "docling-00712",
+"old_len": 452,
+"status": "extended",
+"stream": "docling",
+"added": 48
+},
+{
+"id": "q090",
+"rank": 5,
+"chunk": "docling-00713",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q091",
+"rank": 1,
+"chunk": "docling-00523",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 79
+},
+{
+"id": "q091",
+"rank": 2,
+"chunk": "docling-00525",
+"old_len": 392,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q091",
+"rank": 3,
+"chunk": "docling-00530",
+"old_len": 192,
+"status": "extended",
+"stream": "docling",
+"added": 304
+},
+{
+"id": "q091",
+"rank": 4,
+"chunk": "docling-00521",
+"old_len": 180,
+"status": "extended",
+"stream": "docling",
+"added": 299
+},
+{
+"id": "q091",
+"rank": 5,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q092",
+"rank": 1,
+"chunk": "docling-00061",
+"old_len": 288,
+"status": "extended",
+"stream": "docling",
+"added": 211
+},
+{
+"id": "q092",
+"rank": 2,
+"chunk": null,
+"old_len": 363,
+"status": "extended",
+"stream": "pymupdf",
+"added": 107
+},
+{
+"id": "q092",
+"rank": 3,
+"chunk": "docling-00109",
+"old_len": 236,
+"status": "extended",
+"stream": "docling",
+"added": 263
+},
+{
+"id": "q092",
+"rank": 4,
+"chunk": "docling-00112",
+"old_len": 406,
+"status": "extended",
+"stream": "docling",
+"added": 94
+},
+{
+"id": "q092",
+"rank": 5,
+"chunk": "docling-00110",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q093",
+"rank": 1,
+"chunk": "docling-00502",
+"old_len": 240,
+"status": "extended",
+"stream": "docling",
+"added": 260
+},
+{
+"id": "q093",
+"rank": 2,
+"chunk": "docling-00496",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q093",
+"rank": 3,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q093",
+"rank": 4,
+"chunk": "docling-00491",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q093",
+"rank": 5,
+"chunk": "docling-00501",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q094",
+"rank": 1,
+"chunk": "docling-00512",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q094",
+"rank": 2,
+"chunk": "docling-00513",
+"old_len": 213,
+"status": "extended",
+"stream": "docling",
+"added": 282
+},
+{
+"id": "q094",
+"rank": 3,
+"chunk": "docling-00511",
+"old_len": 480,
+"status": "extended",
+"stream": "docling",
+"added": 20
+},
+{
+"id": "q094",
+"rank": 4,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q094",
+"rank": 5,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q095",
+"rank": 1,
+"chunk": "docling-00689",
+"old_len": 115,
+"status": "extended",
+"stream": "docling",
+"added": 365
+},
+{
+"id": "q095",
+"rank": 2,
+"chunk": "docling-00690",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q095",
+"rank": 3,
+"chunk": "docling-00664",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 142
+},
+{
+"id": "q095",
+"rank": 4,
+"chunk": "docling-00663",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 94
+},
+{
+"id": "q095",
+"rank": 5,
+"chunk": "docling-00656",
+"old_len": 360,
+"status": "extended",
+"stream": "docling",
+"added": 140
+},
+{
+"id": "q096",
+"rank": 1,
+"chunk": "docling-00505",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 251
+},
+{
+"id": "q096",
+"rank": 2,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q096",
+"rank": 3,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q096",
+"rank": 4,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q096",
+"rank": 5,
+"chunk": "docling-00491",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q097",
+"rank": 1,
+"chunk": "docling-00140",
+"old_len": 390,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q097",
+"rank": 2,
+"chunk": "docling-00047",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q097",
+"rank": 3,
+"chunk": "docling-00141",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q097",
+"rank": 4,
+"chunk": "docling-00139",
+"old_len": 415,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q097",
+"rank": 5,
+"chunk": "docling-00019",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q098",
+"rank": 1,
+"chunk": "docling-00709",
+"old_len": 253,
+"status": "extended",
+"stream": "docling",
+"added": 229
+},
+{
+"id": "q098",
+"rank": 2,
+"chunk": "docling-00708",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 24
+},
+{
+"id": "q098",
+"rank": 3,
+"chunk": "docling-00707",
+"old_len": 157,
+"status": "extended",
+"stream": "docling",
+"added": 342
+},
+{
+"id": "q098",
+"rank": 4,
+"chunk": "docling-00655",
+"old_len": 66,
+"status": "extended",
+"stream": "docling",
+"added": 434
+},
+{
+"id": "q098",
+"rank": 5,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q099",
+"rank": 1,
+"chunk": "docling-00044",
+"old_len": 216,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q099",
+"rank": 2,
+"chunk": "docling-00190",
+"old_len": 223,
+"status": "extended",
+"stream": "docling",
+"added": 277
+},
+{
+"id": "q099",
+"rank": 3,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q099",
+"rank": 4,
+"chunk": "docling-00059",
+"old_len": 132,
+"status": "extended",
+"stream": "docling",
+"added": 368
+},
+{
+"id": "q099",
+"rank": 5,
+"chunk": "docling-00146",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q100",
+"rank": 1,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q100",
+"rank": 2,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q100",
+"rank": 3,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q100",
+"rank": 4,
+"chunk": "docling-00148",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q100",
+"rank": 5,
+"chunk": "docling-00134",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 106
+},
+{
+"id": "q101",
+"rank": 1,
+"chunk": "docling-00020",
+"old_len": 218,
+"status": "extended",
+"stream": "docling",
+"added": 268
+},
+{
+"id": "q101",
+"rank": 2,
+"chunk": "docling-00019",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q101",
+"rank": 3,
+"chunk": "docling-00178",
+"old_len": 399,
+"status": "extended",
+"stream": "docling",
+"added": 99
+},
+{
+"id": "q101",
+"rank": 4,
+"chunk": "docling-00021",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q101",
+"rank": 5,
+"chunk": "docling-00140",
+"old_len": 390,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q102",
+"rank": 1,
+"chunk": null,
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q102",
+"rank": 2,
+"chunk": "docling-00695",
+"old_len": 300,
+"status": "extended",
+"stream": "docling",
+"added": 198
+},
+{
+"id": "q102",
+"rank": 3,
+"chunk": "docling-00704",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q102",
+"rank": 4,
+"chunk": "docling-00701",
+"old_len": 415,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q102",
+"rank": 5,
+"chunk": "docling-00696",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 159
+},
+{
+"id": "q103",
+"rank": 1,
+"chunk": "docling-00134",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 106
+},
+{
+"id": "q103",
+"rank": 2,
+"chunk": "docling-00499",
+"old_len": 290,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q103",
+"rank": 3,
+"chunk": "docling-00500",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 51
+},
+{
+"id": "q103",
+"rank": 4,
+"chunk": "docling-00501",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q103",
+"rank": 5,
+"chunk": "docling-00131",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q104",
+"rank": 1,
+"chunk": "docling-00556",
+"old_len": 414,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q104",
+"rank": 2,
+"chunk": "docling-00079",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q104",
+"rank": 3,
+"chunk": "docling-00557",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 33
+},
+{
+"id": "q104",
+"rank": 4,
+"chunk": "docling-00542",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q104",
+"rank": 5,
+"chunk": "docling-00626",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 78
+},
+{
+"id": "q105",
+"rank": 1,
+"chunk": "docling-00709",
+"old_len": 253,
+"status": "extended",
+"stream": "docling",
+"added": 229
+},
+{
+"id": "q105",
+"rank": 2,
+"chunk": "docling-00708",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 24
+},
+{
+"id": "q105",
+"rank": 3,
+"chunk": "docling-00707",
+"old_len": 157,
+"status": "extended",
+"stream": "docling",
+"added": 342
+},
+{
+"id": "q105",
+"rank": 4,
+"chunk": "docling-00717",
+"old_len": 176,
+"status": "extended",
+"stream": "docling",
+"added": 304
+},
+{
+"id": "q105",
+"rank": 5,
+"chunk": "docling-00702",
+"old_len": 427,
+"status": "extended",
+"stream": "docling",
+"added": 73
+},
+{
+"id": "q106",
+"rank": 1,
+"chunk": "docling-00742",
+"old_len": 491,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q106",
+"rank": 2,
+"chunk": "docling-00740",
+"old_len": 225,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q106",
+"rank": 3,
+"chunk": "docling-00741",
+"old_len": 130,
+"status": "extended",
+"stream": "docling",
+"added": 370
+},
+{
+"id": "q106",
+"rank": 4,
+"chunk": "docling-00743",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 52
+},
+{
+"id": "q106",
+"rank": 5,
+"chunk": "docling-00744",
+"old_len": 438,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q107",
+"rank": 1,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q107",
+"rank": 2,
+"chunk": "docling-00491",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q107",
+"rank": 3,
+"chunk": "docling-00496",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q107",
+"rank": 4,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q107",
+"rank": 5,
+"chunk": null,
+"old_len": 482,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q108",
+"rank": 1,
+"chunk": "docling-00061",
+"old_len": 288,
+"status": "extended",
+"stream": "docling",
+"added": 211
+},
+{
+"id": "q108",
+"rank": 2,
+"chunk": null,
+"old_len": 363,
+"status": "extended",
+"stream": "pymupdf",
+"added": 107
+},
+{
+"id": "q108",
+"rank": 3,
+"chunk": "docling-00109",
+"old_len": 236,
+"status": "extended",
+"stream": "docling",
+"added": 263
+},
+{
+"id": "q108",
+"rank": 4,
+"chunk": "docling-00111",
+"old_len": 219,
+"status": "extended",
+"stream": "docling",
+"added": 281
+},
+{
+"id": "q108",
+"rank": 5,
+"chunk": "docling-00060",
+"old_len": 110,
+"status": "extended",
+"stream": "docling",
+"added": 388
+},
+{
+"id": "q109",
+"rank": 1,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q109",
+"rank": 2,
+"chunk": null,
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q109",
+"rank": 3,
+"chunk": "docling-00158",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q109",
+"rank": 4,
+"chunk": "docling-00251",
+"old_len": 393,
+"status": "extended",
+"stream": "docling",
+"added": 102
+},
+{
+"id": "q109",
+"rank": 5,
+"chunk": "docling-00130",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q110",
+"rank": 1,
+"chunk": "docling-00195",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q110",
+"rank": 2,
+"chunk": "docling-00196",
+"old_len": 412,
+"status": "extended",
+"stream": "docling",
+"added": 88
+},
+{
+"id": "q110",
+"rank": 3,
+"chunk": "docling-00278",
+"old_len": 297,
+"status": "extended",
+"stream": "docling",
+"added": 203
+},
+{
+"id": "q110",
+"rank": 4,
+"chunk": "docling-00355",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q110",
+"rank": 5,
+"chunk": "docling-00025",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q111",
+"rank": 1,
+"chunk": "docling-00691",
+"old_len": 245,
+"status": "extended",
+"stream": "docling",
+"added": 240
+},
+{
+"id": "q111",
+"rank": 2,
+"chunk": "docling-00690",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q111",
+"rank": 3,
+"chunk": "docling-00689",
+"old_len": 115,
+"status": "extended",
+"stream": "docling",
+"added": 365
+},
+{
+"id": "q111",
+"rank": 4,
+"chunk": "docling-00664",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 142
+},
+{
+"id": "q111",
+"rank": 5,
+"chunk": "docling-00663",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 94
+},
+{
+"id": "q112",
+"rank": 1,
+"chunk": "docling-00557",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 33
+},
+{
+"id": "q112",
+"rank": 2,
+"chunk": "docling-00556",
+"old_len": 414,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q112",
+"rank": 3,
+"chunk": "docling-00079",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q112",
+"rank": 4,
+"chunk": "docling-00542",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q112",
+"rank": 5,
+"chunk": "docling-00628",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 96
+},
+{
+"id": "q113",
+"rank": 1,
+"chunk": "docling-00096",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q113",
+"rank": 2,
+"chunk": "docling-00652",
+"old_len": 333,
+"status": "extended",
+"stream": "docling",
+"added": 151
+},
+{
+"id": "q113",
+"rank": 3,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q113",
+"rank": 4,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q113",
+"rank": 5,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q114",
+"rank": 1,
+"chunk": "docling-00040",
+"old_len": 167,
+"status": "extended",
+"stream": "docling",
+"added": 333
+},
+{
+"id": "q114",
+"rank": 2,
+"chunk": "docling-00066",
+"old_len": 304,
+"status": "extended",
+"stream": "docling",
+"added": 195
+},
+{
+"id": "q114",
+"rank": 3,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q114",
+"rank": 4,
+"chunk": "docling-00146",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q114",
+"rank": 5,
+"chunk": "docling-00152",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q115",
+"rank": 1,
+"chunk": "docling-00537",
+"old_len": 286,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q115",
+"rank": 2,
+"chunk": "docling-00531",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q115",
+"rank": 3,
+"chunk": "docling-00534",
+"old_len": 292,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q115",
+"rank": 4,
+"chunk": "docling-00536",
+"old_len": 299,
+"status": "extended",
+"stream": "docling",
+"added": 200
+},
+{
+"id": "q115",
+"rank": 5,
+"chunk": "docling-00538",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q116",
+"rank": 1,
+"chunk": "docling-00161",
+"old_len": 295,
+"status": "extended",
+"stream": "docling",
+"added": 200
+},
+{
+"id": "q116",
+"rank": 2,
+"chunk": "docling-00470",
+"old_len": 147,
+"status": "extended",
+"stream": "docling",
+"added": 350
+},
+{
+"id": "q116",
+"rank": 3,
+"chunk": "docling-00483",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q116",
+"rank": 4,
+"chunk": "docling-00163",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 39
+},
+{
+"id": "q116",
+"rank": 5,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q117",
+"rank": 1,
+"chunk": null,
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q117",
+"rank": 2,
+"chunk": "docling-00698",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 67
+},
+{
+"id": "q117",
+"rank": 3,
+"chunk": "docling-00701",
+"old_len": 415,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q117",
+"rank": 4,
+"chunk": "docling-00695",
+"old_len": 300,
+"status": "extended",
+"stream": "docling",
+"added": 198
+},
+{
+"id": "q117",
+"rank": 5,
+"chunk": "docling-00697",
+"old_len": 386,
+"status": "extended",
+"stream": "docling",
+"added": 114
+},
+{
+"id": "q118",
+"rank": 1,
+"chunk": "docling-00600",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q118",
+"rank": 2,
+"chunk": "docling-00601",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 105
+},
+{
+"id": "q118",
+"rank": 3,
+"chunk": "docling-00544",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q118",
+"rank": 4,
+"chunk": "docling-00603",
+"old_len": 393,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q118",
+"rank": 5,
+"chunk": "docling-00604",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q119",
+"rank": 1,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q119",
+"rank": 2,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q119",
+"rank": 3,
+"chunk": "docling-00467",
+"old_len": 479,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q119",
+"rank": 4,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q119",
+"rank": 5,
+"chunk": "docling-00469",
+"old_len": 78,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q120",
+"rank": 1,
+"chunk": "docling-00758",
+"old_len": 362,
+"status": "extended",
+"stream": "docling",
+"added": 137
+},
+{
+"id": "q120",
+"rank": 2,
+"chunk": "docling-00749",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q120",
+"rank": 3,
+"chunk": "docling-00751",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q120",
+"rank": 4,
+"chunk": "docling-00753",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q120",
+"rank": 5,
+"chunk": "docling-00678",
+"old_len": 256,
+"status": "extended",
+"stream": "docling",
+"added": 219
+},
+{
+"id": "q121",
+"rank": 1,
+"chunk": "docling-00135",
+"old_len": 311,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q121",
+"rank": 2,
+"chunk": "docling-00046",
+"old_len": 125,
+"status": "extended",
+"stream": "docling",
+"added": 349
+},
+{
+"id": "q121",
+"rank": 3,
+"chunk": "docling-00136",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 113
+},
+{
+"id": "q121",
+"rank": 4,
+"chunk": "docling-00045",
+"old_len": 258,
+"status": "extended",
+"stream": "docling",
+"added": 242
+},
+{
+"id": "q121",
+"rank": 5,
+"chunk": "docling-00130",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q122",
+"rank": 1,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q122",
+"rank": 2,
+"chunk": "docling-00049",
+"old_len": 278,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q122",
+"rank": 3,
+"chunk": "docling-00050",
+"old_len": 165,
+"status": "extended",
+"stream": "docling",
+"added": 323
+},
+{
+"id": "q122",
+"rank": 4,
+"chunk": "docling-00126",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 42
+},
+{
+"id": "q122",
+"rank": 5,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q123",
+"rank": 1,
+"chunk": null,
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q123",
+"rank": 2,
+"chunk": "docling-00299",
+"old_len": 164,
+"status": "extended",
+"stream": "docling",
+"added": 336
+},
+{
+"id": "q123",
+"rank": 3,
+"chunk": "docling-00300",
+"old_len": 282,
+"status": "extended",
+"stream": "docling",
+"added": 217
+},
+{
+"id": "q123",
+"rank": 4,
+"chunk": "docling-00296",
+"old_len": 414,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q123",
+"rank": 5,
+"chunk": "docling-00307",
+"old_len": 490,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q124",
+"rank": 1,
+"chunk": "docling-00118",
+"old_len": 274,
+"status": "extended",
+"stream": "docling",
+"added": 225
+},
+{
+"id": "q124",
+"rank": 2,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q124",
+"rank": 3,
+"chunk": "docling-00207",
+"old_len": 282,
+"status": "extended",
+"stream": "docling",
+"added": 188
+},
+{
+"id": "q124",
+"rank": 4,
+"chunk": "docling-00127",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q124",
+"rank": 5,
+"chunk": "docling-00143",
+"old_len": 420,
+"status": "extended",
+"stream": "docling",
+"added": 80
+},
+{
+"id": "q125",
+"rank": 1,
+"chunk": "docling-00512",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q125",
+"rank": 2,
+"chunk": "docling-00511",
+"old_len": 480,
+"status": "extended",
+"stream": "docling",
+"added": 20
+},
+{
+"id": "q125",
+"rank": 3,
+"chunk": "docling-00513",
+"old_len": 213,
+"status": "extended",
+"stream": "docling",
+"added": 282
+},
+{
+"id": "q125",
+"rank": 4,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q125",
+"rank": 5,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q126",
+"rank": 1,
+"chunk": "docling-00004",
+"old_len": 424,
+"status": "extended",
+"stream": "docling",
+"added": 76
+},
+{
+"id": "q126",
+"rank": 2,
+"chunk": "docling-00005",
+"old_len": 180,
+"status": "extended",
+"stream": "docling",
+"added": 319
+},
+{
+"id": "q126",
+"rank": 3,
+"chunk": "docling-00000",
+"old_len": 295,
+"status": "extended",
+"stream": "docling",
+"added": 175
+},
+{
+"id": "q126",
+"rank": 4,
+"chunk": "docling-00187",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 204
+},
+{
+"id": "q126",
+"rank": 5,
+"chunk": "docling-00008",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q127",
+"rank": 1,
+"chunk": "docling-00137",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q127",
+"rank": 2,
+"chunk": "docling-00135",
+"old_len": 311,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q127",
+"rank": 3,
+"chunk": "docling-00079",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q127",
+"rank": 4,
+"chunk": "docling-00046",
+"old_len": 125,
+"status": "extended",
+"stream": "docling",
+"added": 349
+},
+{
+"id": "q127",
+"rank": 5,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q128",
+"rank": 1,
+"chunk": "docling-00712",
+"old_len": 452,
+"status": "extended",
+"stream": "docling",
+"added": 48
+},
+{
+"id": "q128",
+"rank": 2,
+"chunk": "docling-00713",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q128",
+"rank": 3,
+"chunk": "docling-00711",
+"old_len": 348,
+"status": "extended",
+"stream": "docling",
+"added": 132
+},
+{
+"id": "q128",
+"rank": 4,
+"chunk": "docling-00718",
+"old_len": 165,
+"status": "extended",
+"stream": "docling",
+"added": 326
+},
+{
+"id": "q128",
+"rank": 5,
+"chunk": "docling-00716",
+"old_len": 428,
+"status": "extended",
+"stream": "docling",
+"added": 72
+},
+{
+"id": "q129",
+"rank": 1,
+"chunk": "docling-00095",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q129",
+"rank": 2,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q129",
+"rank": 3,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q129",
+"rank": 4,
+"chunk": "docling-00358",
+"old_len": 416,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q129",
+"rank": 5,
+"chunk": "docling-00357",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q130",
+"rank": 1,
+"chunk": "docling-00561",
+"old_len": 474,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q130",
+"rank": 2,
+"chunk": "docling-00567",
+"old_len": 417,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q130",
+"rank": 3,
+"chunk": "docling-00542",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q130",
+"rank": 4,
+"chunk": "docling-00588",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 61
+},
+{
+"id": "q130",
+"rank": 5,
+"chunk": "docling-00589",
+"old_len": 317,
+"status": "extended",
+"stream": "docling",
+"added": 182
+},
+{
+"id": "q131",
+"rank": 1,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q131",
+"rank": 2,
+"chunk": "docling-00656",
+"old_len": 360,
+"status": "extended",
+"stream": "docling",
+"added": 140
+},
+{
+"id": "q131",
+"rank": 3,
+"chunk": "docling-00226",
+"old_len": 414,
+"status": "extended",
+"stream": "docling",
+"added": 86
+},
+{
+"id": "q131",
+"rank": 4,
+"chunk": "docling-00657",
+"old_len": 371,
+"status": "extended",
+"stream": "docling",
+"added": 99
+},
+{
+"id": "q131",
+"rank": 5,
+"chunk": "docling-00223",
+"old_len": 364,
+"status": "extended",
+"stream": "docling",
+"added": 135
+},
+{
+"id": "q132",
+"rank": 1,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q132",
+"rank": 2,
+"chunk": "docling-00467",
+"old_len": 479,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q132",
+"rank": 3,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q132",
+"rank": 4,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q132",
+"rank": 5,
+"chunk": "docling-00469",
+"old_len": 78,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q133",
+"rank": 1,
+"chunk": "docling-00152",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q133",
+"rank": 2,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q133",
+"rank": 3,
+"chunk": "docling-00154",
+"old_len": 401,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q133",
+"rank": 4,
+"chunk": "docling-00146",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q133",
+"rank": 5,
+"chunk": "docling-00064",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q134",
+"rank": 1,
+"chunk": "docling-00593",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 84
+},
+{
+"id": "q134",
+"rank": 2,
+"chunk": "docling-00596",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q134",
+"rank": 3,
+"chunk": "docling-00594",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q134",
+"rank": 4,
+"chunk": "docling-00595",
+"old_len": 290,
+"status": "extended",
+"stream": "docling",
+"added": 209
+},
+{
+"id": "q134",
+"rank": 5,
+"chunk": "docling-00597",
+"old_len": 441,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q135",
+"rank": 1,
+"chunk": "docling-00092",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q135",
+"rank": 2,
+"chunk": "docling-00104",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q135",
+"rank": 3,
+"chunk": "docling-00191",
+"old_len": 318,
+"status": "extended",
+"stream": "docling",
+"added": 182
+},
+{
+"id": "q135",
+"rank": 4,
+"chunk": "docling-00038",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q135",
+"rank": 5,
+"chunk": "docling-00039",
+"old_len": 197,
+"status": "extended",
+"stream": "docling",
+"added": 299
+},
+{
+"id": "q136",
+"rank": 1,
+"chunk": "docling-00159",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q136",
+"rank": 2,
+"chunk": "docling-00077",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q136",
+"rank": 3,
+"chunk": "docling-00201",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q136",
+"rank": 4,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q136",
+"rank": 5,
+"chunk": "docling-00034",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q137",
+"rank": 1,
+"chunk": "docling-00087",
+"old_len": 258,
+"status": "extended",
+"stream": "docling",
+"added": 242
+},
+{
+"id": "q137",
+"rank": 2,
+"chunk": "docling-00093",
+"old_len": 297,
+"status": "extended",
+"stream": "docling",
+"added": 203
+},
+{
+"id": "q137",
+"rank": 3,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q137",
+"rank": 4,
+"chunk": "docling-00101",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q137",
+"rank": 5,
+"chunk": "docling-00388",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 49
+},
+{
+"id": "q138",
+"rank": 1,
+"chunk": "docling-00041",
+"old_len": 120,
+"status": "extended",
+"stream": "docling",
+"added": 380
+},
+{
+"id": "q138",
+"rank": 2,
+"chunk": "docling-00149",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q138",
+"rank": 3,
+"chunk": "docling-00148",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q138",
+"rank": 4,
+"chunk": "docling-00095",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q138",
+"rank": 5,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q139",
+"rank": 1,
+"chunk": "docling-00184",
+"old_len": 322,
+"status": "extended",
+"stream": "docling",
+"added": 178
+},
+{
+"id": "q139",
+"rank": 2,
+"chunk": "docling-00185",
+"old_len": 423,
+"status": "extended",
+"stream": "docling",
+"added": 77
+},
+{
+"id": "q139",
+"rank": 3,
+"chunk": "docling-00189",
+"old_len": 98,
+"status": "extended",
+"stream": "docling",
+"added": 402
+},
+{
+"id": "q139",
+"rank": 4,
+"chunk": "docling-00022",
+"old_len": 231,
+"status": "extended",
+"stream": "docling",
+"added": 268
+},
+{
+"id": "q139",
+"rank": 5,
+"chunk": "docling-00139",
+"old_len": 415,
+"status": "extended",
+"stream": "docling",
+"added": 85
+},
+{
+"id": "q140",
+"rank": 1,
+"chunk": "docling-00757",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q140",
+"rank": 2,
+"chunk": "docling-00753",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q140",
+"rank": 3,
+"chunk": "docling-00749",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q140",
+"rank": 4,
+"chunk": "docling-00756",
+"old_len": 493,
+"status": "extended",
+"stream": "docling",
+"added": 7
+},
+{
+"id": "q140",
+"rank": 5,
+"chunk": "docling-00651",
+"old_len": 436,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q141",
+"rank": 1,
+"chunk": "docling-00149",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q141",
+"rank": 2,
+"chunk": "docling-00335",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q141",
+"rank": 3,
+"chunk": "docling-00148",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q141",
+"rank": 4,
+"chunk": "docling-00258",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q141",
+"rank": 5,
+"chunk": "docling-00157",
+"old_len": 355,
+"status": "extended",
+"stream": "docling",
+"added": 129
+},
+{
+"id": "q142",
+"rank": 1,
+"chunk": "docling-00690",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q142",
+"rank": 2,
+"chunk": "docling-00692",
+"old_len": 143,
+"status": "extended",
+"stream": "docling",
+"added": 330
+},
+{
+"id": "q142",
+"rank": 3,
+"chunk": "docling-00689",
+"old_len": 115,
+"status": "extended",
+"stream": "docling",
+"added": 365
+},
+{
+"id": "q142",
+"rank": 4,
+"chunk": "docling-00656",
+"old_len": 360,
+"status": "extended",
+"stream": "docling",
+"added": 140
+},
+{
+"id": "q142",
+"rank": 5,
+"chunk": "docling-00709",
+"old_len": 253,
+"status": "extended",
+"stream": "docling",
+"added": 229
+},
+{
+"id": "q143",
+"rank": 1,
+"chunk": "docling-00669",
+"old_len": 445,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q143",
+"rank": 2,
+"chunk": "docling-00668",
+"old_len": 243,
+"status": "extended",
+"stream": "docling",
+"added": 257
+},
+{
+"id": "q143",
+"rank": 3,
+"chunk": "docling-00670",
+"old_len": 287,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q143",
+"rank": 4,
+"chunk": "docling-00676",
+"old_len": 147,
+"status": "extended",
+"stream": "docling",
+"added": 353
+},
+{
+"id": "q143",
+"rank": 5,
+"chunk": "docling-00672",
+"old_len": 58,
+"status": "extended",
+"stream": "docling",
+"added": 428
+},
+{
+"id": "q144",
+"rank": 1,
+"chunk": "docling-00630",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q144",
+"rank": 2,
+"chunk": "docling-00629",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 52
+},
+{
+"id": "q144",
+"rank": 3,
+"chunk": "docling-00631",
+"old_len": 491,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q144",
+"rank": 4,
+"chunk": "docling-00545",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q144",
+"rank": 5,
+"chunk": "docling-00627",
+"old_len": 498,
+"status": "extended",
+"stream": "docling",
+"added": 2
+},
+{
+"id": "q145",
+"rank": 1,
+"chunk": "docling-00008",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q145",
+"rank": 2,
+"chunk": "docling-00009",
+"old_len": 88,
+"status": "extended",
+"stream": "docling",
+"added": 412
+},
+{
+"id": "q145",
+"rank": 3,
+"chunk": "docling-00006",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q145",
+"rank": 4,
+"chunk": "docling-00187",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 204
+},
+{
+"id": "q145",
+"rank": 5,
+"chunk": "docling-00188",
+"old_len": 378,
+"status": "extended",
+"stream": "docling",
+"added": 111
+},
+{
+"id": "q146",
+"rank": 1,
+"chunk": "docling-00686",
+"old_len": 473,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q146",
+"rank": 2,
+"chunk": "docling-00687",
+"old_len": 287,
+"status": "extended",
+"stream": "docling",
+"added": 212
+},
+{
+"id": "q146",
+"rank": 3,
+"chunk": "docling-00682",
+"old_len": 483,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q146",
+"rank": 4,
+"chunk": "docling-00683",
+"old_len": 475,
+"status": "extended",
+"stream": "docling",
+"added": 25
+},
+{
+"id": "q146",
+"rank": 5,
+"chunk": "docling-00744",
+"old_len": 438,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q147",
+"rank": 1,
+"chunk": "docling-00094",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 68
+},
+{
+"id": "q147",
+"rank": 2,
+"chunk": "docling-00104",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q147",
+"rank": 3,
+"chunk": "docling-00038",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q147",
+"rank": 4,
+"chunk": "docling-00079",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q147",
+"rank": 5,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q148",
+"rank": 1,
+"chunk": "docling-00694",
+"old_len": 238,
+"status": "extended",
+"stream": "docling",
+"added": 256
+},
+{
+"id": "q148",
+"rank": 2,
+"chunk": "docling-00691",
+"old_len": 245,
+"status": "extended",
+"stream": "docling",
+"added": 240
+},
+{
+"id": "q148",
+"rank": 3,
+"chunk": "docling-00690",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q148",
+"rank": 4,
+"chunk": "docling-00661",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q148",
+"rank": 5,
+"chunk": "docling-00730",
+"old_len": 363,
+"status": "extended",
+"stream": "docling",
+"added": 132
+},
+{
+"id": "q149",
+"rank": 1,
+"chunk": "docling-00619",
+"old_len": 447,
+"status": "extended",
+"stream": "docling",
+"added": 33
+},
+{
+"id": "q149",
+"rank": 2,
+"chunk": "docling-00545",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q149",
+"rank": 3,
+"chunk": "docling-00463",
+"old_len": 490,
+"status": "extended",
+"stream": "docling",
+"added": 9
+},
+{
+"id": "q149",
+"rank": 4,
+"chunk": "docling-00532",
+"old_len": 208,
+"status": "extended",
+"stream": "docling",
+"added": 291
+},
+{
+"id": "q149",
+"rank": 5,
+"chunk": "docling-00648",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q150",
+"rank": 1,
+"chunk": "docling-00069",
+"old_len": 214,
+"status": "extended",
+"stream": "docling",
+"added": 280
+},
+{
+"id": "q150",
+"rank": 2,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q150",
+"rank": 3,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q150",
+"rank": 4,
+"chunk": "docling-00115",
+"old_len": 264,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q150",
+"rank": 5,
+"chunk": "docling-00116",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 218
+},
+{
+"id": "q151",
+"rank": 1,
+"chunk": "docling-00753",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q151",
+"rank": 2,
+"chunk": "docling-00749",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q151",
+"rank": 3,
+"chunk": "docling-00754",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q151",
+"rank": 4,
+"chunk": "docling-00756",
+"old_len": 493,
+"status": "extended",
+"stream": "docling",
+"added": 7
+},
+{
+"id": "q151",
+"rank": 5,
+"chunk": "docling-00685",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q152",
+"rank": 1,
+"chunk": "docling-00138",
+"old_len": 162,
+"status": "extended",
+"stream": "docling",
+"added": 338
+},
+{
+"id": "q152",
+"rank": 2,
+"chunk": "docling-00137",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q152",
+"rank": 3,
+"chunk": "docling-00130",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q152",
+"rank": 4,
+"chunk": "docling-00174",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q152",
+"rank": 5,
+"chunk": "docling-00129",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q153",
+"rank": 1,
+"chunk": "docling-00224",
+"old_len": 447,
+"status": "extended",
+"stream": "docling",
+"added": 52
+},
+{
+"id": "q153",
+"rank": 2,
+"chunk": "docling-00302",
+"old_len": 487,
+"status": "extended",
+"stream": "docling",
+"added": 13
+},
+{
+"id": "q153",
+"rank": 3,
+"chunk": "docling-00095",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q153",
+"rank": 4,
+"chunk": "docling-00357",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q153",
+"rank": 5,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q154",
+"rank": 1,
+"chunk": "docling-00662",
+"old_len": 425,
+"status": "extended",
+"stream": "docling",
+"added": 75
+},
+{
+"id": "q154",
+"rank": 2,
+"chunk": "docling-00659",
+"old_len": 341,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q154",
+"rank": 3,
+"chunk": "docling-00661",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q154",
+"rank": 4,
+"chunk": "docling-00660",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 65
+},
+{
+"id": "q154",
+"rank": 5,
+"chunk": "docling-00663",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 94
+},
+{
+"id": "q155",
+"rank": 1,
+"chunk": "docling-00180",
+"old_len": 50,
+"status": "extended",
+"stream": "docling",
+"added": 439
+},
+{
+"id": "q155",
+"rank": 2,
+"chunk": "docling-00062",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q155",
+"rank": 3,
+"chunk": "docling-00063",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q155",
+"rank": 4,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q155",
+"rank": 5,
+"chunk": "docling-00130",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q156",
+"rank": 1,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q156",
+"rank": 2,
+"chunk": null,
+"old_len": 363,
+"status": "extended",
+"stream": "pymupdf",
+"added": 107
+},
+{
+"id": "q156",
+"rank": 3,
+"chunk": "docling-00060",
+"old_len": 110,
+"status": "extended",
+"stream": "docling",
+"added": 388
+},
+{
+"id": "q156",
+"rank": 4,
+"chunk": "docling-00069",
+"old_len": 214,
+"status": "extended",
+"stream": "docling",
+"added": 280
+},
+{
+"id": "q156",
+"rank": 5,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q157",
+"rank": 1,
+"chunk": "docling-00192",
+"old_len": 464,
+"status": "extended",
+"stream": "docling",
+"added": 36
+},
+{
+"id": "q157",
+"rank": 2,
+"chunk": "docling-00105",
+"old_len": 263,
+"status": "extended",
+"stream": "docling",
+"added": 226
+},
+{
+"id": "q157",
+"rank": 3,
+"chunk": "docling-00037",
+"old_len": 470,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q157",
+"rank": 4,
+"chunk": "docling-00200",
+"old_len": 489,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q157",
+"rank": 5,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q158",
+"rank": 1,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q158",
+"rank": 2,
+"chunk": "docling-00206",
+"old_len": 449,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q158",
+"rank": 3,
+"chunk": "docling-00204",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 87
+},
+{
+"id": "q158",
+"rank": 4,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q158",
+"rank": 5,
+"chunk": "docling-00074",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q159",
+"rank": 1,
+"chunk": "docling-00130",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q159",
+"rank": 2,
+"chunk": "docling-00169",
+"old_len": 455,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q159",
+"rank": 3,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q159",
+"rank": 4,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q159",
+"rank": 5,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q160",
+"rank": 1,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q160",
+"rank": 2,
+"chunk": "docling-00503",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 72
+},
+{
+"id": "q160",
+"rank": 3,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q160",
+"rank": 4,
+"chunk": "docling-00496",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q160",
+"rank": 5,
+"chunk": "docling-00498",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q161",
+"rank": 1,
+"chunk": "docling-00154",
+"old_len": 401,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q161",
+"rank": 2,
+"chunk": "docling-00506",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q161",
+"rank": 3,
+"chunk": "docling-00155",
+"old_len": 474,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q161",
+"rank": 4,
+"chunk": "docling-00648",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q161",
+"rank": 5,
+"chunk": "docling-00619",
+"old_len": 447,
+"status": "extended",
+"stream": "docling",
+"added": 33
+},
+{
+"id": "q162",
+"rank": 1,
+"chunk": null,
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q162",
+"rank": 2,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q162",
+"rank": 3,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q162",
+"rank": 4,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q162",
+"rank": 5,
+"chunk": "docling-00167",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 310
+},
+{
+"id": "q163",
+"rank": 1,
+"chunk": "docling-00478",
+"old_len": 345,
+"status": "extended",
+"stream": "docling",
+"added": 129
+},
+{
+"id": "q163",
+"rank": 2,
+"chunk": "docling-00476",
+"old_len": 405,
+"status": "extended",
+"stream": "docling",
+"added": 95
+},
+{
+"id": "q163",
+"rank": 3,
+"chunk": "docling-00477",
+"old_len": 426,
+"status": "extended",
+"stream": "docling",
+"added": 74
+},
+{
+"id": "q163",
+"rank": 4,
+"chunk": "docling-00473",
+"old_len": 331,
+"status": "extended",
+"stream": "docling",
+"added": 169
+},
+{
+"id": "q163",
+"rank": 5,
+"chunk": "docling-00480",
+"old_len": 399,
+"status": "extended",
+"stream": "docling",
+"added": 88
+},
+{
+"id": "q164",
+"rank": 1,
+"chunk": "docling-00760",
+"old_len": 366,
+"status": "extended",
+"stream": "docling",
+"added": 134
+},
+{
+"id": "q164",
+"rank": 2,
+"chunk": "docling-00759",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q164",
+"rank": 3,
+"chunk": "docling-00749",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q164",
+"rank": 4,
+"chunk": "docling-00752",
+"old_len": 240,
+"status": "extended",
+"stream": "docling",
+"added": 260
+},
+{
+"id": "q164",
+"rank": 5,
+"chunk": "docling-00753",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q165",
+"rank": 1,
+"chunk": "docling-00648",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q165",
+"rank": 2,
+"chunk": "docling-00647",
+"old_len": 163,
+"status": "extended",
+"stream": "docling",
+"added": 337
+},
+{
+"id": "q165",
+"rank": 3,
+"chunk": "docling-00649",
+"old_len": 407,
+"status": "extended",
+"stream": "docling",
+"added": 93
+},
+{
+"id": "q165",
+"rank": 4,
+"chunk": "docling-00650",
+"old_len": 483,
+"status": "extended",
+"stream": "docling",
+"added": 13
+},
+{
+"id": "q165",
+"rank": 5,
+"chunk": "docling-00095",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q166",
+"rank": 1,
+"chunk": "docling-00726",
+"old_len": 347,
+"status": "extended",
+"stream": "docling",
+"added": 150
+},
+{
+"id": "q166",
+"rank": 2,
+"chunk": "docling-00720",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 10
+},
+{
+"id": "q166",
+"rank": 3,
+"chunk": "docling-00721",
+"old_len": 453,
+"status": "extended",
+"stream": "docling",
+"added": 47
+},
+{
+"id": "q166",
+"rank": 4,
+"chunk": "docling-00722",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q166",
+"rank": 5,
+"chunk": "docling-00727",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 334
+},
+{
+"id": "q167",
+"rank": 1,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q167",
+"rank": 2,
+"chunk": "docling-00526",
+"old_len": 255,
+"status": "extended",
+"stream": "docling",
+"added": 222
+},
+{
+"id": "q167",
+"rank": 3,
+"chunk": "docling-00527",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 87
+},
+{
+"id": "q167",
+"rank": 4,
+"chunk": "docling-00529",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q167",
+"rank": 5,
+"chunk": "docling-00525",
+"old_len": 392,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q168",
+"rank": 1,
+"chunk": "docling-00119",
+"old_len": 334,
+"status": "extended",
+"stream": "docling",
+"added": 166
+},
+{
+"id": "q168",
+"rank": 2,
+"chunk": "docling-00120",
+"old_len": 381,
+"status": "extended",
+"stream": "docling",
+"added": 95
+},
+{
+"id": "q168",
+"rank": 3,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q168",
+"rank": 4,
+"chunk": "docling-00460",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q168",
+"rank": 5,
+"chunk": "docling-00337",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 61
+},
+{
+"id": "q169",
+"rank": 1,
+"chunk": "docling-00461",
+"old_len": 204,
+"status": "extended",
+"stream": "docling",
+"added": 296
+},
+{
+"id": "q169",
+"rank": 2,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q169",
+"rank": 3,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q169",
+"rank": 4,
+"chunk": "docling-00456",
+"old_len": 219,
+"status": "extended",
+"stream": "docling",
+"added": 281
+},
+{
+"id": "q169",
+"rank": 5,
+"chunk": "docling-00459",
+"old_len": 393,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q170",
+"rank": 1,
+"chunk": "docling-00152",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q170",
+"rank": 2,
+"chunk": "docling-00154",
+"old_len": 401,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q170",
+"rank": 3,
+"chunk": "docling-00198",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q170",
+"rank": 4,
+"chunk": "docling-00119",
+"old_len": 334,
+"status": "extended",
+"stream": "docling",
+"added": 166
+},
+{
+"id": "q170",
+"rank": 5,
+"chunk": "docling-00052",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q171",
+"rank": 1,
+"chunk": "docling-00516",
+"old_len": 497,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q171",
+"rank": 2,
+"chunk": "docling-00517",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q171",
+"rank": 3,
+"chunk": "docling-00515",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q171",
+"rank": 4,
+"chunk": "docling-00514",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q171",
+"rank": 5,
+"chunk": "docling-00520",
+"old_len": 239,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q172",
+"rank": 1,
+"chunk": null,
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q172",
+"rank": 2,
+"chunk": "docling-00740",
+"old_len": 225,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q172",
+"rank": 3,
+"chunk": "docling-00742",
+"old_len": 491,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q172",
+"rank": 4,
+"chunk": "docling-00743",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 52
+},
+{
+"id": "q172",
+"rank": 5,
+"chunk": "docling-00744",
+"old_len": 438,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q173",
+"rank": 1,
+"chunk": "docling-00183",
+"old_len": 215,
+"status": "extended",
+"stream": "docling",
+"added": 285
+},
+{
+"id": "q173",
+"rank": 2,
+"chunk": "docling-00287",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q173",
+"rank": 3,
+"chunk": "docling-00362",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q173",
+"rank": 4,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q173",
+"rank": 5,
+"chunk": "docling-00134",
+"old_len": 394,
+"status": "extended",
+"stream": "docling",
+"added": 106
+},
+{
+"id": "q174",
+"rank": 1,
+"chunk": "docling-00126",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 42
+},
+{
+"id": "q174",
+"rank": 2,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q174",
+"rank": 3,
+"chunk": "docling-00051",
+"old_len": 144,
+"status": "extended",
+"stream": "docling",
+"added": 356
+},
+{
+"id": "q174",
+"rank": 4,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q174",
+"rank": 5,
+"chunk": "docling-00129",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q175",
+"rank": 1,
+"chunk": "docling-00146",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q175",
+"rank": 2,
+"chunk": "docling-00145",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q175",
+"rank": 3,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q175",
+"rank": 4,
+"chunk": "docling-00538",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q175",
+"rank": 5,
+"chunk": "docling-00075",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q176",
+"rank": 1,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q176",
+"rank": 2,
+"chunk": "docling-00067",
+"old_len": 238,
+"status": "extended",
+"stream": "docling",
+"added": 256
+},
+{
+"id": "q176",
+"rank": 3,
+"chunk": "docling-00131",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q176",
+"rank": 4,
+"chunk": "docling-00156",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 57
+},
+{
+"id": "q176",
+"rank": 5,
+"chunk": "docling-00250",
+"old_len": 354,
+"status": "extended",
+"stream": "docling",
+"added": 145
+},
+{
+"id": "q177",
+"rank": 1,
+"chunk": "docling-00679",
+"old_len": 95,
+"status": "extended",
+"stream": "docling",
+"added": 396
+},
+{
+"id": "q177",
+"rank": 2,
+"chunk": "docling-00751",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q177",
+"rank": 3,
+"chunk": "docling-00097",
+"old_len": 403,
+"status": "extended",
+"stream": "docling",
+"added": 96
+},
+{
+"id": "q177",
+"rank": 4,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q177",
+"rank": 5,
+"chunk": "docling-00668",
+"old_len": 243,
+"status": "extended",
+"stream": "docling",
+"added": 257
+},
+{
+"id": "q178",
+"rank": 1,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q178",
+"rank": 2,
+"chunk": "docling-00126",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 42
+},
+{
+"id": "q178",
+"rank": 3,
+"chunk": "docling-00048",
+"old_len": 142,
+"status": "extended",
+"stream": "docling",
+"added": 358
+},
+{
+"id": "q178",
+"rank": 4,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q178",
+"rank": 5,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q179",
+"rank": 1,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q179",
+"rank": 2,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q179",
+"rank": 3,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q179",
+"rank": 4,
+"chunk": "docling-00167",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 310
+},
+{
+"id": "q179",
+"rank": 5,
+"chunk": "docling-00162",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q180",
+"rank": 1,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q180",
+"rank": 2,
+"chunk": "docling-00460",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q180",
+"rank": 3,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q180",
+"rank": 4,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q180",
+"rank": 5,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q181",
+"rank": 1,
+"chunk": "docling-00647",
+"old_len": 163,
+"status": "extended",
+"stream": "docling",
+"added": 337
+},
+{
+"id": "q181",
+"rank": 2,
+"chunk": "docling-00650",
+"old_len": 483,
+"status": "extended",
+"stream": "docling",
+"added": 13
+},
+{
+"id": "q181",
+"rank": 3,
+"chunk": "docling-00649",
+"old_len": 407,
+"status": "extended",
+"stream": "docling",
+"added": 93
+},
+{
+"id": "q181",
+"rank": 4,
+"chunk": "docling-00648",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q181",
+"rank": 5,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q182",
+"rank": 1,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q182",
+"rank": 2,
+"chunk": "docling-00307",
+"old_len": 490,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q182",
+"rank": 3,
+"chunk": "docling-00229",
+"old_len": 434,
+"status": "extended",
+"stream": "docling",
+"added": 66
+},
+{
+"id": "q182",
+"rank": 4,
+"chunk": "docling-00388",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 49
+},
+{
+"id": "q182",
+"rank": 5,
+"chunk": "docling-00101",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q183",
+"rank": 1,
+"chunk": "docling-00525",
+"old_len": 392,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q183",
+"rank": 2,
+"chunk": "docling-00523",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 79
+},
+{
+"id": "q183",
+"rank": 3,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q183",
+"rank": 4,
+"chunk": "docling-00535",
+"old_len": 236,
+"status": "extended",
+"stream": "docling",
+"added": 264
+},
+{
+"id": "q183",
+"rank": 5,
+"chunk": "docling-00538",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 53
+},
+{
+"id": "q184",
+"rank": 1,
+"chunk": "docling-00066",
+"old_len": 304,
+"status": "extended",
+"stream": "docling",
+"added": 195
+},
+{
+"id": "q184",
+"rank": 2,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q184",
+"rank": 3,
+"chunk": "docling-00048",
+"old_len": 142,
+"status": "extended",
+"stream": "docling",
+"added": 358
+},
+{
+"id": "q184",
+"rank": 4,
+"chunk": "docling-00049",
+"old_len": 278,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q184",
+"rank": 5,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q185",
+"rank": 1,
+"chunk": "docling-00727",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 334
+},
+{
+"id": "q185",
+"rank": 2,
+"chunk": "docling-00737",
+"old_len": 461,
+"status": "extended",
+"stream": "docling",
+"added": 39
+},
+{
+"id": "q185",
+"rank": 3,
+"chunk": "docling-00738",
+"old_len": 213,
+"status": "extended",
+"stream": "docling",
+"added": 286
+},
+{
+"id": "q185",
+"rank": 4,
+"chunk": "docling-00720",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 10
+},
+{
+"id": "q185",
+"rank": 5,
+"chunk": "docling-00735",
+"old_len": 364,
+"status": "extended",
+"stream": "docling",
+"added": 132
+},
+{
+"id": "q186",
+"rank": 1,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q186",
+"rank": 2,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q186",
+"rank": 3,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q186",
+"rank": 4,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q186",
+"rank": 5,
+"chunk": "docling-00460",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q187",
+"rank": 1,
+"chunk": "docling-00587",
+"old_len": 328,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q187",
+"rank": 2,
+"chunk": "docling-00586",
+"old_len": 316,
+"status": "extended",
+"stream": "docling",
+"added": 176
+},
+{
+"id": "q187",
+"rank": 3,
+"chunk": "docling-00544",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q187",
+"rank": 4,
+"chunk": "docling-00543",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q187",
+"rank": 5,
+"chunk": "docling-00549",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q188",
+"rank": 1,
+"chunk": "docling-00021",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q188",
+"rank": 2,
+"chunk": "docling-00250",
+"old_len": 354,
+"status": "extended",
+"stream": "docling",
+"added": 145
+},
+{
+"id": "q188",
+"rank": 3,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q188",
+"rank": 4,
+"chunk": "docling-00504",
+"old_len": 305,
+"status": "extended",
+"stream": "pymupdf",
+"added": 168
+},
+{
+"id": "q188",
+"rank": 5,
+"chunk": "docling-00384",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 61
+},
+{
+"id": "q189",
+"rank": 1,
+"chunk": "docling-00380",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 26
+},
+{
+"id": "q189",
+"rank": 2,
+"chunk": "docling-00379",
+"old_len": 471,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q189",
+"rank": 3,
+"chunk": "docling-00388",
+"old_len": 451,
+"status": "extended",
+"stream": "docling",
+"added": 49
+},
+{
+"id": "q189",
+"rank": 4,
+"chunk": "docling-00381",
+"old_len": 417,
+"status": "extended",
+"stream": "docling",
+"added": 83
+},
+{
+"id": "q189",
+"rank": 5,
+"chunk": "docling-00387",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q190",
+"rank": 1,
+"chunk": "docling-00563",
+"old_len": 474,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q190",
+"rank": 2,
+"chunk": "docling-00562",
+"old_len": 265,
+"status": "extended",
+"stream": "docling",
+"added": 234
+},
+{
+"id": "q190",
+"rank": 3,
+"chunk": "docling-00561",
+"old_len": 474,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q190",
+"rank": 4,
+"chunk": "docling-00564",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q190",
+"rank": 5,
+"chunk": "docling-00566",
+"old_len": 189,
+"status": "extended",
+"stream": "docling",
+"added": 294
+},
+{
+"id": "q191",
+"rank": 1,
+"chunk": "docling-00019",
+"old_len": 486,
+"status": "extended",
+"stream": "docling",
+"added": 14
+},
+{
+"id": "q191",
+"rank": 2,
+"chunk": "docling-00140",
+"old_len": 390,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q191",
+"rank": 3,
+"chunk": "docling-00047",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q191",
+"rank": 4,
+"chunk": "docling-00141",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q191",
+"rank": 5,
+"chunk": "docling-00020",
+"old_len": 218,
+"status": "extended",
+"stream": "docling",
+"added": 268
+},
+{
+"id": "q192",
+"rank": 1,
+"chunk": "docling-00490",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 255
+},
+{
+"id": "q192",
+"rank": 2,
+"chunk": "docling-00504",
+"old_len": 305,
+"status": "extended",
+"stream": "pymupdf",
+"added": 168
+},
+{
+"id": "q192",
+"rank": 3,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q192",
+"rank": 4,
+"chunk": "docling-00505",
+"old_len": 241,
+"status": "extended",
+"stream": "docling",
+"added": 251
+},
+{
+"id": "q192",
+"rank": 5,
+"chunk": "docling-00491",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q193",
+"rank": 1,
+"chunk": "docling-00677",
+"old_len": 435,
+"status": "extended",
+"stream": "docling",
+"added": 65
+},
+{
+"id": "q193",
+"rank": 2,
+"chunk": "docling-00678",
+"old_len": 256,
+"status": "extended",
+"stream": "docling",
+"added": 219
+},
+{
+"id": "q193",
+"rank": 3,
+"chunk": "docling-00668",
+"old_len": 243,
+"status": "extended",
+"stream": "docling",
+"added": 257
+},
+{
+"id": "q193",
+"rank": 4,
+"chunk": "docling-00752",
+"old_len": 240,
+"status": "extended",
+"stream": "docling",
+"added": 260
+},
+{
+"id": "q193",
+"rank": 5,
+"chunk": "docling-00754",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q194",
+"rank": 1,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q194",
+"rank": 2,
+"chunk": "docling-00115",
+"old_len": 264,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q194",
+"rank": 3,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q194",
+"rank": 4,
+"chunk": "docling-00116",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 218
+},
+{
+"id": "q194",
+"rank": 5,
+"chunk": "docling-00069",
+"old_len": 214,
+"status": "extended",
+"stream": "docling",
+"added": 280
+},
+{
+"id": "q195",
+"rank": 1,
+"chunk": "docling-00174",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q195",
+"rank": 2,
+"chunk": "docling-00130",
+"old_len": 433,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q195",
+"rank": 3,
+"chunk": "docling-00109",
+"old_len": 236,
+"status": "extended",
+"stream": "docling",
+"added": 263
+},
+{
+"id": "q195",
+"rank": 4,
+"chunk": "docling-00110",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q195",
+"rank": 5,
+"chunk": "docling-00061",
+"old_len": 288,
+"status": "extended",
+"stream": "docling",
+"added": 211
+},
+{
+"id": "q196",
+"rank": 1,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q196",
+"rank": 2,
+"chunk": "docling-00652",
+"old_len": 333,
+"status": "extended",
+"stream": "docling",
+"added": 151
+},
+{
+"id": "q196",
+"rank": 3,
+"chunk": "docling-00651",
+"old_len": 436,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q196",
+"rank": 4,
+"chunk": "docling-00751",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q196",
+"rank": 5,
+"chunk": "docling-00685",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q197",
+"rank": 1,
+"chunk": "docling-00090",
+"old_len": 285,
+"status": "extended",
+"stream": "docling",
+"added": 215
+},
+{
+"id": "q197",
+"rank": 2,
+"chunk": "docling-00091",
+"old_len": 288,
+"status": "extended",
+"stream": "docling",
+"added": 212
+},
+{
+"id": "q197",
+"rank": 3,
+"chunk": "docling-00094",
+"old_len": 431,
+"status": "extended",
+"stream": "docling",
+"added": 68
+},
+{
+"id": "q197",
+"rank": 4,
+"chunk": "docling-00312",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 41
+},
+{
+"id": "q197",
+"rank": 5,
+"chunk": "docling-00512",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q198",
+"rank": 1,
+"chunk": "docling-00185",
+"old_len": 423,
+"status": "extended",
+"stream": "docling",
+"added": 77
+},
+{
+"id": "q198",
+"rank": 2,
+"chunk": "docling-00140",
+"old_len": 390,
+"status": "extended",
+"stream": "docling",
+"added": 109
+},
+{
+"id": "q198",
+"rank": 3,
+"chunk": "docling-00141",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q198",
+"rank": 4,
+"chunk": "docling-00024",
+"old_len": 310,
+"status": "extended",
+"stream": "docling",
+"added": 190
+},
+{
+"id": "q198",
+"rank": 5,
+"chunk": "docling-00147",
+"old_len": 119,
+"status": "extended",
+"stream": "docling",
+"added": 373
+},
+{
+"id": "q199",
+"rank": 1,
+"chunk": "docling-00578",
+"old_len": 197,
+"status": "extended",
+"stream": "docling",
+"added": 279
+},
+{
+"id": "q199",
+"rank": 2,
+"chunk": "docling-00543",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q199",
+"rank": 3,
+"chunk": "docling-00576",
+"old_len": 484,
+"status": "extended",
+"stream": "docling",
+"added": 16
+},
+{
+"id": "q199",
+"rank": 4,
+"chunk": "docling-00583",
+"old_len": 200,
+"status": "extended",
+"stream": "docling",
+"added": 300
+},
+{
+"id": "q199",
+"rank": 5,
+"chunk": "docling-00582",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 33
+},
+{
+"id": "q200",
+"rank": 1,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q200",
+"rank": 2,
+"chunk": null,
+"old_len": 363,
+"status": "extended",
+"stream": "pymupdf",
+"added": 107
+},
+{
+"id": "q200",
+"rank": 3,
+"chunk": "docling-00060",
+"old_len": 110,
+"status": "extended",
+"stream": "docling",
+"added": 388
+},
+{
+"id": "q200",
+"rank": 4,
+"chunk": "docling-00069",
+"old_len": 214,
+"status": "extended",
+"stream": "docling",
+"added": 280
+},
+{
+"id": "q200",
+"rank": 5,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q201",
+"rank": 1,
+"chunk": "docling-00168",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q201",
+"rank": 2,
+"chunk": "docling-00055",
+"old_len": 157,
+"status": "extended",
+"stream": "docling",
+"added": 331
+},
+{
+"id": "q201",
+"rank": 3,
+"chunk": "docling-00169",
+"old_len": 455,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q201",
+"rank": 4,
+"chunk": "docling-00167",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 310
+},
+{
+"id": "q201",
+"rank": 5,
+"chunk": "docling-00079",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q202",
+"rank": 1,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q202",
+"rank": 2,
+"chunk": "docling-00067",
+"old_len": 238,
+"status": "extended",
+"stream": "docling",
+"added": 256
+},
+{
+"id": "q202",
+"rank": 3,
+"chunk": "docling-00250",
+"old_len": 354,
+"status": "extended",
+"stream": "docling",
+"added": 145
+},
+{
+"id": "q202",
+"rank": 4,
+"chunk": "docling-00156",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 57
+},
+{
+"id": "q202",
+"rank": 5,
+"chunk": "docling-00251",
+"old_len": 393,
+"status": "extended",
+"stream": "docling",
+"added": 102
+},
+{
+"id": "q203",
+"rank": 1,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q203",
+"rank": 2,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q203",
+"rank": 3,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q203",
+"rank": 4,
+"chunk": "docling-00467",
+"old_len": 479,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q203",
+"rank": 5,
+"chunk": "docling-00469",
+"old_len": 78,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q204",
+"rank": 1,
+"chunk": "docling-00258",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q204",
+"rank": 2,
+"chunk": "docling-00257",
+"old_len": 274,
+"status": "extended",
+"stream": "docling",
+"added": 225
+},
+{
+"id": "q204",
+"rank": 3,
+"chunk": "docling-00281",
+"old_len": 427,
+"status": "extended",
+"stream": "docling",
+"added": 73
+},
+{
+"id": "q204",
+"rank": 4,
+"chunk": "docling-00149",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q204",
+"rank": 5,
+"chunk": "docling-00531",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q205",
+"rank": 1,
+"chunk": "docling-00668",
+"old_len": 243,
+"status": "extended",
+"stream": "docling",
+"added": 257
+},
+{
+"id": "q205",
+"rank": 2,
+"chunk": "docling-00669",
+"old_len": 445,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q205",
+"rank": 3,
+"chunk": "docling-00670",
+"old_len": 287,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q205",
+"rank": 4,
+"chunk": "docling-00098",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q205",
+"rank": 5,
+"chunk": "docling-00097",
+"old_len": 403,
+"status": "extended",
+"stream": "docling",
+"added": 96
+},
+{
+"id": "q206",
+"rank": 1,
+"chunk": "docling-00514",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q206",
+"rank": 2,
+"chunk": "docling-00515",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q206",
+"rank": 3,
+"chunk": "docling-00520",
+"old_len": 239,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q206",
+"rank": 4,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q206",
+"rank": 5,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q207",
+"rank": 1,
+"chunk": "docling-00202",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q207",
+"rank": 2,
+"chunk": "docling-00101",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q207",
+"rank": 3,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q207",
+"rank": 4,
+"chunk": "docling-00203",
+"old_len": 343,
+"status": "extended",
+"stream": "docling",
+"added": 156
+},
+{
+"id": "q207",
+"rank": 5,
+"chunk": "docling-00360",
+"old_len": 430,
+"status": "extended",
+"stream": "docling",
+"added": 67
+},
+{
+"id": "q208",
+"rank": 1,
+"chunk": "docling-00148",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q208",
+"rank": 2,
+"chunk": "docling-00258",
+"old_len": 496,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q208",
+"rank": 3,
+"chunk": "docling-00149",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q208",
+"rank": 4,
+"chunk": "docling-00335",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q208",
+"rank": 5,
+"chunk": "docling-00496",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 27
+},
+{
+"id": "q209",
+"rank": 1,
+"chunk": "docling-00126",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 42
+},
+{
+"id": "q209",
+"rank": 2,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q209",
+"rank": 3,
+"chunk": "docling-00129",
+"old_len": 485,
+"status": "extended",
+"stream": "docling",
+"added": 15
+},
+{
+"id": "q209",
+"rank": 4,
+"chunk": "docling-00123",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q209",
+"rank": 5,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q210",
+"rank": 1,
+"chunk": "docling-00519",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q210",
+"rank": 2,
+"chunk": "docling-00520",
+"old_len": 239,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q210",
+"rank": 3,
+"chunk": "docling-00518",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q210",
+"rank": 4,
+"chunk": "docling-00514",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 12
+},
+{
+"id": "q210",
+"rank": 5,
+"chunk": "docling-00492",
+"old_len": 342,
+"status": "extended",
+"stream": "docling",
+"added": 158
+},
+{
+"id": "q211",
+"rank": 1,
+"chunk": "docling-00077",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q211",
+"rank": 2,
+"chunk": "docling-00076",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q211",
+"rank": 3,
+"chunk": "docling-00034",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 82
+},
+{
+"id": "q211",
+"rank": 4,
+"chunk": "docling-00159",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q211",
+"rank": 5,
+"chunk": "docling-00201",
+"old_len": 499,
+"status": "no_following",
+"stream": "docling",
+"added": 0
+},
+{
+"id": "q212",
+"rank": 1,
+"chunk": "docling-00574",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q212",
+"rank": 2,
+"chunk": "docling-00575",
+"old_len": 337,
+"status": "extended",
+"stream": "docling",
+"added": 156
+},
+{
+"id": "q212",
+"rank": 3,
+"chunk": "docling-00572",
+"old_len": 354,
+"status": "extended",
+"stream": "docling",
+"added": 145
+},
+{
+"id": "q212",
+"rank": 4,
+"chunk": "docling-00543",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q212",
+"rank": 5,
+"chunk": "docling-00579",
+"old_len": 269,
+"status": "extended",
+"stream": "docling",
+"added": 220
+},
+{
+"id": "q213",
+"rank": 1,
+"chunk": "docling-00552",
+"old_len": 381,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q213",
+"rank": 2,
+"chunk": "docling-00551",
+"old_len": 441,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q213",
+"rank": 3,
+"chunk": "docling-00542",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q213",
+"rank": 4,
+"chunk": "docling-00622",
+"old_len": 465,
+"status": "extended",
+"stream": "docling",
+"added": 35
+},
+{
+"id": "q213",
+"rank": 5,
+"chunk": "docling-00632",
+"old_len": 459,
+"status": "extended",
+"stream": "docling",
+"added": 41
+},
+{
+"id": "q214",
+"rank": 1,
+"chunk": "docling-00136",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 113
+},
+{
+"id": "q214",
+"rank": 2,
+"chunk": null,
+"old_len": 483,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q214",
+"rank": 3,
+"chunk": "docling-00046",
+"old_len": 125,
+"status": "extended",
+"stream": "docling",
+"added": 349
+},
+{
+"id": "q214",
+"rank": 4,
+"chunk": "docling-00135",
+"old_len": 311,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q214",
+"rank": 5,
+"chunk": "docling-00045",
+"old_len": 258,
+"status": "extended",
+"stream": "docling",
+"added": 242
+},
+{
+"id": "q215",
+"rank": 1,
+"chunk": "docling-00467",
+"old_len": 479,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q215",
+"rank": 2,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q215",
+"rank": 3,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q215",
+"rank": 4,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 306
+},
+{
+"id": "q215",
+"rank": 5,
+"chunk": "docling-00015",
+"old_len": 387,
+"status": "extended",
+"stream": "docling",
+"added": 100
+},
+{
+"id": "q216",
+"rank": 1,
+"chunk": "docling-00115",
+"old_len": 264,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q216",
+"rank": 2,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q216",
+"rank": 3,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q216",
+"rank": 4,
+"chunk": "docling-00206",
+"old_len": 449,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q216",
+"rank": 5,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q217",
+"rank": 1,
+"chunk": null,
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q217",
+"rank": 2,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q217",
+"rank": 3,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q217",
+"rank": 4,
+"chunk": "docling-00167",
+"old_len": 166,
+"status": "extended",
+"stream": "docling",
+"added": 310
+},
+{
+"id": "q217",
+"rank": 5,
+"chunk": "docling-00162",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q218",
+"rank": 1,
+"chunk": "docling-00643",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q218",
+"rank": 2,
+"chunk": "docling-00644",
+"old_len": 491,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q218",
+"rank": 3,
+"chunk": "docling-00642",
+"old_len": 397,
+"status": "extended",
+"stream": "docling",
+"added": 102
+},
+{
+"id": "q218",
+"rank": 4,
+"chunk": "docling-00641",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q218",
+"rank": 5,
+"chunk": "docling-00639",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 96
+},
+{
+"id": "q219",
+"rank": 1,
+"chunk": "docling-00638",
+"old_len": 386,
+"status": "extended",
+"stream": "docling",
+"added": 86
+},
+{
+"id": "q219",
+"rank": 2,
+"chunk": "docling-00643",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q219",
+"rank": 3,
+"chunk": "docling-00642",
+"old_len": 397,
+"status": "extended",
+"stream": "docling",
+"added": 102
+},
+{
+"id": "q219",
+"rank": 4,
+"chunk": "docling-00646",
+"old_len": 349,
+"status": "extended",
+"stream": "docling",
+"added": 150
+},
+{
+"id": "q219",
+"rank": 5,
+"chunk": "docling-00546",
+"old_len": 110,
+"status": "extended",
+"stream": "docling",
+"added": 388
+},
+{
+"id": "q220",
+"rank": 1,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q220",
+"rank": 2,
+"chunk": "docling-00467",
+"old_len": 479,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q220",
+"rank": 3,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q220",
+"rank": 4,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q220",
+"rank": 5,
+"chunk": "docling-00469",
+"old_len": 78,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q221",
+"rank": 1,
+"chunk": "docling-00460",
+"old_len": 440,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q221",
+"rank": 2,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q221",
+"rank": 3,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q221",
+"rank": 4,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q221",
+"rank": 5,
+"chunk": "docling-00461",
+"old_len": 204,
+"status": "extended",
+"stream": "docling",
+"added": 296
+},
+{
+"id": "q222",
+"rank": 1,
+"chunk": "docling-00350",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q222",
+"rank": 2,
+"chunk": "docling-00272",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q222",
+"rank": 3,
+"chunk": "docling-00168",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q222",
+"rank": 4,
+"chunk": "docling-00252",
+"old_len": 231,
+"status": "extended",
+"stream": "docling",
+"added": 269
+},
+{
+"id": "q222",
+"rank": 5,
+"chunk": "docling-00501",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q223",
+"rank": 1,
+"chunk": "docling-00484",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q223",
+"rank": 2,
+"chunk": "docling-00485",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q223",
+"rank": 3,
+"chunk": "docling-00486",
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q223",
+"rank": 4,
+"chunk": "docling-00483",
+"old_len": 418,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q223",
+"rank": 5,
+"chunk": "docling-00488",
+"old_len": 119,
+"status": "extended",
+"stream": "docling",
+"added": 118
+},
+{
+"id": "q224",
+"rank": 1,
+"chunk": "docling-00100",
+"old_len": 205,
+"status": "extended",
+"stream": "docling",
+"added": 295
+},
+{
+"id": "q224",
+"rank": 2,
+"chunk": "docling-00099",
+"old_len": 439,
+"status": "extended",
+"stream": "docling",
+"added": 61
+},
+{
+"id": "q224",
+"rank": 3,
+"chunk": "docling-00101",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q224",
+"rank": 4,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q224",
+"rank": 5,
+"chunk": "docling-00202",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q225",
+"rank": 1,
+"chunk": "docling-00204",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 87
+},
+{
+"id": "q225",
+"rank": 2,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q225",
+"rank": 3,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q225",
+"rank": 4,
+"chunk": "docling-00361",
+"old_len": 441,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q225",
+"rank": 5,
+"chunk": "docling-00286",
+"old_len": 449,
+"status": "extended",
+"stream": "docling",
+"added": 51
+},
+{
+"id": "q226",
+"rank": 1,
+"chunk": "docling-00642",
+"old_len": 397,
+"status": "extended",
+"stream": "docling",
+"added": 102
+},
+{
+"id": "q226",
+"rank": 2,
+"chunk": "docling-00643",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q226",
+"rank": 3,
+"chunk": "docling-00641",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 6
+},
+{
+"id": "q226",
+"rank": 4,
+"chunk": "docling-00638",
+"old_len": 386,
+"status": "extended",
+"stream": "docling",
+"added": 86
+},
+{
+"id": "q226",
+"rank": 5,
+"chunk": "docling-00639",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 96
+},
+{
+"id": "q227",
+"rank": 1,
+"chunk": "docling-00762",
+"old_len": 425,
+"status": "extended",
+"stream": "docling",
+"added": 75
+},
+{
+"id": "q227",
+"rank": 2,
+"chunk": null,
+"old_len": 500,
+"status": "full",
+"stream": null,
+"added": 0
+},
+{
+"id": "q227",
+"rank": 3,
+"chunk": "docling-00763",
+"old_len": 444,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q227",
+"rank": 4,
+"chunk": "docling-00751",
+"old_len": 477,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q227",
+"rank": 5,
+"chunk": "docling-00766",
+"old_len": 278,
+"status": "extended",
+"stream": "docling",
+"added": 192
+},
+{
+"id": "q228",
+"rank": 1,
+"chunk": "docling-00455",
+"old_len": 361,
+"status": "extended",
+"stream": "docling",
+"added": 138
+},
+{
+"id": "q228",
+"rank": 2,
+"chunk": "docling-00454",
+"old_len": 469,
+"status": "extended",
+"stream": "docling",
+"added": 31
+},
+{
+"id": "q228",
+"rank": 3,
+"chunk": "docling-00453",
+"old_len": 268,
+"status": "extended",
+"stream": "docling",
+"added": 232
+},
+{
+"id": "q228",
+"rank": 4,
+"chunk": "docling-00451",
+"old_len": 367,
+"status": "extended",
+"stream": "docling",
+"added": 133
+},
+{
+"id": "q228",
+"rank": 5,
+"chunk": "docling-00461",
+"old_len": 204,
+"status": "extended",
+"stream": "docling",
+"added": 296
+},
+{
+"id": "q229",
+"rank": 1,
+"chunk": "docling-00676",
+"old_len": 147,
+"status": "extended",
+"stream": "docling",
+"added": 353
+},
+{
+"id": "q229",
+"rank": 2,
+"chunk": "docling-00668",
+"old_len": 243,
+"status": "extended",
+"stream": "docling",
+"added": 257
+},
+{
+"id": "q229",
+"rank": 3,
+"chunk": "docling-00690",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q229",
+"rank": 4,
+"chunk": "docling-00669",
+"old_len": 445,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q229",
+"rank": 5,
+"chunk": "docling-00670",
+"old_len": 287,
+"status": "extended",
+"stream": "docling",
+"added": 207
+},
+{
+"id": "q230",
+"rank": 1,
+"chunk": "docling-00267",
+"old_len": 249,
+"status": "extended",
+"stream": "docling",
+"added": 251
+},
+{
+"id": "q230",
+"rank": 2,
+"chunk": "docling-00463",
+"old_len": 490,
+"status": "extended",
+"stream": "docling",
+"added": 9
+},
+{
+"id": "q230",
+"rank": 3,
+"chunk": "docling-00350",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q230",
+"rank": 4,
+"chunk": "docling-00252",
+"old_len": 231,
+"status": "extended",
+"stream": "docling",
+"added": 269
+},
+{
+"id": "q230",
+"rank": 5,
+"chunk": "docling-00269",
+"old_len": 455,
+"status": "extended",
+"stream": "docling",
+"added": 44
+},
+{
+"id": "q231",
+"rank": 1,
+"chunk": "docling-00173",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 17
+},
+{
+"id": "q231",
+"rank": 2,
+"chunk": "docling-00591",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 22
+},
+{
+"id": "q231",
+"rank": 3,
+"chunk": "docling-00592",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q231",
+"rank": 4,
+"chunk": "docling-00544",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q231",
+"rank": 5,
+"chunk": "docling-00135",
+"old_len": 311,
+"status": "extended",
+"stream": "docling",
+"added": 164
+},
+{
+"id": "q232",
+"rank": 1,
+"chunk": "docling-00220",
+"old_len": 343,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q232",
+"rank": 2,
+"chunk": "docling-00102",
+"old_len": 450,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q232",
+"rank": 3,
+"chunk": "docling-00101",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q232",
+"rank": 4,
+"chunk": "docling-00093",
+"old_len": 297,
+"status": "extended",
+"stream": "docling",
+"added": 203
+},
+{
+"id": "q232",
+"rank": 5,
+"chunk": "docling-00100",
+"old_len": 205,
+"status": "extended",
+"stream": "docling",
+"added": 295
+},
+{
+"id": "q233",
+"rank": 1,
+"chunk": "docling-00197",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q233",
+"rank": 2,
+"chunk": "docling-00104",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q233",
+"rank": 3,
+"chunk": "docling-00038",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q233",
+"rank": 4,
+"chunk": "docling-00090",
+"old_len": 285,
+"status": "extended",
+"stream": "docling",
+"added": 215
+},
+{
+"id": "q233",
+"rank": 5,
+"chunk": "docling-00204",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 87
+},
+{
+"id": "q234",
+"rank": 1,
+"chunk": "docling-00156",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 57
+},
+{
+"id": "q234",
+"rank": 2,
+"chunk": "docling-00133",
+"old_len": 391,
+"status": "extended",
+"stream": "docling",
+"added": 108
+},
+{
+"id": "q234",
+"rank": 3,
+"chunk": "docling-00137",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q234",
+"rank": 4,
+"chunk": "docling-00169",
+"old_len": 455,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q234",
+"rank": 5,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q235",
+"rank": 1,
+"chunk": "docling-00107",
+"old_len": 424,
+"status": "extended",
+"stream": "docling",
+"added": 76
+},
+{
+"id": "q235",
+"rank": 2,
+"chunk": null,
+"old_len": 490,
+"status": "extended",
+"stream": "docling",
+"added": 10
+},
+{
+"id": "q235",
+"rank": 3,
+"chunk": "docling-00498",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q235",
+"rank": 4,
+"chunk": "docling-00095",
+"old_len": 481,
+"status": "extended",
+"stream": "docling",
+"added": 19
+},
+{
+"id": "q235",
+"rank": 5,
+"chunk": "docling-00301",
+"old_len": 324,
+"status": "extended",
+"stream": "docling",
+"added": 176
+},
+{
+"id": "q236",
+"rank": 1,
+"chunk": "docling-00499",
+"old_len": 290,
+"status": "extended",
+"stream": "docling",
+"added": 201
+},
+{
+"id": "q236",
+"rank": 2,
+"chunk": "docling-00498",
+"old_len": 467,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q236",
+"rank": 3,
+"chunk": "docling-00500",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 51
+},
+{
+"id": "q236",
+"rank": 4,
+"chunk": "docling-00501",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q236",
+"rank": 5,
+"chunk": "docling-00495",
+"old_len": 384,
+"status": "extended",
+"stream": "docling",
+"added": 92
+},
+{
+"id": "q237",
+"rank": 1,
+"chunk": "docling-00162",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q237",
+"rank": 2,
+"chunk": "docling-00163",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 39
+},
+{
+"id": "q237",
+"rank": 3,
+"chunk": "docling-00178",
+"old_len": 399,
+"status": "extended",
+"stream": "docling",
+"added": 99
+},
+{
+"id": "q237",
+"rank": 4,
+"chunk": "docling-00179",
+"old_len": 154,
+"status": "extended",
+"stream": "docling",
+"added": 345
+},
+{
+"id": "q237",
+"rank": 5,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q238",
+"rank": 1,
+"chunk": "docling-00603",
+"old_len": 393,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q238",
+"rank": 2,
+"chunk": "docling-00602",
+"old_len": 116,
+"status": "extended",
+"stream": "docling",
+"added": 374
+},
+{
+"id": "q238",
+"rank": 3,
+"chunk": "docling-00604",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q238",
+"rank": 4,
+"chunk": "docling-00605",
+"old_len": 472,
+"status": "extended",
+"stream": "docling",
+"added": 28
+},
+{
+"id": "q238",
+"rank": 5,
+"chunk": "docling-00544",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q239",
+"rank": 1,
+"chunk": "docling-00555",
+"old_len": 455,
+"status": "extended",
+"stream": "docling",
+"added": 35
+},
+{
+"id": "q239",
+"rank": 2,
+"chunk": "docling-00554",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q239",
+"rank": 3,
+"chunk": "docling-00553",
+"old_len": 427,
+"status": "extended",
+"stream": "docling",
+"added": 73
+},
+{
+"id": "q239",
+"rank": 4,
+"chunk": "docling-00073",
+"old_len": 488,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q239",
+"rank": 5,
+"chunk": "docling-00542",
+"old_len": 443,
+"status": "extended",
+"stream": "docling",
+"added": 56
+},
+{
+"id": "q240",
+"rank": 1,
+"chunk": "docling-00205",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 63
+},
+{
+"id": "q240",
+"rank": 2,
+"chunk": "docling-00177",
+"old_len": 327,
+"status": "extended",
+"stream": "docling",
+"added": 168
+},
+{
+"id": "q240",
+"rank": 3,
+"chunk": "docling-00361",
+"old_len": 441,
+"status": "extended",
+"stream": "docling",
+"added": 59
+},
+{
+"id": "q240",
+"rank": 4,
+"chunk": "docling-00287",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q240",
+"rank": 5,
+"chunk": "docling-00206",
+"old_len": 449,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q241",
+"rank": 1,
+"chunk": "docling-00049",
+"old_len": 278,
+"status": "extended",
+"stream": "docling",
+"added": 197
+},
+{
+"id": "q241",
+"rank": 2,
+"chunk": "docling-00124",
+"old_len": 494,
+"status": "extended",
+"stream": "docling",
+"added": 5
+},
+{
+"id": "q241",
+"rank": 3,
+"chunk": "docling-00050",
+"old_len": 165,
+"status": "extended",
+"stream": "docling",
+"added": 323
+},
+{
+"id": "q241",
+"rank": 4,
+"chunk": "docling-00126",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 42
+},
+{
+"id": "q241",
+"rank": 5,
+"chunk": "docling-00125",
+"old_len": 377,
+"status": "extended",
+"stream": "docling",
+"added": 123
+},
+{
+"id": "q242",
+"rank": 1,
+"chunk": "docling-00092",
+"old_len": 437,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q242",
+"rank": 2,
+"chunk": "docling-00104",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q242",
+"rank": 3,
+"chunk": "docling-00191",
+"old_len": 318,
+"status": "extended",
+"stream": "docling",
+"added": 182
+},
+{
+"id": "q242",
+"rank": 4,
+"chunk": "docling-00038",
+"old_len": 409,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q242",
+"rank": 5,
+"chunk": "docling-00039",
+"old_len": 197,
+"status": "extended",
+"stream": "docling",
+"added": 299
+},
+{
+"id": "q243",
+"rank": 1,
+"chunk": "docling-00272",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q243",
+"rank": 2,
+"chunk": "docling-00273",
+"old_len": 350,
+"status": "extended",
+"stream": "docling",
+"added": 127
+},
+{
+"id": "q243",
+"rank": 3,
+"chunk": "docling-00350",
+"old_len": 402,
+"status": "extended",
+"stream": "docling",
+"added": 98
+},
+{
+"id": "q243",
+"rank": 4,
+"chunk": "docling-00531",
+"old_len": 462,
+"status": "extended",
+"stream": "docling",
+"added": 38
+},
+{
+"id": "q243",
+"rank": 5,
+"chunk": "docling-00249",
+"old_len": 498,
+"status": "extended",
+"stream": "docling",
+"added": 2
+},
+{
+"id": "q244",
+"rank": 1,
+"chunk": "docling-00527",
+"old_len": 413,
+"status": "extended",
+"stream": "docling",
+"added": 87
+},
+{
+"id": "q244",
+"rank": 2,
+"chunk": "docling-00526",
+"old_len": 255,
+"status": "extended",
+"stream": "docling",
+"added": 222
+},
+{
+"id": "q244",
+"rank": 3,
+"chunk": "docling-00529",
+"old_len": 410,
+"status": "extended",
+"stream": "docling",
+"added": 90
+},
+{
+"id": "q244",
+"rank": 4,
+"chunk": "docling-00528",
+"old_len": 356,
+"status": "extended",
+"stream": "docling",
+"added": 144
+},
+{
+"id": "q244",
+"rank": 5,
+"chunk": "docling-00525",
+"old_len": 392,
+"status": "extended",
+"stream": "docling",
+"added": 107
+},
+{
+"id": "q245",
+"rank": 1,
+"chunk": "docling-00468",
+"old_len": 376,
+"status": "extended",
+"stream": "docling",
+"added": 124
+},
+{
+"id": "q245",
+"rank": 2,
+"chunk": "docling-00471",
+"old_len": 194,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q245",
+"rank": 3,
+"chunk": "docling-00466",
+"old_len": 346,
+"status": "extended",
+"stream": "docling",
+"added": 154
+},
+{
+"id": "q245",
+"rank": 4,
+"chunk": "docling-00469",
+"old_len": 78,
+"status": "extended",
+"stream": "docling",
+"added": 361
+},
+{
+"id": "q245",
+"rank": 5,
+"chunk": "docling-00467",
+"old_len": 479,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q246",
+"rank": 1,
+"chunk": "docling-00163",
+"old_len": 458,
+"status": "extended",
+"stream": "docling",
+"added": 39
+},
+{
+"id": "q246",
+"rank": 2,
+"chunk": "docling-00162",
+"old_len": 419,
+"status": "extended",
+"stream": "docling",
+"added": 81
+},
+{
+"id": "q246",
+"rank": 3,
+"chunk": "docling-00164",
+"old_len": 385,
+"status": "extended",
+"stream": "docling",
+"added": 115
+},
+{
+"id": "q246",
+"rank": 4,
+"chunk": "docling-00165",
+"old_len": 446,
+"status": "extended",
+"stream": "docling",
+"added": 54
+},
+{
+"id": "q246",
+"rank": 5,
+"chunk": "docling-00054",
+"old_len": 248,
+"status": "extended",
+"stream": "docling",
+"added": 252
+},
+{
+"id": "q247",
+"rank": 1,
+"chunk": "docling-00267",
+"old_len": 249,
+"status": "extended",
+"stream": "docling",
+"added": 251
+},
+{
+"id": "q247",
+"rank": 2,
+"chunk": "docling-00506",
+"old_len": 492,
+"status": "extended",
+"stream": "docling",
+"added": 3
+},
+{
+"id": "q247",
+"rank": 3,
+"chunk": "docling-00434",
+"old_len": 411,
+"status": "extended",
+"stream": "docling",
+"added": 89
+},
+{
+"id": "q247",
+"rank": 4,
+"chunk": "docling-00273",
+"old_len": 350,
+"status": "extended",
+"stream": "docling",
+"added": 127
+},
+{
+"id": "q247",
+"rank": 5,
+"chunk": "docling-00417",
+"old_len": 463,
+"status": "extended",
+"stream": "docling",
+"added": 37
+},
+{
+"id": "q248",
+"rank": 1,
+"chunk": "docling-00740",
+"old_len": 225,
+"status": "extended",
+"stream": "docling",
+"added": 275
+},
+{
+"id": "q248",
+"rank": 2,
+"chunk": "docling-00743",
+"old_len": 448,
+"status": "extended",
+"stream": "docling",
+"added": 52
+},
+{
+"id": "q248",
+"rank": 3,
+"chunk": "docling-00741",
+"old_len": 130,
+"status": "extended",
+"stream": "docling",
+"added": 370
+},
+{
+"id": "q248",
+"rank": 4,
+"chunk": "docling-00742",
+"old_len": 491,
+"status": "extended",
+"stream": "docling",
+"added": 8
+},
+{
+"id": "q248",
+"rank": 5,
+"chunk": "docling-00744",
+"old_len": 438,
+"status": "extended",
+"stream": "docling",
+"added": 62
+},
+{
+"id": "q249",
+"rank": 1,
+"chunk": "docling-00006",
+"old_len": 478,
+"status": "extended",
+"stream": "docling",
+"added": 21
+},
+{
+"id": "q249",
+"rank": 2,
+"chunk": null,
+"old_len": 479,
+"status": "extended",
+"stream": "pymupdf",
+"added": 21
+},
+{
+"id": "q249",
+"rank": 3,
+"chunk": "docling-00007",
+"old_len": 153,
+"status": "extended",
+"stream": "docling",
+"added": 347
+},
+{
+"id": "q249",
+"rank": 4,
+"chunk": "docling-00001",
+"old_len": 69,
+"status": "extended",
+"stream": "docling",
+"added": 431
+},
+{
+"id": "q249",
+"rank": 5,
+"chunk": "docling-00008",
+"old_len": 495,
+"status": "extended",
+"stream": "docling",
+"added": 4
+},
+{
+"id": "q250",
+"rank": 1,
+"chunk": "docling-00116",
+"old_len": 281,
+"status": "extended",
+"stream": "docling",
+"added": 218
+},
+{
+"id": "q250",
+"rank": 2,
+"chunk": "docling-00206",
+"old_len": 449,
+"status": "extended",
+"stream": "docling",
+"added": 50
+},
+{
+"id": "q250",
+"rank": 3,
+"chunk": "docling-00114",
+"old_len": 460,
+"status": "extended",
+"stream": "docling",
+"added": 40
+},
+{
+"id": "q250",
+"rank": 4,
+"chunk": "docling-00113",
+"old_len": 323,
+"status": "extended",
+"stream": "docling",
+"added": 157
+},
+{
+"id": "q250",
+"rank": 5,
+"chunk": "docling-00207",
+"old_len": 282,
+"status": "extended",
+"stream": "docling",
+"added": 188
+}
+]
