@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
 REWRITE_CACHE = CACHE / "llm_rewrite"
 LLM_RERANK_CACHE = CACHE / "llm_rerank"
+DELIBERATE_CACHE = CACHE / "llm_deliberate"  # v7 숙고 재선택
 
 SONNET = "claude-sonnet-5-5"
 OPUS = "claude-opus-5-5"
@@ -94,7 +95,8 @@ _LOCK = threading.Lock()
 
 
 def _cache_dirs() -> list[Path]:
-    return [REWRITE_CACHE, LLM_RERANK_CACHE, CACHE / "llm_quote", CACHE / "llm_boundary"]  # v4 답 문장·경계 판정
+    return [REWRITE_CACHE, LLM_RERANK_CACHE, CACHE / "llm_quote", CACHE / "llm_boundary",  # v4 답 문장·경계 판정
+            DELIBERATE_CACHE]  # v7
 
 
 def cached_cost(dirs: list[Path] | None = None) -> float:
