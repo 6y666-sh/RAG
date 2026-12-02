@@ -75,6 +75,20 @@ def _annex1_titles(chunks: list) -> list[str]:
     return [t for _, t in sorted(out)]  # 청크 순서가 번호 순서와 다를 수 있어 번호로 정렬
 
 
+_ARTICLE = re.compile(r"제(\d+)조(?:의(\d+))?\([^)]{1,30}\)")
+
+
+def _main_articles(chunks: list) -> list[str]:
+    """주계약 청크 텍스트에서 조 제목("제32조(…)")을 모아 조 번호 순으로 돌려준다."""
+    found: dict[str, tuple] = {}
+    for c in chunks:
+        if (c.contract or "") != "주계약":
+            continue
+        for m in _ARTICLE.finditer(html.unescape(c.text)):
+            found.setdefault(m.group(0), (int(m.group(1)), int(m.group(2) or 0)))
+    return [t for t, _ in sorted(found.items(), key=lambda kv: kv[1])]
+
+
 def build_scope(chunks: list) -> str:
     """라우팅 프롬프트에 넣는 약관 구성 목록(섹션별 한 줄). 청크의 contract 값에서 만든다. 사람이 쓰지 않는다."""
     from pipeline import run_grid
@@ -89,6 +103,9 @@ def build_scope(chunks: list) -> str:
         lines.append(f"특약 {len(riders)}개: " + ", ".join(riders))
     if annex:
         lines.append(f"별첨 {len(annex)}개: " + ", ".join(annex))
+    arts = _main_articles(chunks)
+    if arts:
+        lines.append("주계약 조항: " + "; ".join(arts))
     titles = _annex1_titles(chunks)
     if titles:
         lines.append("별첨1 수록 법령: " + "; ".join(titles))

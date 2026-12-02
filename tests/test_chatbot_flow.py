@@ -227,3 +227,18 @@ def test_build_scope_lists_annex1_titles():
     assert line.count("3. 의료법 제3조의4(상급종합병원 지정)") == 1 and "향후" not in line and "<" not in line
     assert line.index("1. 의료법 제3조(의료기관)") < line.index("2. ") < line.index("3. ") < line.index("9. ") < line.index("10. 보험업법")
     assert "연명의료" in line and "보험기간" not in line
+
+
+def test_build_scope_lists_main_articles():
+    chunks = [
+        Chunk("m1", "제44조(예금보험기금) 내용 제32조(회사의 파산선고와 해지) 내용", 1, "주계약", "", ""),
+        Chunk("m2", "제32조(회사의 파산선고와 해지) 다시", 2, "주계약", "", ""),
+        Chunk("r", "제3조(특약 전용 조항)", 3, "크라운특약", "", ""),
+    ]
+    line = next(l for l in build_scope(chunks).splitlines() if l.startswith("주계약 조항: "))
+    assert line == "주계약 조항: 제32조(회사의 파산선고와 해지); 제44조(예금보험기금)"
+
+
+def test_route_prompt_unsure_means_search():
+    s = flow.ROUTE_SYSTEM
+    assert "확신이 없으면 out_of_scope가 아니라 검색" in s and "분명히 무관" in s
