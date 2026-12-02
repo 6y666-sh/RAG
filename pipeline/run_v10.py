@@ -145,22 +145,12 @@ def run_picks(recs: list[dict], workers: int) -> None:
 def decide(r: dict) -> None:
     text = {c.cid: c.text for c in r["_cands"]}
     by = {c.cid: c for c in r["_cands"]}
-    picks = [x["pick"] for x in r["runs"]]
-    r["picks"] = picks
-    r["new_text"] = None
-    if picks[0] is None:
-        r["decision"] = "pick_none"
-    elif av.is_rank1(text[picks[0]], r["old"][0]):
-        r["decision"] = "pick_is_rank1"
-    else:
-        a = av.agree(picks[0], picks[1], text)
-        if a is None:
-            r["decision"] = "runs_disagree"
-        else:
-            r["decision"] = "accepted"
-            r["new_text"] = text[a]
-            c = by[a]
-            r["pick"] = {"cid": a, "source": c.source, "ref": c.ref, "old_rank": c.rank}
+    r["picks"] = [x["pick"] for x in r["runs"]]
+    r["decision"], a = av.decide_picks(r["picks"], text, r["old"][0])
+    r["new_text"] = text[a] if a else None
+    if a:
+        c = by[a]
+        r["pick"] = {"cid": a, "source": c.source, "ref": c.ref, "old_rank": c.rank}
 
 
 # ---------- 5. 보고서 ----------
@@ -183,7 +173,7 @@ def write_report(items, checks, recs, ev, cost, path: Path) -> None:
          f"- Accepted changes: **{len(acc)}** "
          f"(promotions of an existing rank 2–5 passage: {sum(r['pick']['source'] == 'current' for r in acc)})",
          "- Eval-guard reverts: " + (", ".join(r["id"] for r in recs if r["decision"] == "eval_reverted") or "none"),
-         f"- LLM cost of this task (new calls): ${cost:.2f}", "",
+         f"- LLM cost of this task (all v10 calls, data/cache/llm_answerable/): ${cost:.2f}", "",
          "## Step 2 — flag counts", "", "| category | count | ids |", "|---|---|---|"]
     for k, label in (("none", "answer_in = none"), ("incomplete", "complete = false (answer found)"),
                      ("below", "answer only at rank 2–5")):
@@ -332,7 +322,7 @@ def main(argv: list[str] | None = None) -> None:
             raise SystemExit(f"unchanged question differs: {row['id']}")
     new = {r["id"]: r["contexts"] for r in new_data["results"]}
     ev = eval_check(base, new)
-    cost = retrieve_v2.spent_usd() - baseline
+    cost = retrieve_v2.cached_cost([av.ANSWERABLE_CACHE])  # v10 전용 캐시 = 이 작업의 LLM 비용 전체
     for r in recs:
         r["eval_q"] = r["id"] in golds
         r["candidates"] = [{"cid": c.cid, "source": c.source, "ref": c.ref, "rank": c.rank} for c in r["_cands"]]

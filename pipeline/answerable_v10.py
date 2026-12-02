@@ -260,6 +260,21 @@ def is_rank1(pick_text: str, rank1: str, threshold: float = DUP) -> bool:
     return pick_text == rank1 or coverage(pick_text, rank1) >= threshold
 
 
+def decide_picks(picks: list[str | None], text: dict[str, str], rank1: str) -> tuple[str, str | None]:
+    """(결정, 받아들인 id). 두 번 모두 1위가 아닌 같은 문단(또는 근접 중복)을 골라야 accepted.
+    어느 한 번이라도 아무것도 못 골랐거나 옛 1위(또는 그 내용)를 골랐으면 바꾸지 않는다."""
+    p0 = picks[0] if picks else None
+    if p0 is None:
+        return "pick_none", None
+    if is_rank1(text[p0], rank1):
+        return "pick_is_rank1", None
+    p1 = picks[1] if len(picks) > 1 else None
+    if p1 is None or is_rank1(text[p1], rank1):
+        return "runs_disagree", None
+    a = agree(p0, p1, text)
+    return ("accepted", a) if a is not None else ("runs_disagree", None)
+
+
 def build_contexts(old: list[str], new: str, k: int = 5) -> list[str]:
     """[new, 옛 1위, 옛 2~위 순서] (같은 전문 중복 없이 k개)."""
     out = [new]

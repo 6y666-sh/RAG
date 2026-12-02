@@ -12,6 +12,7 @@ from pipeline.answerable_v10 import (
     build_contexts,
     check_key,
     check_prompt,
+    decide_picks,
     dedupe,
     finalize,
     flag_categories,
@@ -152,3 +153,18 @@ def test_apply_decisions_unchanged_rows_byte_identical_and_shape():
     assert list(r) == ["id", "question", "contexts"]
     assert r["contexts"] == ["새 문단", "b1", "b2", "b3", "b4"]
     assert base["results"][1]["contexts"] == ["b1", "b2", "b3", "b4", "b5"]
+
+
+def test_decide_picks_requires_two_non_rank1_agreeing_runs():
+    rank1 = "보험금 청구서류 사망 사망진단서 공통 청구서 신분증"
+    text = {"c1": rank1,
+            "c2": "보험금 지급 절차 안내 " + rank1,  # 1위를 담은 더 큰 문단(1위 아님)
+            "c3": "해지환급금 계산 방법은 다음과 같습니다",
+            "c4": "해지환급금 계산 방법은 다음과 같습니다."}
+    assert decide_picks([None], text, rank1) == ("pick_none", None)
+    assert decide_picks(["c1"], text, rank1) == ("pick_is_rank1", None)
+    assert decide_picks(["c2", "c1"], text, rank1) == ("runs_disagree", None)  # 두 번째가 1위
+    assert decide_picks(["c3", None], text, rank1) == ("runs_disagree", None)
+    assert decide_picks(["c3", "c2"], text, rank1) == ("runs_disagree", None)
+    assert decide_picks(["c3", "c4"], text, rank1) == ("accepted", "c3")
+    assert decide_picks(["c2", "c2"], text, rank1) == ("accepted", "c2")
