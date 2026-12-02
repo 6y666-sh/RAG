@@ -28,6 +28,22 @@ def gold_in(found: list, golds: list[str]) -> bool:
     return any(is_hit(g, c.text) for g in golds for c in found)
 
 
+def was_searched(status: str, search_queries: list) -> bool:
+    """기준선 턴이 실제로 약관 검색을 했는가 (범위 밖·개요 응답이거나 검색 질의가 없으면 검색 안 함)."""
+    return bool(search_queries) and status not in ("out_of_scope", "overview")
+
+
+def classify_missed(cases: list[dict], in_found: list[bool]) -> tuple[list[str], list[str]]:
+    """(후보에는 있으나 인용 실패, 기준선에서 검색 안 함) 문항 id 목록. 검색 안 한 문항은 인용 실패로 세지 않는다."""
+    cited_fail, not_searched = [], []
+    for c, found in zip(cases, in_found):
+        if not c["searched"]:
+            not_searched.append(c["id"])
+        elif found and not c["baseline_hit"]:
+            cited_fail.append(c["id"])
+    return cited_fail, not_searched
+
+
 def _load_cases() -> list[dict]:
     from chatbot import eval_scenarios as sc
     items = {i["id"]: i for i in json.loads((ROOT / "data" / "eval_v2.json").read_text(encoding="utf-8"))["items"]}
@@ -37,7 +53,8 @@ def _load_cases() -> list[dict]:
         it, r = items[qid], rows[f"S-{qid}"]
         sq = r["search_queries"]
         cases.append({"id": qid, "question": it["question"], "golds": it["golds"],
-                      "query": sq[0] if sq else it["question"], "no_query": not sq, "baseline_hit": r["gold_hit"]})
+                      "query": sq[0] if sq else it["question"], "no_query": not sq, "baseline_hit": r["gold_hit"],
+                      "searched": was_searched(r["status"], sq)})
     return cases
 
 
@@ -84,13 +101,14 @@ def render(cases: list[dict], res: dict[int, list[dict]]) -> str:
               f"- 정답 청크가 후보에 든 문항: pool{a} {cnt(a, 'in_pool')}/{n}, pool{b} {cnt(b, 'in_pool')}/{n}",
               f"- 기준선(pool10) 인용 적중: {sum(bool(c['baseline_hit']) for c in cases)}/{n}",
               f"- 검색 시간 중앙값: pool{a} {med[a]:.2f}초, pool{b} {med[b]:.2f}초 (최대 {max(r['sec'] for r in res[a]):.2f} / {max(r['sec'] for r in res[b]):.2f}초)", ""]
-    missed = [f"q{c['id'][1:]}" for i, c in enumerate(cases) if res[a][i]["in_found"] and not c["baseline_hit"]]
+    cited_fail, not_searched = classify_missed(cases, [r["in_found"] for r in res[a]])
     better = cnt(b, "in_found") > cnt(a, "in_found")
     ok_time = med[b] <= 20  # 한 턴 중앙값 20초 기준의 검색 단계 부분만 본다. 최종 결정은 전체 턴 시간으로 한다.
     verdict = "pool 20 채택 후보" if better and ok_time else "pool 10 유지"
     lines.append(f"판정(후보): {verdict} (pool20이 결과 정답 포함 {'더 많음' if better else '더 많지 않음'}, "
                  f"검색 시간 중앙값 {med[b]:.2f}초). 후보에는 있으나 인용 실패(기준선 gold_hit=False): "
-                 f"{', '.join(missed) if missed else '없음'}")
+                 f"{', '.join(cited_fail) or '없음'}. "
+                 f"기준선에서 검색 안 함(범위 오판정): {', '.join(not_searched) or '없음'}")
     return "\n".join(lines) + "\n"
 
 

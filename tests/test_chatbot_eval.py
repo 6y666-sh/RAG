@@ -13,3 +13,17 @@ def test_gold_in_uses_official_hit_rule():
     right = _chunk("c2", GOLD)
     assert gold_in([wrong], [GOLD]) is False
     assert gold_in([wrong, right], [GOLD]) is True
+
+
+def test_classify_missed_separates_unsearched_baseline():
+    from chatbot.diagnose_search import classify_missed, was_searched
+    assert was_searched("answered", ["질의"]) is True
+    assert was_searched("out_of_scope", []) is False
+    assert was_searched("answered", []) is False
+    cases = [
+        {"id": "q1", "searched": True, "baseline_hit": True},
+        {"id": "q2", "searched": True, "baseline_hit": False},   # 후보 있음, 인용 실패
+        {"id": "q3", "searched": False, "baseline_hit": False},  # 검색 안 함
+        {"id": "q4", "searched": True, "baseline_hit": False},   # 후보에도 없음
+    ]
+    assert classify_missed(cases, [True, True, True, False]) == (["q2"], ["q3"])
