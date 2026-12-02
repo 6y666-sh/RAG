@@ -1,0 +1,34 @@
+{
+ "status_ok_31": 28,
+ "status_ok_31_total": 31,
+ "status_ok_new": 2,
+ "status_ok_new_total": 2,
+ "needs_info_ok": 2,
+ "scope_ok": 1,
+ "gold_hit": 6,
+ "gold_total": 10,
+ "turn_median": 21.4,
+ "turn_max": 42.7,
+ "cost": 0.093,
+ "over_ask": [
+  [
+   "S-q072",
+   1
+  ],
+  [
+   "S-q087",
+   1
+  ]
+ ],
+ "n_runs": 3,
+ "step_seconds": {
+  "03-04 route": 4.7,
+  "05-07 answer": 10.5,
+  "02 rewrite": 4.4,
+  "search": 5.5,
+  "turn": 21.4
+ },
+ "tag": "up10",
+ "pool": 10,
+ "repeat": 3
+}

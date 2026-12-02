@@ -1,0 +1,25 @@
+{
+ "status_ok_31": 30,
+ "status_ok_31_total": 31,
+ "status_ok_new": 2,
+ "status_ok_new_total": 2,
+ "needs_info_ok": 2,
+ "scope_ok": 2,
+ "gold_hit": 8,
+ "gold_total": 10,
+ "turn_median": 22.3,
+ "turn_max": 38.6,
+ "cost": 0.0978,
+ "over_ask": [],
+ "n_runs": 3,
+ "step_seconds": {
+  "03-04 route": 4.9,
+  "05-07 answer": 11.5,
+  "02 rewrite": 4.5,
+  "search": 5.7,
+  "turn": 22.3
+ },
+ "tag": "up10b",
+ "pool": 10,
+ "repeat": 3
+}

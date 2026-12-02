@@ -103,3 +103,12 @@ def test_llm_retries_once_when_structured_output_missing(monkeypatch):
 
     monkeypatch.setattr(llm_mod, "_run_claude", fake)
     assert llm_mod.Llm().call("s", "s", "u", {}) == {"a": 2} and len(calls) == 2
+
+
+def test_answer_thinking_default_zero_and_env_override(monkeypatch):
+    from chatbot import llm as llm_mod
+    monkeypatch.delenv("CHATBOT_ANSWER_THINKING", raising=False)
+    assert llm_mod.Llm().answer_thinking == 0
+    monkeypatch.setenv("CHATBOT_ANSWER_THINKING", "2000")
+    assert llm_mod.Llm().answer_thinking == 2000
+    assert llm_mod.Llm(answer_thinking=5).answer_thinking == 5

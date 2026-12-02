@@ -1,0 +1,25 @@
+{
+ "status_ok_31": 31,
+ "status_ok_31_total": 31,
+ "status_ok_new": 2,
+ "status_ok_new_total": 2,
+ "needs_info_ok": 2,
+ "scope_ok": 2,
+ "gold_hit": 8,
+ "gold_total": 10,
+ "turn_median": 21.5,
+ "turn_max": 35.7,
+ "cost": 0.1065,
+ "over_ask": [],
+ "n_runs": 3,
+ "step_seconds": {
+  "03-04 route": 4.8,
+  "05-07 answer": 11.6,
+  "02 rewrite": 4.4,
+  "search": 5.5,
+  "turn": 21.5
+ },
+ "tag": "fin10",
+ "pool": 10,
+ "repeat": 3
+}

@@ -44,8 +44,8 @@ class Llm:
     def __init__(self, model: str | None = None, answer_thinking: int | None = None):
         self.model = model or os.environ.get("CHATBOT_MODEL") or DEFAULT_MODEL
         self.effort = os.environ.get("CHATBOT_EFFORT", "low")  # 추론 토큰을 줄여 응답을 빠르게
-        if answer_thinking is None and os.environ.get("CHATBOT_ANSWER_THINKING"):
-            answer_thinking = int(os.environ["CHATBOT_ANSWER_THINKING"])
+        if answer_thinking is None:  # 인자 > 환경변수 > 기본 0(측정 fin10에서 채택)
+            answer_thinking = int(os.environ.get("CHATBOT_ANSWER_THINKING") or 0)
         self.answer_thinking = answer_thinking  # 답변 단계만 추론 토큰 상한(MAX_THINKING_TOKENS)을 건다
         self.ledger: list[dict] = []
 

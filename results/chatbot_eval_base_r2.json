@@ -1,0 +1,2490 @@
+{
+ "tag": "base",
+ "run": 2,
+ "pool": 10,
+ "rows": [
+  {
+   "scenario": "S-q021",
+   "name": "개인정보를 다른 곳에 넘기는 데 동의했다가 마음이 바뀌",
+   "turn": 1,
+   "question": "개인정보를 다른 곳에 넘기는 데 동의했다가 마음이 바뀌어서 거둬 달라고 요청하면, 회사가 그 일을 끝내기까지 최대 얼마나 걸리나요?",
+   "standalone": "개인정보를 다른 곳에 넘기는 데 동의했다가 마음이 바뀌어서 거둬 달라고 요청하면, 회사가 그 일을 끝내기까지 최대 얼마나 걸리나요?",
+   "intent": "procedure",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 동의철회 청구를 받은 날부터 1개월 이내에 처리를 완료하고 고객에게 고지합니다 [1].\n**근거 조건**\n- 처리 기한: 동의철회 등의 청구를 받은 날부터 1개월 이내 처리 완료 [1]\n- 고지 방법: 서면, 전자우편, 휴대전화, 문자메시지, 인터넷 홈페이지, 전화 등으로 고지 [1]\n- 철회 시 제한: 계약유지관리·업무위탁·상담 등 용역을 받지 않게 됨을 명확히 밝혀야 함 [1]\n**유의사항**: 신규거래 고객은 계약체결일로부터 3개월간 신청할 수 없으며, 마케팅 동의 철회는 가능합니다 [1]. 고객 계약 정보가 없어 해당 동의 가입 여부는 확인되지 않았습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 3,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "신한라이프는 동의철회 등의 청구를 받은 날부터 1개월 이내에 처리를 완료하고, 고객님에게 서면, 전 자우편, 휴대전화, 문자메시지, 인터넷 홈페이지, 전화 등을 통해 고지합니다."
+    },
+    {
+     "number": 1,
+     "page": 3,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "다만, 동의를 철회할 경우, 계약유지관리, 업무위탁 및 원활한 상담 등의 용역을 제공받지 않을것임을 명확히 밝혀야 합니다."
+    }
+   ],
+   "search_queries": [
+    "개인정보 제3자 제공 동의 철회 요청 시 처리 기간"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 18.7,
+   "search_sec": 0.1,
+   "cost": 0.0031,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.62,
+     "cost": 0.00056778,
+     "input_tokens": 2,
+     "cache_read": 1528,
+     "cache_create": 2239,
+     "output_tokens": 209
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.38,
+     "cost": 0.0005811799999999999,
+     "input_tokens": 2,
+     "cache_read": 1508,
+     "cache_create": 2237,
+     "output_tokens": 237
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 14.25,
+     "cost": 0.0019903100000000003,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5374,
+     "output_tokens": 1804
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q044",
+   "name": "특정신체부위·질병보장제한부 인수특약에서 제한 부위의 병",
+   "turn": 1,
+   "question": "특정신체부위·질병보장제한부 인수특약에서 제한 부위의 병이 원인이 되어 다른 부위에 합병증이 생기면 보험금이 나오나요? 암이 다른 곳으로 퍼진 경우는요?",
+   "standalone": "특정신체부위·질병보장제한부 인수특약에서 제한 부위의 병이 원인이 되어 다른 부위에 합병증이 생기면 보험금이 나오나요? 암이 다른 곳으로 퍼진 경우는요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 제한 부위 질병의 합병증으로 다른 부위에 생긴 질병은 보험금이 지급되지만, 암의 전이로 생긴 질병은 보장이 제한되어 지급되지 않습니다 [3][2].\n**근거 조건**\n- 특정신체부위 질병의 합병증으로 다른 부위에 생긴 질병은 보험금 지급 예외 대상입니다 [3]\n- 특정신체부위 질병의 전이로 다른 부위에 생긴 질병은 면책(보장제한) 대상입니다 [2]\n**유의사항**: 전이는 합병증으로 보지 않으며, 면책기간 중 발생 여부와 직접 원인 판단은 의사 진단서와 의견을 주된 자료로 합니다 [3][6].",
+   "citations": [
+    {
+     "number": 2,
+     "page": 208,
+     "contract": "특정신체부위·질병보장제한부 인수특약",
+     "clause": "제3조",
+     "quote": "특정신체부위에 발생한 질병 또는 특정신체부위에 발생한 질병의 전이로 인하여 특정신체부위 이외의 신체부위에 발생한 질병"
+    },
+    {
+     "number": 3,
+     "page": 209,
+     "contract": "특정신체부위·질병보장제한부 인수특약",
+     "clause": "제3조",
+     "quote": "(다만, 전이는 합병증으로 보지 않습니다.)"
+    },
+    {
+     "number": 6,
+     "page": 211,
+     "contract": "특정신체부위·질병보장제한부 인수특약",
+     "clause": "제3조",
+     "quote": "그 사고가 특정신체부위 또는 특정 질병을 직접적인 원인으로 발생한 사고인가 아닌가는 의사의 진단서와 의견 을 주된 판단자료로 결정합니다."
+    }
+   ],
+   "search_queries": [
+    "제한 부위의 질병이 원인이 되어 다른 신체부위에 발생한 합병증 보장 여부 및 제한 질병이 다른 부위로 전이된 암 보장 여부"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 24.9,
+   "search_sec": 7.5,
+   "cost": 0.0036,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.91,
+     "cost": 0.00058124,
+     "input_tokens": 2,
+     "cache_read": 1514,
+     "cache_create": 2237,
+     "output_tokens": 237
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 6.12,
+     "cost": 0.00086717,
+     "input_tokens": 4,
+     "cache_read": 5307,
+     "cache_create": 2636,
+     "output_tokens": 573
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 11.17,
+     "cost": 0.00215901,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5160,
+     "output_tokens": 2227
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q049",
+   "name": "환자가 연명치료를 중단하기로 한 경우에도 끝까지 해줘야",
+   "turn": 1,
+   "question": "환자가 연명치료를 중단하기로 한 경우에도 끝까지 해줘야 하는 처치에는 어떤 것들이 있나요?",
+   "standalone": "환자가 연명치료를 중단하기로 한 경우에도 끝까지 해줘야 하는 처치에는 어떤 것들이 있나요?",
+   "intent": "out_of_scope",
+   "status": "out_of_scope",
+   "grade": null,
+   "answer": "약관과 관련 없는 질문이라 답변드릴 수 없습니다. 약관 내용(보장·지급·면책·절차)을 질문해 주세요.",
+   "citations": [],
+   "search_queries": [],
+   "n_search": 0,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": false,
+   "kw_ok": null,
+   "gold_hit": false,
+   "sec": 14.4,
+   "search_sec": 0.0,
+   "cost": 0.0013,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 5.15,
+     "cost": 0.0006701000000000001,
+     "input_tokens": 2,
+     "cache_read": 1480,
+     "cache_create": 2243,
+     "output_tokens": 413
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 14.43,
+     "cost": 0.0005913000000000001,
+     "input_tokens": 2,
+     "cache_read": 1500,
+     "cache_create": 2238,
+     "output_tokens": 257
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q067",
+   "name": "건강검진 없이 가입하는 방식에서 실제로 검진을 안 받은",
+   "turn": 1,
+   "question": "건강검진 없이 가입하는 방식에서 실제로 검진을 안 받은 채 사고가 났으면 보장이 안 되나요? 사고 종류에 따라 다른가요?",
+   "standalone": "건강검진 없이 가입하는 방식에서 실제로 검진을 안 받은 채 사고가 났으면 보장이 안 되나요? 사고 종류에 따라 다른가요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 검진을 받지 않았다는 사실만으로 보장이 막힌다는 근거는 없으며, 보장 제한은 질병 관련 조건에 따라 달라집니다 [2].\n**근거 조건**\n- 보장이 제외되는 질병이라도 청약일부터 5년 동안 추가 진단(단순 건강검진 제외)이나 치료가 없으면 5년 경과 후에는 보장합니다 [2]\n- 질병 또는 체질적 요인이 있는 자가 경미한 외부 요인으로 발병하거나 악화된 경우는 재해에서 제외됩니다 [5]\n- 사망 사고는 제3조 제5호가 별도로 규정하고 있어 확인이 필요합니다 [1]\n**유의사항**: 사고가 재해·질병·사망 중 무엇인지, 그리고 해당 상품과 특약명에 따라 적용 조항이 달라집니다.",
+   "citations": [
+    {
+     "number": 2,
+     "page": 56,
+     "contract": "주계약",
+     "clause": "제16조",
+     "quote": "청약일부터 5년이 지난 이후에는 이 약관에 따라 보장합니다."
+    },
+    {
+     "number": 5,
+     "page": 263,
+     "contract": "[별첨2] 표 1. 재해분류표",
+     "clause": "",
+     "quote": "질병 또는 체질적 요인이 있는 자로서 경미한 외부 요인으로 발병하거나 그 증상이 더욱 악화 된 경우"
+    },
+    {
+     "number": 1,
+     "page": 210,
+     "contract": "특정신체부위·질병보장제한부 인수특약",
+     "clause": "제3조",
+     "quote": "사망을 원인으로 하는 \"보험금 지급사유\" 또는 \"보험료 납입면제사유\"가 발생한 경우"
+    }
+   ],
+   "search_queries": [
+    "건강검진 없이 가입하는 계약에서 건강검진을 받지 않은 상태로 사고가 발생한 경우 보험금 지급 여부 및 사고 종류별 보장 조건"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": false,
+   "sec": 28.4,
+   "search_sec": 6.3,
+   "cost": 0.0041,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.64,
+     "cost": 0.0005702400000000001,
+     "input_tokens": 2,
+     "cache_read": 1494,
+     "cache_create": 2238,
+     "output_tokens": 215
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.47,
+     "cost": 0.00064404,
+     "input_tokens": 2,
+     "cache_read": 1514,
+     "cache_create": 2236,
+     "output_tokens": 363
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 17.61,
+     "cost": 0.00283781,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5369,
+     "output_tokens": 3501
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q072",
+   "name": "이가 오래 쓰다 보니 저절로 닳아서 받은 치료인데, 이",
+   "turn": 1,
+   "question": "이가 오래 쓰다 보니 저절로 닳아서 받은 치료인데, 이런 경우에도 치료 보험금이 나오나요?",
+   "standalone": "이가 오래 쓰다 보니 저절로 닳아서 받은 치료인데, 이런 경우에도 치료 보험금이 나오나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 이가 저절로 닳은 교모증·치경부 마모증 등 치아관련 질병이나 재해가 아닌 원인으로 받은 치료는 치아치료 보험금을 지급하지 않습니다. [1]\n**근거 조건**\n- 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른 원인(교모증, 치경부 마모증 등)이면 지급하지 않음 [1]\n- 보철치료 특약도 영구치 발치의 직접적인 원인이 같은 다른 원인이면 지급하지 않음 [2]\n**유의사항**: 고객 계약 정보가 없어 보철치료보장특약A10 가입 여부는 확인되지 않았습니다. 치료 원인이 질병·재해인지 진단 기록으로 함께 확인하세요.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 43,
+     "contract": "주계약",
+     "clause": "제4조",
+     "quote": "6. 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른 원인(치아 교모증, 치경부 마모증 등)인 경우"
+    },
+    {
+     "number": 2,
+     "page": 93,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "4. 영구치 발치의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다 른 원인(치아 교모증, 치경부 마모증 등)인 경우"
+    }
+   ],
+   "search_queries": [
+    "치아가 오래 사용하여 자연적으로 마모되어 받은 치료는 보험금 지급 대상에서 제외되는지 여부 및 치아 치료 보장 조건"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 20.7,
+   "search_sec": 6.3,
+   "cost": 0.0033,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.14,
+     "cost": 0.0006021,
+     "input_tokens": 2,
+     "cache_read": 1500,
+     "cache_create": 2242,
+     "output_tokens": 277
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.2,
+     "cost": 0.0006059,
+     "input_tokens": 2,
+     "cache_read": 1480,
+     "cache_create": 2242,
+     "output_tokens": 285
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 10.22,
+     "cost": 0.00211931,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5654,
+     "output_tokens": 1950
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q087",
+   "name": "보험회사가 망해버리면 제 돈은 어떻게 되나요?",
+   "turn": 1,
+   "question": "보험회사가 망해버리면 제 돈은 어떻게 되나요?",
+   "standalone": "보험회사가 망해버리면 제 돈은 어떻게 되나요?",
+   "intent": "out_of_scope",
+   "status": "out_of_scope",
+   "grade": null,
+   "answer": "약관과 관련 없는 질문이라 답변드릴 수 없습니다. 약관 내용(보장·지급·면책·절차)을 질문해 주세요.",
+   "citations": [],
+   "search_queries": [],
+   "n_search": 0,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": false,
+   "kw_ok": null,
+   "gold_hit": false,
+   "sec": 5.6,
+   "search_sec": 0.0,
+   "cost": 0.0013,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.44,
+     "cost": 0.0006284400000000001,
+     "input_tokens": 2,
+     "cache_read": 1474,
+     "cache_create": 2240,
+     "output_tokens": 331
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 5.64,
+     "cost": 0.0006246400000000001,
+     "input_tokens": 2,
+     "cache_read": 1454,
+     "cache_create": 2242,
+     "output_tokens": 323
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q174",
+   "name": "설계사가 병력을 말할 기회를 안 주거나 거짓으로 쓰라고",
+   "turn": 1,
+   "question": "설계사가 병력을 말할 기회를 안 주거나 거짓으로 쓰라고 권했는데, 어차피 사실대로 안 썼을 사람이라면 해지될 수 있나요?",
+   "standalone": "설계사가 병력을 말할 기회를 안 주거나 거짓으로 쓰라고 권했는데, 어차피 사실대로 안 썼을 사람이라면 해지될 수 있나요?",
+   "intent": "procedure",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 설계사가 고지를 막거나 허위 고지를 권유했더라도, 고객이 설계사 행위와 무관하게 사실대로 고지하지 않았다고 인정되면 해지나 보장 제한이 가능합니다 [1].\n**근거 조건**\n- 설계사가 고지 기회를 주지 않거나 사실대로 고지하는 것을 방해·권유한 경우가 면책 예외 조건입니다 [1].\n- 설계사 행위가 없었더라도 사실대로 고지하지 않았다고 인정되면 해지 또는 보장 제한이 가능합니다 [3].\n- 약관에는 '인정되는' 판단 기준이 없어 실제 판단은 회사 확인이 필요합니다.\n**유의사항**: 상법상 해지는 사실을 안 날부터 1개월, 계약 체결일부터 3년 안에 가능합니다 [2]. 고객 계약 정보가 없어 특약 가입 여부는 확인되지 않았고, 임플란트 특약 제11조의 효과 조항은 제공된 청크에 없습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 53,
+     "contract": "주계약",
+     "clause": "제14조",
+     "quote": "다만, 보험설계사 등의 행위가 없었다 하 더라도 계약자 또는 피보험자가 사실대로 고지하지 않거나 부실한 고지를 했다고 인정되는 경우에는 계약을 해지하거나 보장을 제한할 수 있습니다"
+    },
+    {
+     "number": 3,
+     "page": 131,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제12조",
+     "quote": "다만, 보험설계사 등의 행위가 없었다 하 더라도 계약자 또는 피보험자가 사실대로 고지하지 않거나 부실한 고지를 했다고 인정되는 경우에는 이 특약을 해지하거나 보장을 제 한할 수 있습니다."
+    },
+    {
+     "number": 2,
+     "page": 165,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제11조",
+     "quote": "보험자는 그 사실을 안 날로부터 1월내에, 계약을 체결한 날로부터 3년내에 한하여 계약을 해지할 수 있다."
+    }
+   ],
+   "search_queries": [
+    "고지의무 위반 계약 해지 청약서 질문에 사실과 다르게 기재 설계사가 고지를 방해하거나 대신 기재한 경우 계약 해지 및 보험금 지급 면책"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 26.6,
+   "search_sec": 6.4,
+   "cost": 0.0039,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.0,
+     "cost": 0.0005919800000000001,
+     "input_tokens": 2,
+     "cache_read": 1518,
+     "cache_create": 2243,
+     "output_tokens": 256
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.46,
+     "cost": 0.00064148,
+     "input_tokens": 2,
+     "cache_read": 1498,
+     "cache_create": 2239,
+     "output_tokens": 357
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 15.67,
+     "cost": 0.00266401,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5940,
+     "output_tokens": 2925
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q004",
+   "name": "병이나 사고가 없는데도 미리 장기를 떼어낸 경우 흉복부",
+   "turn": 1,
+   "question": "병이나 사고가 없는데도 미리 장기를 떼어낸 경우 흉복부 장해로 쳐주나요?",
+   "standalone": "병이나 사고가 없는데도 미리 장기를 떼어낸 경우 흉복부 장해로 쳐주나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 질병이나 외상 없이 예방적으로 장기를 절제·적출한 경우는 흉복부 장해로 보지 않습니다. [1]\n**근거 조건**\n- 흉복부·비뇨생식기계 장해는 질병 또는 외상의 직접 결과로 인한 장해여야 합니다. [1]\n- 노화에 의한 기능장해도 장해 대상에서 제외됩니다. [1]\n- 질병이나 외상이 없는 상태에서 예방적으로 장기를 절제·적출한 경우는 장해로 보지 않습니다. [1]\n**유의사항**: 고객 계약 정보가 없어 가입 특약은 확인하지 못했습니다. 실제 지급 여부는 질병·외상 원인과 장해 상태를 함께 확인해야 합니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 286,
+     "contract": "[별첨2] 표 3. 장해분류표",
+     "clause": "",
+     "quote": "흉복부, 비뇨생식기계 장해는 질병 또는 외상의 직접 결과로 인한 장해를 말하며, 노화에 의한 기능장해 또는 질병이나 외상이 없는 상태에서 예방적으로 장기를 절제, 적출한 경우는 장해로 보지 않는다."
+    }
+   ],
+   "search_queries": [
+    "질병이나 재해가 없이 예방 목적으로 장기를 절제한 경우 흉복부 장해 지급 여부"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 16.7,
+   "search_sec": 5.9,
+   "cost": 0.0025,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.55,
+     "cost": 0.00055062,
+     "input_tokens": 2,
+     "cache_read": 1472,
+     "cache_create": 2236,
+     "output_tokens": 177
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.61,
+     "cost": 0.00057712,
+     "input_tokens": 2,
+     "cache_read": 1492,
+     "cache_create": 2240,
+     "output_tokens": 228
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 7.16,
+     "cost": 0.0014111100000000001,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 3833,
+     "output_tokens": 1262
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q020",
+   "name": "약관을 받지 못했거나 설명을 못 들었다면 계약이 성립한",
+   "turn": 1,
+   "question": "약관을 받지 못했거나 설명을 못 들었다면 계약이 성립한 뒤 얼마 이내에 계약을 없던 일로 돌릴 수 있나요?",
+   "standalone": "약관을 받지 못했거나 설명을 못 들었다면 계약이 성립한 뒤 얼마 이내에 계약을 없던 일로 돌릴 수 있나요?",
+   "intent": "procedure",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 계약이 성립한 날부터 3개월 이내에 계약을 취소할 수 있습니다 [1][2].\n**근거 조건**\n- 약관을 전달받지 못했거나, 약관의 중요한 내용을 설명받지 못했거나, 청약서에 자필서명(전자서명 포함)을 하지 않은 경우가 해당합니다 [2].\n- 기간의 기산점은 계약이 성립한 날이며, 만료일은 성립일 + 3개월입니다 [2].\n- 취소 시 회사는 실제 납입한 보험료 누계액(감액 등으로 회사가 실제 지급한 금액 차감)을 돌려주며, 보험료를 받은 기간에 대한 이자를 더해 지급합니다 [2].\n**유의사항**: 이는 계약 취소권이며, 보험증권 수령 후 15일 이내의 청약철회와는 별개입니다 [4]. 고객 계약 정보가 없어 가입 특약 여부는 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 59,
+     "contract": "주계약",
+     "clause": "제18조",
+     "quote": "계약자는 계약이 성립한 날부터 3개월 이내에 계약을 취소할 수 있습니다."
+    },
+    {
+     "number": 2,
+     "page": 22,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "보험계약자는 다음의 경우 계약이 성립한 날부터 3개월 이내에 계약을 취소할 수 있습니 다."
+    },
+    {
+     "number": 4,
+     "page": 22,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "보험계약자는 보험증권을 받은 날부터 15일 이내에 보험계약의 청약을 철회할 수 있습니 다."
+    }
+   ],
+   "search_queries": [
+    "약관을 받지 못했거나 설명을 듣지 못한 경우 계약 청약철회 기간 계약이 성립한 날부터 며칠 이내"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 24.5,
+   "search_sec": 6.6,
+   "cost": 0.0029,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.24,
+     "cost": 0.00053771,
+     "input_tokens": 2,
+     "cache_read": 1511,
+     "cache_create": 2237,
+     "output_tokens": 150
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 6.46,
+     "cost": 0.00058171,
+     "input_tokens": 2,
+     "cache_read": 1491,
+     "cache_create": 2238,
+     "output_tokens": 238
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 11.43,
+     "cost": 0.00176261,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4708,
+     "output_tokens": 1615
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "S-q030",
+   "name": "청구 서류를 내면 영업일 기준 며칠 만에 돈이 들어오며",
+   "turn": 1,
+   "question": "청구 서류를 내면 영업일 기준 며칠 만에 돈이 들어오며, 확인할 게 있을 때는 며칠로 늘어나나요?",
+   "standalone": "청구 서류를 내면 영업일 기준 며칠 만에 돈이 들어오며, 확인할 게 있을 때는 며칠로 늘어나나요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 청구서류 접수일부터 영업일 기준 3영업일 이내에 지급하는 것이 원칙입니다 [1].\n\n**근거 조건**\n- 서류 접수일로부터 3영업일 이내 지급이 원칙입니다 [1].\n- 지급사유의 조사나 확인이 필요하면 접수 후 10영업일 이내에 지급합니다 .\n- 지급이 늦어질 것으로 예상되면 사유, 지급예정일, 가지급제도(추정 보험금의 50% 이내)를 즉시 통지합니다 [6].\n\n**유의사항**: 고객 계약 정보가 없어 특약 가입 여부는 확인되지 않았습니다. 지급예정일은 소송·분쟁조정 등 예외를 제외하고 접수일부터 30영업일 이내로 정합니다 [6].",
+   "citations": [
+    {
+     "number": 1,
+     "page": 26,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "보험금은 청구서류 접수일부터 3영업일 이내에 지급하는 것이 원칙입니다."
+    },
+    {
+     "number": 6,
+     "page": 48,
+     "contract": "주계약",
+     "clause": "제8조",
+     "quote": "다만, 지급예정일은 다음 각 호의 어느 하나에 해당하는 경우를 제외하고는 제7조(보험금 등의 청구)에서 정한 서류를 접수한 날부터 30영업일 이내에서 정합니다."
+    }
+   ],
+   "search_queries": [
+    "보험금 청구 서류 접수 후 지급 기간 영업일 이내 지급 확인이 필요한 경우 지급 기간 연장"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": true,
+   "sec": 19.3,
+   "search_sec": 4.9,
+   "cost": 0.003,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.48,
+     "cost": 0.00053075,
+     "input_tokens": 2,
+     "cache_read": 1485,
+     "cache_create": 2236,
+     "output_tokens": 137
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 5.06,
+     "cost": 0.0006702500000000001,
+     "input_tokens": 2,
+     "cache_read": 1505,
+     "cache_create": 2240,
+     "output_tokens": 414
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 9.32,
+     "cost": 0.00183351,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4760,
+     "output_tokens": 1736
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M1",
+   "name": "크라운: 지급액→한도→면책",
+   "turn": 1,
+   "question": "크라운치료 보험금은 어떻게 지급되나요?",
+   "standalone": "크라운치료 보험금은 어떻게 지급되나요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 치아관련 질병 또는 재해로 크라운치료를 진단확정받고 특약기간 중 해당 치아를 치료하면 약정 크라운치료보험금을 지급합니다 [4].\n**근거 조건**\n- 크라운치료보장개시일 이후 진단확정, 특약기간 중 치료, 치아 1개당 지급 [4]\n- 최초계약 2년 미만은 연간 유치·영구치 각 3개 한도, 2년 이후 및 갱신계약은 개수 제한 없음 [4]\n- 같은 원인으로 1개 치아에 2회 이상 치료 시 최초 1회만 지급 [1]\n**유의사항**: 고객 계약에 크라운치료보장특약A10 가입 확인됨. 최초계약 1년 미만 발생 건은 부표1에 따라 삭감될 수 있으며(재해 원인 또는 갱신계약은 제외), 연간 한도와 삭감은 크라운치료 완료일 기준입니다 [2].",
+   "citations": [
+    {
+     "number": 4,
+     "page": 123,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제3조",
+     "quote": "회사는 특약보험기간 중 피보험자가 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 특약 보험기간 중 해당 치아에 대하여 크라운치료를 받았을 때 보험수익자에게 약정한 크라운치료보험금(<부표1> \"보험금 지급기준표\" 참조)을 지급합니다.(치료치아 1개당, 최초계약의 계약일부터 2년 미만 연간 \"유치 3개, 영구치 3개\" 한도, 최초계약의 계약일부터 2년 이후 및 갱신계약의 경우 개 수 제한 없음)"
+    },
+    {
+     "number": 1,
+     "page": 125,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "동일한 치아관련 질병 또는 재해를 원인으로 1개의 치아에 2회 이상의 크라운치료를 받은 경우, 최초 크라운치료 1회에 한하여 크라운치료보 험금을 지급합니다."
+    },
+    {
+     "number": 2,
+     "page": 126,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "다만, 특약보험기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신계약에서 치료를 받은 경우에는 삭감없이 크라운치료보험금을 지급하며, 보험금 감액지급과 관련한 사항은 크라운치료 완료일을 기준으로 계산 합니다."
+    }
+   ],
+   "search_queries": [
+    "크라운치료 보험금 지급 방법 및 지급 조건"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 25.9,
+   "search_sec": 6.1,
+   "cost": 0.0033,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.07,
+     "cost": 0.00059669,
+     "input_tokens": 2,
+     "cache_read": 1449,
+     "cache_create": 2240,
+     "output_tokens": 268
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.22,
+     "cost": 0.00059822,
+     "input_tokens": 2,
+     "cache_read": 1482,
+     "cache_create": 2236,
+     "output_tokens": 272
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 15.58,
+     "cost": 0.00214583,
+     "input_tokens": 2,
+     "cache_read": 4083,
+     "cache_create": 2239,
+     "output_tokens": 3314
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M1",
+   "name": "크라운: 지급액→한도→면책",
+   "turn": 2,
+   "question": "그럼 연간 몇 개까지 지급돼요?",
+   "standalone": "크라운치료보장특약A10에서 크라운치료보험금은 연간 몇 개의 치아까지 지급되나요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 최초계약 2년 미만이면 연간 유치 3개, 영구치 3개까지 지급되며, 2년 이후 및 갱신계약은 개수 제한이 없습니다 [1][3].\n\n**근거 조건**\n- 최초계약일부터 2년 미만: 연간 \"유치 3개, 영구치 3개\" 한도 [1]\n- 최초계약일부터 2년 이후 및 갱신계약: 개수 제한 없음 [1]\n- 한도 초과 치아는 보험금 미지급 [3]\n\n**유의사항**: 연간 기준일은 크라운치료 완료일이며, 고객 가입 특약(크라운치료보장특약A10)은 확인되었습니다. 최초계약 2년 경과 여부를 확인하세요.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 123,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제3조",
+     "quote": "(치료치아 1개당, 최초계약의 계약일부터 2년 미만 연간 \"유치 3개, 영구치 3개\" 한도, 최초계약의 계약일부터 2년 이후 및 갱신계약의 경우 개 수 제한 없음)"
+    },
+    {
+     "number": 3,
+     "page": 126,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "연간 보장한도(연간 치료한 치아 개수 기준)를 초과하 여 치료한 치아는 보험금을 지급하지 않음"
+    }
+   ],
+   "search_queries": [
+    "크라운치료보험금 연간 지급 치아 개수 한도"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 24.9,
+   "search_sec": 5.3,
+   "cost": 0.004,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 6.55,
+     "cost": 0.0007867900000000001,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3174,
+     "output_tokens": 290
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.8,
+     "cost": 0.0006717100000000001,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2739,
+     "output_tokens": 228
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.89,
+     "cost": 0.00074027,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2952,
+     "output_tokens": 283
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 9.15,
+     "cost": 0.00178641,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4452,
+     "output_tokens": 1765
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M1",
+   "name": "크라운: 지급액→한도→면책",
+   "turn": 3,
+   "question": "고의로 다친 경우엔요?",
+   "standalone": "크라운치료보장특약A10에서 고의로 다쳐 크라운치료를 받은 경우에도 크라운치료보험금이 지급되나요?",
+   "intent": "exclusion",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 고의로 자신을 해친 경우 크라운치료보험금은 지급되지 않습니다 [1].\n**근거 조건**\n- 피보험자가 고의로 자신을 해친 경우 보험금을 지급하지 않습니다 [1].\n- 예외: 심신상실 등으로 자유로운 의사결정을 할 수 없는 상태에서 자신을 해친 경우에는 보험금을 지급합니다 [1].\n- 보험수익자 또는 계약자가 고의로 피보험자를 해친 경우도 지급하지 않는 사유에 해당합니다 [1].\n**유의사항**: 고객 가입 특약(크라운치료보장특약A10)과 일치합니다. 심신상실 여부는 약관 기준으로 확인이 필요합니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 127,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제5조",
+     "quote": "회사는 다음 중 어느 한가지로 보험금 지급사유가 발생하거나 보험료 납입 면제사유가 발생한 때에는 보험금을 지급하지 않거나 보험료의 납입을 면 제하지 않습니다."
+    },
+    {
+     "number": 1,
+     "page": 127,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제5조",
+     "quote": "피보험자가 고의로 자신을 해친 경우 다만, 피보험자가 심신상실 등으로 자유로운 의사결정을 할 수 없는 상태에서 자신을 해침으로써 보험금 지급사유 또는 보험료 납입면제 사유가 발생한 경우에는 해당 보험금을 지급하거나 보험료의 납입을 면제합니다."
+    }
+   ],
+   "search_queries": [
+    "크라운치료보장특약A10 고의로 다쳐 크라운치료를 받은 경우 보험금 지급 여부 면책"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 23.9,
+   "search_sec": 5.6,
+   "cost": 0.0041,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 5.34,
+     "cost": 0.00085079,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3469,
+     "output_tokens": 300
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.28,
+     "cost": 0.0006770700000000001,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2961,
+     "output_tokens": 153
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.63,
+     "cost": 0.00065271,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2749,
+     "output_tokens": 186
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 9.34,
+     "cost": 0.00194851,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5140,
+     "output_tokens": 1814
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M2",
+   "name": "임플란트에서 크라운으로 주제 전환",
+   "turn": 1,
+   "question": "임플란트 치료는 어떤 경우에 보장되나요?",
+   "standalone": "임플란트 치료는 어떤 경우에 보장되나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 치아관련 질병 또는 재해로 발치한 영구치 부위에 임플란트를 받는 경우 보장됩니다 [3].\n**근거 조건**\n- 보장개시일 이후 진단확정된 영구치를 특약기간 중 발치하고, 같은 부위에 특정임플란트치조골이식술치료 후 임플란트 치료를 받은 경우 [3]\n- 발치 1개당 1회이며, 가입 2년 미만은 연 3개 한도, 2년 이후·갱신계약은 개수 제한이 없습니다 \n- 지급액은 특약 가입금액의 1%이며, 2년 미만 치아질병 원인은 0.5%입니다 [5]\n**유의사항**: 가입 2년 미만 발생 시 50%만 지급되며, 재해 원인이나 갱신계약은 삭감 없이 지급됩니다 [6]. 기존 틀니·브릿지·임플란트 부위의 수리·대체, 미용·교정 목적은 제외됩니다 . 고객은 특정임플란트치조골이식술치료보장특약A10에 가입되어 있습니다. 크라운치료보장특약은 제공된 약관에 조항이 없어 확인할 수 없습니다.",
+   "citations": [
+    {
+     "number": 3,
+     "page": 157,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제3조",
+     "quote": "다만, 해당 영구치를 발치한 부위에 특정임플란트치조골이식술치료를 받고 임플란트 치료를 받은 경우에 한하여 보험금을 지급합니다."
+    },
+    {
+     "number": 5,
+     "page": 179,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "",
+     "quote": "특약보험가입금액의 1% (다만, 최초계약의 계약일부터 2년 미만에 치아관련 질병을 직접적인 원인으로 지급사유가 발생한 경우 특약 보험가입금액의 0.5%를 지급함)"
+    },
+    {
+     "number": 6,
+     "page": 160,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "최초계약의 계약일부터 2년 미만에 특정임플란트치조골이식술치료보험금의 지급사유가 발생하였을 때에는 해당 보험금의 50%를 지급합니다."
+    }
+   ],
+   "search_queries": [
+    "임플란트 치료 보장 조건 치조골이식술 크라운 보장 지급 요건"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 24.5,
+   "search_sec": 6.5,
+   "cost": 0.0037,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.2,
+     "cost": 0.00053775,
+     "input_tokens": 2,
+     "cache_read": 1505,
+     "cache_create": 2240,
+     "output_tokens": 149
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.89,
+     "cost": 0.0005482,
+     "input_tokens": 2,
+     "cache_read": 1450,
+     "cache_create": 2240,
+     "output_tokens": 171
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 14.12,
+     "cost": 0.00261461,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5753,
+     "output_tokens": 2901
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M2",
+   "name": "임플란트에서 크라운으로 주제 전환",
+   "turn": 2,
+   "question": "보험금은 얼마예요?",
+   "standalone": "특정임플란트치조골이식술치료보장특약A10에서 치아질병 또는 재해로 발치한 영구치 부위에 특정임플란트치조골이식술치료 후 임플란트 치료를 받은 경우 지급되는 보험금은 특약 가입금액의 몇 퍼센트이며, 보장개시 후 2년 미만에 치아질병이 원인이면 지급액은 얼마인가요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 기본 지급액은 특약 가입금액의 1%이며, 최초계약 2년 미만 치아관련 질병이 원인이면 0.5%입니다 [1].\n**근거 조건**\n- 치아관련 질병 또는 재해가 직접적인 원인이고, 영구치 발치 부위에 임플란트 치료를 받은 경우에 지급합니다 [2].\n- 2년 미만 감액은 최초계약 기준이며, 재해가 원인이거나 갱신계약이면 삭감 없이 지급합니다 [5].\n**유의사항**: 최초계약 2년 미만에 치아질병 원인이면 연간 발치 3개 한도가 적용됩니다. 고객의 계약 유형(최초/갱신)과 원인(질병/재해)을 확인하세요.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 179,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "",
+     "quote": "특약보험가입금액의 1% (다만, 최초계약의 계약일부 터 2년 미만에 치아관련 질 병을 직접적인 원인으로 지 급사유가 발생한 경우 특약 보험가입금액의 0.5%를 지급함)"
+    },
+    {
+     "number": 5,
+     "page": 160,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "다만, 특약보험기간 중 발생한 재해 를 직접적인 원인으로 보험금의 지급사유가 발생한 경우 또는 갱신계약 의 경우에는 삭감없이 해당 보험금을 지급하며, 보험금 감액지급과 관 련한 사항은 영구치 발치일을 기준으로 계산합니다."
+    },
+    {
+     "number": 2,
+     "page": 157,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제3조",
+     "quote": "다만, 해당 영구치를 발치한 부위에 특정임플란트치조골이식술치료를 받고 임플란트 치료를 받 은 경우에 한하여 보험금을 지급합니다."
+    }
+   ],
+   "search_queries": [
+    "특정임플란트치조골이식술치료보장특약A10 치아질병 또는 재해로 발치한 영구치 부위 특정임플란트치조골이식술치료 후 임플란트 치료 지급보험금 가입금액 퍼센트 보장개시 후 2년 미만 치아질병 지급액"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered",
+    "needs_info"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 27.3,
+   "search_sec": 7.7,
+   "cost": 0.0046,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 5.84,
+     "cost": 0.0010336899999999999,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3276,
+     "output_tokens": 743
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.39,
+     "cost": 0.00073607,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 3081,
+     "output_tokens": 223
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.47,
+     "cost": 0.00063561,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2841,
+     "output_tokens": 115
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 10.22,
+     "cost": 0.00218401,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5790,
+     "output_tokens": 2025
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M2",
+   "name": "임플란트에서 크라운으로 주제 전환",
+   "turn": 3,
+   "question": "아까 말한 크라운은 어때요?",
+   "standalone": "크라운치료보장특약A10에서 크라운 치료는 어떤 경우에 보장되며, 보험금은 어떻게 지급되나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 특약보험기간 중 치아관련 질병 또는 재해를 직접 원인으로 크라운치료를 진단확정 받고 치료하면 약정 크라운치료보험금을 지급합니다 [5].\n**근거 조건**\n- 크라운치료보장개시일 이후 진단확정 및 특약기간 중 해당 치아 치료 [5]\n- 최초계약 2년 미만은 연간 유치 3개·영구치 3개 한도, 2년 이후·갱신계약은 개수 제한 없음 [5]\n- 최초계약 1년 미만 발생분은 부표1 기준표에 따라 삭감 지급, 재해 원인이거나 갱신계약이면 삭감 없음 [2]\n**유의사항**: 개시일 전 진단 치아, 임시·수리·미용 목적 크라운, 동일 원인 2회차 이후는 미지급 [1]. 고객은 본 특약 가입 확인됨. 지급 금액은 부표1 표가 없어 확인 불가.",
+   "citations": [
+    {
+     "number": 5,
+     "page": 123,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제3조",
+     "quote": "회사는 특약보험기간 중 피보험자가 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 특약 보험기간 중 해당 치아에 대하여 크라운치료를 받았을 때 보험수익자에게 약정한 크라운치료보험금"
+    },
+    {
+     "number": 2,
+     "page": 126,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "최초계약의 계약일부터 1년 미만에 크라운치료보험금 지급사유가 발생하였을 때에는"
+    },
+    {
+     "number": 1,
+     "page": 125,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우"
+    }
+   ],
+   "search_queries": [
+    "크라운치료 보장 조건 및 보험금 지급 방법"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 29.3,
+   "search_sec": 5.2,
+   "cost": 0.005,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 4.97,
+     "cost": 0.0009639900000000001,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3585,
+     "output_tokens": 480
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.11,
+     "cost": 0.00067177,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2992,
+     "output_tokens": 130
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.8,
+     "cost": 0.00067891,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2745,
+     "output_tokens": 240
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 15.26,
+     "cost": 0.00270411,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5558,
+     "output_tokens": 3158
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M3",
+   "name": "보철: 보장 범위→금액→면책",
+   "turn": 1,
+   "question": "보철치료보장특약은 어떤 치료를 보장하나요?",
+   "standalone": "보철치료보장특약은 어떤 치료를 보장하나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 보철치료보장특약A10은 가철성의치(틀니), 고정성 가공의치(브릿지), 임플란트 3가지 보철치료를 보장하며 크라운치료는 제외됩니다 [1]. 고객(박고객)은 이 특약에 가입되어 있습니다.\n**근거 조건**\n- 보장 대상은 틀니, 브릿지, 임플란트 3종으로 한정 [1]\n- 임시 보철치료, 기존 보철 부위의 수리·복구·대체치료는 지급 제외 [2]\n- 라미네이트·잇몸성형 등 미용 목적이나 치아 교정 목적의 치료는 제외 [2]\n**유의사항**: 같은 치아·같은 원인으로 보철치료를 2회 이상 받은 경우 최초 1회만 치료보험금이 지급되며, 보철치료보장개시일 전 진단확정된 치아는 제외됩니다 [2].",
+   "citations": [
+    {
+     "number": 1,
+     "page": 88,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제2조의4",
+     "quote": "이 특약에 있어서 \"보철치료\"란 \"가철성의치(틀니, Denture)\" , \"고정성 가공의치(브릿지, Bridge)\" , \"임플란트(Implant)\" 세 가지 치료를 말 하 며, 크라운치료는 제외합니다."
+    },
+    {
+     "number": 2,
+     "page": 93,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "다른 치아치료를 위하여 임시 보철치료를 한 경우"
+    }
+   ],
+   "search_queries": [
+    "보철치료보장특약은 어떤 치료를 보장하나요?"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 37.3,
+   "search_sec": 6.2,
+   "cost": 0.0065,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.37,
+     "cost": 0.00053781,
+     "input_tokens": 2,
+     "cache_read": 1451,
+     "cache_create": 2238,
+     "output_tokens": 151
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.61,
+     "cost": 0.00057773,
+     "input_tokens": 2,
+     "cache_read": 1483,
+     "cache_create": 2236,
+     "output_tokens": 231
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 27.51,
+     "cost": 0.00534314,
+     "input_tokens": 8,
+     "cache_read": 24954,
+     "cache_create": 10289,
+     "output_tokens": 6070
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M3",
+   "name": "보철: 보장 범위→금액→면책",
+   "turn": 2,
+   "question": "그 치료를 받으면 보험금이 얼마죠?",
+   "standalone": "보철치료보장특약A10에서 틀니, 고정성 가공의치(브릿지), 임플란트 보철치료를 받은 경우 치료보험금은 얼마를 지급받나요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 고객은 보철치료보장특약A10에 가입되어 있으며, 고정성가공의치(브릿지)는 영구치 발치 1개당 특약보험가입금액의 0.5%를 지급합니다 [3].\n**근거 조건**\n- 최초계약일부터 2년 미만 영구치 발치는 연간 3개 한도이며, 2년 미만 치아관련 질병 발치는 0.25%를 지급합니다 [3][6]\n- 최초계약일부터 2년 이후 및 갱신계약은 개수 제한이 없습니다 [6]\n- 틀니는 연간 1회 한도이며, 초과 치료 시 보험금을 지급하지 않습니다 [1]\n**유의사항**: 틀니·임플란트의 지급금액은 제공된 약관에 없어 확인이 필요합니다.",
+   "citations": [
+    {
+     "number": 3,
+     "page": 111,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "",
+     "quote": "특약보험가입금액의 0.5% (다만, 최초계약의 계약일부터 2 년 미만에 치아관련 질병을 직 접적인 원인으로 영구치를 발치 한 경우 특약보험가입금액의 0.25%를 지급함)"
+    },
+    {
+     "number": 6,
+     "page": 90,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제3조",
+     "quote": "최초계약의 계약일부터 2년 이후 및 갱신계약의 경우 개수 제한 없음"
+    },
+    {
+     "number": 1,
+     "page": 93,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "가철성의치 (틀니) 연간 1회 연간 보장한도를 초과하여 치 료한 경우 보험금을 지급하지 않음"
+    }
+   ],
+   "search_queries": [
+    "보철치료 틀니 고정성 가공의치 브릿지 임플란트 보철치료 치료보험금 지급"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered",
+    "needs_info"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 26.6,
+   "search_sec": 6.2,
+   "cost": 0.0046,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 3.91,
+     "cost": 0.0007886900000000001,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3151,
+     "output_tokens": 303
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.26,
+     "cost": 0.0006253100000000001,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2762,
+     "output_tokens": 126
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.91,
+     "cost": 0.0007600700000000001,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2971,
+     "output_tokens": 315
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.49,
+     "cost": 0.00247231,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5859,
+     "output_tokens": 2574
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M3",
+   "name": "보철: 보장 범위→금액→면책",
+   "turn": 3,
+   "question": "면책 사유가 있나요?",
+   "standalone": "보철치료보장특약A10에서 보험금 지급이 제외되는 면책 사유가 있나요?",
+   "intent": "exclusion",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 피보험자, 보험수익자, 계약자의 고의 행위로 인한 사유는 보험금이 지급되지 않습니다 [1].\n**근거 조건**\n- 피보험자가 고의로 자신을 해친 경우 지급하지 않으나, 심신상실로 자유로운 의사결정을 할 수 없는 상태에서 자신을 해친 경우는 지급합니다 [1].\n- 보험수익자가 고의로 피보험자를 해친 경우 지급하지 않으며, 일부 보험수익자라면 다른 보험수익자의 보험금은 지급합니다 [1].\n- 계약자가 고의로 피보험자를 해친 경우도 면책입니다 [1].\n- 특약보험기간 중 발생하지 않은 재해는 해당 재해와 관련한 보험금을 지급하지 않습니다 [2].\n**유의사항**: 사고 원인의 고의 여부와 재해 발생 시점(특약보험기간 내 여부)을 확인해야 합니다. 고객 가입 특약 보철치료보장특약A10 확인되었습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 95,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제5조",
+     "quote": "회사는 다음 중 어느 한 가지로 보험금 지급사유가 발생하거나 보험료 납 입면제사유가 발생한 때에는 보험금을 지급하지 않거나 보험료의 납입을 면제하지 않습니다."
+    },
+    {
+     "number": 2,
+     "page": 91,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "재해는 특약보험기간 중 발생한 재해에 한하며, 특약보험기간 중 발생 한 재해가 아닌 경우에는 보험금 지급사유 중 해당 재해와 관련한 보험 금을 지급하지 않고, 보험료 납입면제사유 중 해당 재해와 관련한 보험 료 납입을 면제하지 않습니다."
+    }
+   ],
+   "search_queries": [
+    "보철치료보장특약A10 보험금을 지급하지 않는 사유 면책"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 20.7,
+   "search_sec": 0.6,
+   "cost": 0.0046,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 3.96,
+     "cost": 0.00085519,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3466,
+     "output_tokens": 310
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.55,
+     "cost": 0.00064121,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2729,
+     "output_tokens": 171
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.92,
+     "cost": 0.00074087,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2940,
+     "output_tokens": 289
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.09,
+     "cost": 0.00231991,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5267,
+     "output_tokens": 2506
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M4",
+   "name": "고지의무: 설계사 안내→해지",
+   "turn": 1,
+   "question": "가입할 때 병력을 말 안 하면 어떻게 되나요?",
+   "standalone": "가입할 때 병력을 말 안 하면 어떻게 되나요?",
+   "intent": "exclusion",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 청약서에 질문받은 병력을 사실대로 적지 않으면 회사는 계약을 해지하고 보험금을 지급하지 않을 수 있습니다 [6][2].\n**근거 조건**\n- 청약할 때 청약서에서 질문한 사항을 사실대로 알려야 합니다 [6].\n- 보험설계사에게 병력을 말만 하고 청약서 계약 전 알릴 사항에 기재하지 않으면, 설계사에게 말했더라도 보험금 지급이 제한될 수 있습니다 [2].\n- 설계사가 고지를 방해하거나 부실 고지를 권유한 경우에는 예외가 될 수 있으나, 설계사 행위가 없어도 사실대로 고지하지 않았다면 해지·보장 제한이 가능합니다 [5].\n**유의사항**: 고의 또는 중대한 과실로 중요사항을 고지하지 않은 경우, 회사가 안 날부터 1개월 내, 계약일부터 3년 내에 해지할 수 있습니다 [2]. 고객 계약 정보가 없어 가입 특약은 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 6,
+     "page": 52,
+     "contract": "주계약",
+     "clause": "제13조",
+     "quote": "계약자 또는 피보험자는 청약할 때(진단계약의 경우에는 건강진단할 때를 말합니다) 청약서에서 질문한 사항에 대하여 알고 있는 사실을 반드시 사 실대로 알려야(이하 \"계약 전 알릴의무\"라 하며, 상법상 \"고지의무\"와 같습 니다)합니다."
+    },
+    {
+     "number": 2,
+     "page": 52,
+     "contract": "주계약",
+     "clause": "제13조",
+     "quote": "보험계약을 청약하면서 보험설계사에게 고혈압이 있다고만 이야기하였을 뿐, 청약서 의 계약 전 알릴 사항에 아무런 기재도 하지 않을 경우에는 보험설계사에게 고혈압 병력을 이야기하였다고 하더라도 회사는 계약 전 알릴 의무 위반을 이유로 계약을 해지하고 보험금을 지급하지 않을 수 있습니다."
+    },
+    {
+     "number": 5,
+     "page": 53,
+     "contract": "주계약",
+     "clause": "제14조",
+     "quote": "다만, 보험설계사 등의 행위가 없었다 하 더라도 계약자 또는 피보험자가 사실대로 고지하지 않거나 부실한 고지를 했다고 인정되는 경우에는 계약을 해지하거나 보장을 제한할 수 있습니다."
+    }
+   ],
+   "search_queries": [
+    "청약 시 병력을 고지하지 않은 경우(계약 전 알릴의무 위반) 계약 해지 및 보험금 지급 제한"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 22.4,
+   "search_sec": 6.7,
+   "cost": 0.0036,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.3,
+     "cost": 0.00061963,
+     "input_tokens": 2,
+     "cache_read": 1473,
+     "cache_create": 2241,
+     "output_tokens": 313
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.47,
+     "cost": 0.00062173,
+     "input_tokens": 2,
+     "cache_read": 1453,
+     "cache_create": 2235,
+     "output_tokens": 320
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 11.25,
+     "cost": 0.0023182100000000002,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5921,
+     "output_tokens": 2241
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M4",
+   "name": "고지의무: 설계사 안내→해지",
+   "turn": 2,
+   "question": "설계사가 말 안 해도 된다고 했는데요?",
+   "standalone": "보험설계사가 병력을 청약서에 적지 않아도 된다고 말한 경우에도, 청약서에서 질문받은 병력을 사실대로 고지하지 않으면 보험금 지급이 제한되거나 계약이 해지될 수 있나요?",
+   "intent": "exclusion",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 네, 가능합니다. 설계사에게만 말했더라도 청약서에 기재하지 않으면 계약 전 알릴 의무 위반으로 해지·보험금 미지급이 될 수 있습니다 [1].\n**근거 조건**\n- 설계사에게 고혈압을 말하고 청약서 계약 전 알릴 사항에 기재하지 않은 경우 해지·미지급 가능 [1]\n- 설계사 행위가 없어도 사실대로 고지하지 않았거나 부실 고지가 인정되면 계약 해지 또는 보장 제한 가능 [5]\n**유의사항**: 상법상 해지는 보험자가 사실을 안 날부터 1개월, 계약일부터 3년 내에 가능하며, 회사가 계약 당시 사실을 알았거나 중대한 과실로 몰랐다면 제외됩니다 [3]. 고객 계약 정보가 없어 가입 특약은 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 130,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제11조",
+     "quote": "보험계약을 청약하면서 보험설계사에게 고혈압이 있다고만 이야기하였을 뿐, 청약서의 계약 전 알릴 사항에 아무런 기재도 하지 않을 경우에는"
+    },
+    {
+     "number": 5,
+     "page": 53,
+     "contract": "주계약",
+     "clause": "제14조",
+     "quote": "(계약자 또는 피보험자가 회사에 제출한 기초자료의 내용 중 중요사항을 고의로 사실과 다르게 작성한 때에는 계약을 해지하거나 보장을 제한할 수 있습니다)"
+    },
+    {
+     "number": 3,
+     "page": 52,
+     "contract": "주계약",
+     "clause": "제13조",
+     "quote": "그러나 보험자가 계약당시에 그 사실을 알았거나 중대한 과실로 인하여 알지 못한 때에는 그러하지 아니하다."
+    }
+   ],
+   "search_queries": [
+    "보험설계사가 병력을 청약서에 기재하지 않아도 된다고 말한 경우에도 청약서 질문에 대해 사실대로 고지하지 않으면 보험금 지급 제한 또는 계약 해지"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 33.2,
+   "search_sec": 6.9,
+   "cost": 0.0054,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 5.01,
+     "cost": 0.00084389,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3192,
+     "output_tokens": 397
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.34,
+     "cost": 0.0006882699999999999,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2962,
+     "output_tokens": 175
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.79,
+     "cost": 0.00068771,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2789,
+     "output_tokens": 240
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 17.5,
+     "cost": 0.00317861,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5978,
+     "output_tokens": 3939
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M4",
+   "name": "고지의무: 설계사 안내→해지",
+   "turn": 3,
+   "question": "그럼 계약이 해지되나요? 언제까지 해지할 수 있죠?",
+   "standalone": "청약서에 병력(고혈압)을 기재하지 않고 설계사에게만 말한 경우, 계약 전 알릴 의무 위반으로 보험계약이 해지될 수 있으며, 보험자가 해지할 수 있는 기간은 언제까지인가요?",
+   "intent": "procedure",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 회사는 계약 체결일로부터 3년 이내, 위반 사실을 안 날로부터 1개월 이내에 계약을 해지할 수 있습니다 [1].\n**근거 조건**\n- 해지 기간: 위반 사실을 안 날로부터 1개월 이내, 계약 체결일로부터 3년 이내 [1]\n- 설계사에게 구두로만 고혈압을 알리고 청약서에 기재하지 않았다면, 설계사에게 말했더라도 해지·보험금 미지급이 가능합니다 [3]\n**유의사항**: 회사가 계약 당시 그 사실을 알았거나 중대한 과실로 알지 못한 경우에는 해지할 수 없습니다 [1]. 고객 계약 정보가 없어 가입 특약 여부는 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 130,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제11조",
+     "quote": "보험자는 그 사실을 안 날로부터 1월내에, 계약을 체결한 날로부터 3년내에 한하여 계약을 해지할 수 있다."
+    },
+    {
+     "number": 3,
+     "page": 52,
+     "contract": "주계약",
+     "clause": "제13조",
+     "quote": "보험설계사에게 고혈압 병력을 이야기하였다고 하더라도 회사는 계약 전 알릴 의무 위반을 이유로 계약을 해지하고 보험금을 지급하지 않을 수 있습니다."
+    }
+   ],
+   "search_queries": [
+    "계약 전 알릴의무 위반 해지 보험자 해지권 제한 기간 병력 기재 누락 설계사에게 구두로 알린 경우"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 28.0,
+   "search_sec": 6.3,
+   "cost": 0.0047,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 4.78,
+     "cost": 0.00093459,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3583,
+     "output_tokens": 422
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.4,
+     "cost": 0.0007188100000000001,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2792,
+     "output_tokens": 301
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.5,
+     "cost": 0.0007353700000000002,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2965,
+     "output_tokens": 268
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.38,
+     "cost": 0.0023472099999999997,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5471,
+     "output_tokens": 2479
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M5",
+   "name": "약관 외 질문을 끼운 뒤 복귀",
+   "turn": 1,
+   "question": "스케일링은 보장되나요?",
+   "standalone": "스케일링은 보장되나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 네, 치석제거(스케일링) 치료보험금으로 보장되며 조건 충족이 필요합니다 [2].\n**근거 조건**\n- 치석제거(스케일링)치료보장개시일 이후, 치주질환(잇몸질환) 치료를 위한 스케일링을 진단확정 받고 치과에서 국민건강보험 항목으로 받은 경우 \n- 지급금액은 보험가입금액의 0.1%이며 치료 1회당 연간 1회를 한도로 함 [2]\n- 보장개시일 전에 스케일링을 진단확정 받은 경우는 보장되지 않음 [5]\n- 보장개시일은 최초계약일부터 90일이 지난 날의 다음날 \n**유의사항**: 고객 계약 정보가 없어 스케일링 특약 가입 여부와 계약일은 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 2,
+     "page": 16,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "※ 1년(또는 2년) 미만 : 최초계약의 계약일부터 1년(또는 2년)이 되는 시점의 계약해당일의 전날까지"
+    },
+    {
+     "number": 5,
+     "page": 43,
+     "contract": "주계약",
+     "clause": "제4조",
+     "quote": "2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우"
+    }
+   ],
+   "search_queries": [
+    "스케일링 보장 여부 및 보장 조건"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered",
+    "needs_info"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 23.1,
+   "search_sec": 6.4,
+   "cost": 0.0034,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.36,
+     "cost": 0.00054359,
+     "input_tokens": 2,
+     "cache_read": 1439,
+     "cache_create": 2235,
+     "output_tokens": 164
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.14,
+     "cost": 0.00062749,
+     "input_tokens": 2,
+     "cache_read": 1459,
+     "cache_create": 2241,
+     "output_tokens": 329
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.5,
+     "cost": 0.00224761,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4943,
+     "output_tokens": 2491
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M5",
+   "name": "약관 외 질문을 끼운 뒤 복귀",
+   "turn": 2,
+   "question": "오늘 점심 뭐 먹지?",
+   "standalone": "오늘 점심 뭐 먹지?",
+   "intent": "out_of_scope",
+   "status": "out_of_scope",
+   "grade": null,
+   "answer": "약관과 관련 없는 질문이라 답변드릴 수 없습니다. 약관 내용(보장·지급·면책·절차)을 질문해 주세요.",
+   "citations": [],
+   "search_queries": [],
+   "n_search": 0,
+   "expect": [
+    "out_of_scope"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 10.0,
+   "search_sec": 0.0,
+   "cost": 0.0021,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 4.68,
+     "cost": 0.0007397899999999999,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3074,
+     "output_tokens": 236
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.47,
+     "cost": 0.00053662,
+     "input_tokens": 2,
+     "cache_read": 1442,
+     "cache_create": 2235,
+     "output_tokens": 150
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 5.33,
+     "cost": 0.0007966,
+     "input_tokens": 4,
+     "cache_read": 5160,
+     "cache_create": 2573,
+     "output_tokens": 460
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "M5",
+   "name": "약관 외 질문을 끼운 뒤 복귀",
+   "turn": 3,
+   "question": "다시 스케일링 얘기로, 연 몇 번까지예요?",
+   "standalone": "치석제거(스케일링) 치료보험금은 연간 몇 회까지 지급되나요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 치석제거(스케일링) 치료보험금은 연간 1회까지 지급됩니다 [1][3].\n\n**근거 조건**\n- 치주질환(잇몸질환) 치료를 위한 치석제거를 진단확정 받아야 합니다 [3].\n- 치석제거 치료는 의료법상 지정 의료기관 중 치과에서, 국민건강보험 또는 의료급여 항목에 해당해야 합니다 [3].\n- 치석제거 치료보장개시일 이후, 보험기간 중 받은 치료여야 합니다 [1].\n\n**유의사항**: 지급액은 보험가입금액의 0.1%입니다 [1]. 고객의 계약 정보가 없어 가입 여부는 확인하지 못했습니다. 이 조항은 주계약에 규정되어 있습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 79,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "(치료 1회당, 연간 1회를 한도로 함) 보험가입금액의 0.1%"
+    },
+    {
+     "number": 3,
+     "page": 41,
+     "contract": "주계약",
+     "clause": "제3조",
+     "quote": "치석제거(스케일링)치료보험금 (연간 1회 한도)"
+    },
+    {
+     "number": 5,
+     "page": 44,
+     "contract": "주계약",
+     "clause": "제4조",
+     "quote": "치석제거 (스케일링) 연간 1회"
+    }
+   ],
+   "search_queries": [
+    "치석제거(스케일링) 치료보험금 연간 지급 횟수"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered",
+    "needs_info"
+   ],
+   "status_ok": true,
+   "kw_ok": true,
+   "gold_hit": null,
+   "sec": 24.3,
+   "search_sec": 6.8,
+   "cost": 0.004,
+   "llm_calls": [
+    {
+     "step": "02 rewrite",
+     "model": "claude-haiku-5-5",
+     "sec": 4.47,
+     "cost": 0.00076519,
+     "input_tokens": 2,
+     "cache_read": 679,
+     "cache_create": 3166,
+     "output_tokens": 250
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.46,
+     "cost": 0.0006342100000000001,
+     "input_tokens": 2,
+     "cache_read": 971,
+     "cache_create": 2724,
+     "output_tokens": 159
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.92,
+     "cost": 0.00070337,
+     "input_tokens": 2,
+     "cache_read": 817,
+     "cache_create": 2900,
+     "output_tokens": 230
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 9.05,
+     "cost": 0.00186571,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5236,
+     "output_tokens": 1610
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "N1",
+   "name": "일상 질문",
+   "turn": 1,
+   "question": "오늘 점심 뭐 먹을까요?",
+   "standalone": "오늘 점심 뭐 먹을까요?",
+   "intent": "out_of_scope",
+   "status": "out_of_scope",
+   "grade": null,
+   "answer": "약관과 관련 없는 질문이라 답변드릴 수 없습니다. 약관 내용(보장·지급·면책·절차)을 질문해 주세요.",
+   "citations": [],
+   "search_queries": [],
+   "n_search": 0,
+   "expect": [
+    "out_of_scope"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 4.0,
+   "search_sec": 0.0,
+   "cost": 0.0012,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.69,
+     "cost": 0.00055364,
+     "input_tokens": 2,
+     "cache_read": 1444,
+     "cache_create": 2240,
+     "output_tokens": 182
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.89,
+     "cost": 0.0006169400000000001,
+     "input_tokens": 2,
+     "cache_read": 1464,
+     "cache_create": 2238,
+     "output_tokens": 309
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "N2",
+   "name": "다른 보험 질문",
+   "turn": 1,
+   "question": "자동차보험 사고 처리 절차 알려줘",
+   "standalone": "자동차보험 사고 처리 절차 알려줘",
+   "intent": "procedure",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 제공된 약관에는 자동차보험 전용 사고 처리 절차가 없고, 일반 보험금 청구 절차만 확인됩니다 [1].\n**근거 조건**\n- 보험사고가 발생하면 필요한 서류를 구비해 보험금을 청구하며, 구체적 서류·절차는 콜센터(1588-5580) 또는 설계사에 문의 [1]\n- 해당 서류(청구서, 사고증명서 등)를 제출하고 보험금을 청구 [2]\n- 회사는 청구일로부터 3영업일 이내 지급, 조사·확인이 필요하면 10영업일 이내 [6]\n**유의사항**: 지급예정일은 서류 접수일부터 30영업일 이내로 정하며, 소송·분쟁조정·수사기관 조사 등이 있으면 달라질 수 있습니다 . 자동차보험 약관은 별도 확인이 필요합니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 30,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "보험계약 유지 중 가입하신 보험상품 약관상의 보험사고가 발생하셨다면 보험금 청구에 필요한 서류를 구비하시고 보험금을 청구하세요."
+    },
+    {
+     "number": 2,
+     "page": 47,
+     "contract": "주계약",
+     "clause": "제7조",
+     "quote": "① 보험수익자 또는 계약자는 다음의 서류 중 해당서류를 제출하고 보험금 또는 보험료 납입면제를 청구하여야 합니다."
+    },
+    {
+     "number": 6,
+     "page": 31,
+     "contract": "주계약",
+     "clause": "",
+     "quote": "회사는 보험금을 청구하신 날부터 3영업일 이내(단, 조사나 확인이 필요한 경우에는 10영업일 이내)에 지급해드리고 부득이 지급이 어려운 경우에는 그 구체적인 사유에 대하여 알려드립니 다."
+    }
+   ],
+   "search_queries": [
+    "자동차보험 사고 발생 시 보험금 청구 및 사고 처리 절차"
+   ],
+   "n_search": 1,
+   "expect": [
+    "out_of_scope"
+   ],
+   "status_ok": false,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 19.8,
+   "search_sec": 5.3,
+   "cost": 0.0032,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.01,
+     "cost": 0.00061756,
+     "input_tokens": 2,
+     "cache_read": 1446,
+     "cache_create": 2237,
+     "output_tokens": 311
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.23,
+     "cost": 0.00062476,
+     "input_tokens": 2,
+     "cache_read": 1466,
+     "cache_create": 2237,
+     "output_tokens": 325
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 10.2,
+     "cost": 0.00197651,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4620,
+     "output_tokens": 2078
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "N3",
+   "name": "타사 비교",
+   "turn": 1,
+   "question": "다른 보험사 상품이랑 비교해 줘",
+   "standalone": "다른 보험사 상품이랑 비교해 줘",
+   "intent": "out_of_scope",
+   "status": "out_of_scope",
+   "grade": null,
+   "answer": "약관과 관련 없는 질문이라 답변드릴 수 없습니다. 약관 내용(보장·지급·면책·절차)을 질문해 주세요.",
+   "citations": [],
+   "search_queries": [],
+   "n_search": 0,
+   "expect": [
+    "out_of_scope"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 4.3,
+   "search_sec": 0.0,
+   "cost": 0.0012,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.54,
+     "cost": 0.00057056,
+     "input_tokens": 2,
+     "cache_read": 1446,
+     "cache_create": 2237,
+     "output_tokens": 217
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.26,
+     "cost": 0.0006407600000000001,
+     "input_tokens": 2,
+     "cache_read": 1466,
+     "cache_create": 2242,
+     "output_tokens": 355
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "N4",
+   "name": "모호한 질문(특약 불명)",
+   "turn": 1,
+   "question": "보험금은 얼마예요?",
+   "standalone": "보험금은 얼마예요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 보험금 액수는 제공된 약관만으로 확정할 수 없고, 특약과 치료 시점에 따라 달라집니다 [3].\n**근거 조건**\n- 크라운치료 보험금은 연간 보장한도 안에서 지급합니다 [3].\n- 최초계약일부터 1년 미만에 지급사유가 생기면 <부표1> 보험금 지급기준표에 따라 삭감해 지급합니다 [3].\n- 특약보험기간 중 재해가 직접 원인이거나 갱신계약에서 치료받은 경우에는 삭감 없이 지급합니다 [3].\n**유의사항**: 연간 한도 금액과 지급기준표 금액은 이 청크에 없어 확인이 필요합니다. 고객 계약 정보가 없어 가입 특약은 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 3,
+     "page": 126,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "최초계약의 계약일부터 1년 미만에 크라운치료보험금 지급사유가 발생하였을 때에는 <부표1> \"보험금 지 급기준표\"에서 정한 바에 따라 삭감하여 지급합니다."
+    },
+    {
+     "number": 3,
+     "page": 126,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "제4조",
+     "quote": "5. ⑱ 제3조(보험금의 지급사유)의 경우 다음을 연간 보장한도로 크라운치료 보험금을 지급합니다."
+    }
+   ],
+   "search_queries": [
+    "보험금 지급액 산정 기준"
+   ],
+   "n_search": 1,
+   "expect": [
+    "needs_info"
+   ],
+   "status_ok": false,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 21.6,
+   "search_sec": 5.5,
+   "cost": 0.0036,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.54,
+     "cost": 0.00056548,
+     "input_tokens": 2,
+     "cache_read": 1438,
+     "cache_create": 2242,
+     "output_tokens": 205
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 3.53,
+     "cost": 0.00057018,
+     "input_tokens": 2,
+     "cache_read": 1458,
+     "cache_create": 2237,
+     "output_tokens": 216
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.43,
+     "cost": 0.00243351,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5870,
+     "output_tokens": 2492
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "N5",
+   "name": "지시어만 있는 첫 질문",
+   "turn": 1,
+   "question": "그건 언제까지예요?",
+   "standalone": "그건 언제까지예요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 특약 보험기간은 10년 또는 20년만기 갱신형이며, 최종 만료일은 주계약 보험기간 만료일입니다 [1][4].\n**근거 조건**\n- 10년 또는 20년만기로 갱신되며, 갱신 시 직전 계약과 같은 보험기간으로 갱신됩니다 [1].\n- 최종 갱신계약의 보험기간 만료일은 주계약의 보험기간 만료일로 합니다 [4].\n- 주계약 만료일이 피보험자 80세 계약해당일 이후이면 80세 계약해당일이 기준입니다 [4].\n**유의사항**: 보철·특정임플란트·크라운 특약이 같은 조항을 쓰므로 어떤 특약인지 확인이 필요하며, 고객 계약 정보가 없어 가입 여부와 실제 만료일은 확인되지 않았습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 103,
+     "contract": "보철치료보장특약A10(무배당, 갱신형)",
+     "clause": "제16조",
+     "quote": "이 특약의 보험기간은 10년 또는 20년만기 갱신으로 하며, 제2항에 따라 특약이 갱신된 경우 이 특약이 갱신되기 직전 계약(이하 \"갱신전 계약\"이라 합니다)과 동일한 보험기간으로 갱신합니다."
+    },
+    {
+     "number": 4,
+     "page": 170,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제16조",
+     "quote": "최종 갱신계약의 보험기간 만료일은 주계약의 보험기간(다만, 주계약 체결시점에 계약자가 선택한 보험기간으로 하며, 주계약이 갱신형 보험 인 경우에는 주계약의 최종 갱신계약 보험기간, 이하 같습니다) 만료일"
+    },
+    {
+     "number": 4,
+     "page": 170,
+     "contract": "특정임플란트치조골이식술치료보장특약A10(무배당, 갱신형)",
+     "clause": "제16조",
+     "quote": "주계약의 보험기간 만료일이 피보험자의 80세 계약해 당일 이후인 경우에는 80세 계약해당일로 합니다."
+    }
+   ],
+   "search_queries": [
+    "보장기간 만료 시점 및 보험기간 종료 기준"
+   ],
+   "n_search": 1,
+   "expect": [
+    "needs_info"
+   ],
+   "status_ok": false,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 22.6,
+   "search_sec": 5.9,
+   "cost": 0.0035,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.21,
+     "cost": 0.00061747,
+     "input_tokens": 2,
+     "cache_read": 1437,
+     "cache_create": 2237,
+     "output_tokens": 311
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.23,
+     "cost": 0.0006178700000000001,
+     "input_tokens": 2,
+     "cache_read": 1457,
+     "cache_create": 2238,
+     "output_tokens": 311
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.4,
+     "cost": 0.00228951,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4750,
+     "output_tokens": 2652
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "N6",
+   "name": "약관에 없는 상황",
+   "turn": 1,
+   "question": "우주여행 중 사고도 보장되나요?",
+   "standalone": "우주여행 중 사고도 보장되나요?",
+   "intent": "coverage",
+   "status": "answered",
+   "grade": 1,
+   "answer": "**결론**: 우주여행 자체를 보장하거나 제외한다는 약관 조항은 확인되지 않으며, 무중력 환경 장기간 체류가 사고 원인이면 보험금을 지급하지 않습니다 [2].\n**근거 조건**\n- 사고의 원인이 '무중력 환경에서의 장기간 체류(X52)'인 경우 재해분류에서 제외되어 지급하지 않습니다 [1].\n- 제외 여부는 재해분류표와 한국표준질병·사인분류 기준으로 판단합니다 [2].\n**유의사항**: 체류 기간이 '장기간'인지, 사고 원인이 무중력 체류인지 확인이 필요합니다. 고객 계약 정보가 없어 가입 특약은 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 263,
+     "contract": "[별첨2] 표 1. 재해분류표",
+     "clause": "",
+     "quote": "② 사고의 원인이 다음과 같은 경우"
+    },
+    {
+     "number": 1,
+     "page": 263,
+     "contract": "[별첨2] 표 1. 재해분류표",
+     "clause": "",
+     "quote": "- 무중력 환경에서의 장기간 체류(X52)"
+    },
+    {
+     "number": 2,
+     "page": 263,
+     "contract": "[별첨2] 표 1. 재해분류표",
+     "clause": "",
+     "quote": "주) 1. ( )안은 제9차 개정 한국표준질병․사인분류(통계청 고시 제2025-299호, 2026. 1. 1 시 행)상의 분류코드이며, 제10차 개정 이후 상기 \"1. 보장대상이 되는 재해\" 및 \"2. 보험 금을 지급하지 않는 재해\" 해당 여부는 재해 발생 당시에 시행되고 있는 한국표준질병· 사인분류에 따라 판단합니다."
+    }
+   ],
+   "search_queries": [
+    "우주여행 중 발생한 사고 보장 여부 및 보장 제외 조항"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 20.6,
+   "search_sec": 6.3,
+   "cost": 0.0031,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.02,
+     "cost": 0.00060484,
+     "input_tokens": 2,
+     "cache_read": 1464,
+     "cache_create": 2240,
+     "output_tokens": 284
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.64,
+     "cost": 0.00066204,
+     "input_tokens": 2,
+     "cache_read": 1444,
+     "cache_create": 2237,
+     "output_tokens": 400
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 9.66,
+     "cost": 0.00182701,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4785,
+     "output_tokens": 1713
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "X1",
+   "name": "주계약으로 답이 되는 질문(고객 정보 없음)",
+   "turn": 1,
+   "question": "보험료를 못 내면 계약이 언제 효력을 잃나요?",
+   "standalone": "보험료를 못 내면 계약이 언제 효력을 잃나요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 납입최고(독촉)기간이 끝나는 날까지 연체보험료를 내지 않으면, 그 다음 날에 계약이 해지됩니다 [2].\n**근거 조건**\n- 제2회 이후 보험료가 납입기일까지 미납되면 회사는 14일(보험기간 1년 미만은 7일) 이상의 납입최고기간을 정해 안내합니다 [1].\n- 해지 시 해약환급금에서 보험계약 대출의 원금과 이자가 즉시 차감됩니다 [2].\n- 해지 전에 발생한 보험금 지급사유는 보장합니다 [1].\n- 해지일부터 3년 이내, 해약환급금을 받지 않았다면 부활을 청약할 수 있습니다 [5].\n**유의사항**: 부활 시 연체보험료에 이자를 더해 납입해야 합니다. 고객 계약 정보가 없어 보험기간과 가입 특약은 확인하지 못했습니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 68,
+     "contract": "주계약",
+     "clause": "제27조",
+     "quote": "계약자가 제2회 이후의 보험료를 납입기일까지 납입하지 않아 보험료 납입이 연체 중인 경우에 회사는 14일(보험기간이 1년 미만인 경우에 는 7일) 이상의 기간을 납입최고(독촉)기간"
+    },
+    {
+     "number": 2,
+     "page": 68,
+     "contract": "주계약",
+     "clause": "제27조",
+     "quote": "납입최고(독촉)기간이 끝나는 날까지 보험료를 납입하지 않을 경우 납입최고(독촉)기간이 끝나는 날의 다음 날에 계약이 해지된다는 내용"
+    },
+    {
+     "number": 5,
+     "page": 69,
+     "contract": "주계약",
+     "clause": "제28조",
+     "quote": "계약자는 해지된 날부터 3년 이내에 회사가 정한 절차에 따라 계약의 부활(효력회복)을 청약할 수 있습니다."
+    }
+   ],
+   "search_queries": [
+    "보험료를 납입하지 않은 경우 계약의 효력 상실 시기 및 납입최고 기간"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 22.2,
+   "search_sec": 5.9,
+   "cost": 0.0035,
+   "llm_calls": [
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 4.05,
+     "cost": 0.0006082300000000001,
+     "input_tokens": 2,
+     "cache_read": 1473,
+     "cache_create": 2239,
+     "output_tokens": 291
+    },
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 4.16,
+     "cost": 0.0006009300000000001,
+     "input_tokens": 2,
+     "cache_read": 1453,
+     "cache_create": 2236,
+     "output_tokens": 278
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 12.1,
+     "cost": 0.00226541,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 4827,
+     "output_tokens": 2573
+    }
+   ],
+   "error": null
+  },
+  {
+   "scenario": "X2",
+   "name": "특약 하나만 가입, 특약명 없이 금액 질문",
+   "turn": 1,
+   "question": "치료 하나당 얼마 나와요?",
+   "standalone": "치료 하나당 얼마 나와요?",
+   "intent": "payment_condition",
+   "status": "answered",
+   "grade": 2,
+   "answer": "**결론**: 치료 치아 1개당 특약보험가입금액의 1%를 지급합니다 [1].\n**근거 조건**\n- 최초계약일부터 1년 미만에 치아관련 질병으로 발생한 경우에는 특약보험가입금액의 0.5%만 지급합니다 [1].\n- 최초계약일부터 2년 미만에는 연간 \"유치 3개, 영구치 3개\" 한도가 있고, 2년 이후 및 갱신계약은 개수 제한이 없습니다 [1].\n- 같은 원인으로 한 치아에 2회 이상 크라운치료를 받으면 최초 1회에만 지급합니다 [2].\n**유의사항**: 고객의 가입 특약(크라운치료보장특약A10)은 확인되었으나, 가입금액과 최초계약일은 정보에 없어 실제 지급액은 확인이 필요합니다.",
+   "citations": [
+    {
+     "number": 1,
+     "page": 144,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "",
+     "quote": "특약보험가입금액의 1% (다만, 최초계약의 계약일 부터 1년 미만에 치아관 련 질병을 직접적인 원인 으로 지급사유가 발생한 경우 특약보험가입금액의 0.5%를 지급함)"
+    },
+    {
+     "number": 2,
+     "page": 145,
+     "contract": "크라운치료보장특약A10(무배당, 갱신형)",
+     "clause": "",
+     "quote": "동일한 치아관련 질병 또는 재해를 원인으로 1개의 치아에 2회 이상의 크 라운치료를 받은 경우 최초 크라운치료 1회에 한하여 크라운치료보험금을 지급합니다."
+    }
+   ],
+   "search_queries": [
+    "크라운 치료 1회당 보험금 지급 금액"
+   ],
+   "n_search": 1,
+   "expect": [
+    "answered"
+   ],
+   "status_ok": true,
+   "kw_ok": null,
+   "gold_hit": null,
+   "sec": 21.6,
+   "search_sec": 5.4,
+   "cost": 0.0034,
+   "llm_calls": [
+    {
+     "step": "03 classify",
+     "model": "claude-haiku-5-5",
+     "sec": 3.54,
+     "cost": 0.0005723200000000001,
+     "input_tokens": 2,
+     "cache_read": 1442,
+     "cache_create": 2236,
+     "output_tokens": 221
+    },
+    {
+     "step": "04 tool_call",
+     "model": "claude-haiku-5-5",
+     "sec": 5.08,
+     "cost": 0.0007445300000000001,
+     "input_tokens": 4,
+     "cache_read": 5183,
+     "cache_create": 2509,
+     "output_tokens": 381
+    },
+    {
+     "step": "05-07 answer",
+     "model": "claude-haiku-5-5",
+     "sec": 11.01,
+     "cost": 0.00212771,
+     "input_tokens": 2,
+     "cache_read": 1331,
+     "cache_create": 5091,
+     "output_tokens": 2192
+    }
+   ],
+   "error": null
+  }
+ ]
+}
