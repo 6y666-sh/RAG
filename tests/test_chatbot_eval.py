@@ -69,3 +69,14 @@ def test_step_seconds_from_ledger():
     rows = [{"llm_calls": [{"step": "03-04 route", "sec": 5.0}, {"step": "05-07 answer", "sec": 9.0}],
              "search_sec": 4.0, "sec": 18.0}]
     assert step_seconds(rows) == {"03-04 route": 5.0, "05-07 answer": 9.0, "search": 4.0, "turn": 18.0}
+
+
+def test_compare_marks_targets():
+    from chatbot.compare_eval import compare
+    base = {"status_ok_31": 26, "status_ok_31_total": 31, "turn_median": 30.0}
+    new = {"status_ok_31": 30, "status_ok_31_total": 31, "turn_median": 22.0}
+    rows = {ln.split("|")[1].strip(): ln for ln in compare(base, new).splitlines()}
+    ok = next(v for k, v in rows.items() if "상태" in k and "31" in k)
+    assert "26" in ok and "30" in ok and "✓" in ok
+    tm = next(v for k, v in rows.items() if "시간" in k and "중앙" in k)
+    assert "✗" in tm
