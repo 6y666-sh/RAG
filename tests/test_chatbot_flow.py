@@ -83,7 +83,14 @@ def test_missing_contract_ignored_when_single_customer_contract():
     assert r["status"] == "answered" and len(d.calls) == 1 and r["missing"] == "none"
     d = deps(FakeLlm([GOOD], route=ASK), [[C1]])
     r = run_turn("보험금은?", [], None, {"contract": NAMES[0]}, d)
-    assert r["status"] == "answered" and len(d.calls) == 1
+    assert r["status"] == "answered" and len(d.calls) == 1 and r["missing"] == "none"
+
+
+def test_missing_contract_ignored_when_route_args_have_contract():
+    route = {**ASK, "tool": {"tool": "search_policy", "arguments": {"query": "보험금", "k": 5, "contract": NAMES[0]}}}
+    d = deps(FakeLlm([GOOD], route=route), [[C1]])
+    r = run_turn("보험금은?", [], None, {}, d)
+    assert r["status"] == "answered" and r["missing"] == "none" and d.calls == [("보험금", 5, NAMES[0])]
 
 
 def test_missing_contract_kept_when_customer_has_several_contracts():

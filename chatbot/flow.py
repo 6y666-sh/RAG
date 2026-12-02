@@ -185,14 +185,15 @@ def step_route(standalone: str, ctx: str, customer: dict | None, state: dict, de
     out = out if isinstance(out, dict) else {}
     intent = out.get("intent") if out.get("intent") in INTENTS else "coverage"
     missing = out.get("missing") if out.get("missing") in MISSING else "none"
+    args = tool_args(out, standalone, deps)
     contracts = (customer or {}).get("contracts") or []
-    if missing == "contract" and (len(contracts) == 1 or state.get("contract")):
-        missing = "none"  # 가입 특약이 하나뿐이거나 대화에서 특약이 정해졌으면 특약을 되묻지 않는다
+    if missing == "contract" and (len(contracts) == 1 or state.get("contract") or args["contract"]):
+        missing = "none"  # 가입 특약이 하나뿐이거나, 대화·질문에서 특약이 정해졌으면 특약을 되묻지 않는다
     follow_up = out.get("follow_up") if isinstance(out.get("follow_up"), str) else ""
     follow_up = follow_up.strip()
     if missing != "none" and not follow_up:
         follow_up = FOLLOW_UP_DEFAULT
-    return {"intent": intent, "missing": missing, "follow_up": follow_up, "args": tool_args(out, standalone, deps)}
+    return {"intent": intent, "missing": missing, "follow_up": follow_up, "args": args}
 
 
 def run_search(args: dict, standalone: str, deps: Deps) -> list:
