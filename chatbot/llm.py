@@ -54,7 +54,11 @@ class Llm:
         env = None
         if step == ANSWER_STEP and self.answer_thinking is not None:
             env = {**os.environ, "MAX_THINKING_TOKENS": str(self.answer_thinking)}
-        resp = _run_claude(system, user, self.model, schema, env=env, extra_args=CLI_ISOLATION + (("--effort", self.effort) if self.effort else ()))
+        extra = CLI_ISOLATION + (("--effort", self.effort) if self.effort else ())
+        try:
+            resp = _run_claude(system, user, self.model, schema, env=env, extra_args=extra)
+        except RuntimeError:  # 간헐적 구조화 출력 실패: 한 번 더 시도한다(두 번 실패하면 예외를 그대로 올린다)
+            resp = _run_claude(system, user, self.model, schema, env=env, extra_args=extra)
         sec = time.perf_counter() - t0
         out = resp.get("structured_output")
         if not isinstance(out, dict):

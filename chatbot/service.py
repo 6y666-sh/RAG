@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import html
 import os
 import re
 import threading
@@ -44,6 +45,36 @@ def build_outline(chunks: list) -> str:
     return "\n".join(lines)
 
 
+_NOTICE = re.compile(r"^\s*<[^<>]*>\s*")
+_HEAD = re.compile(r"^(\d+(?:-\d+)?)\.\s+(\S.*)$")
+
+
+def _annex1_titles(chunks: list) -> list[str]:
+    """별첨1 청크 앞머리의 번호 제목("N. 제목")을 문서 순서대로, 번호 중복 없이 모은다."""
+    seen: set[str] = set()
+    out: list[tuple] = []
+    for c in chunks:
+        if "별첨1" not in (c.contract or ""):
+            continue
+        text = _NOTICE.sub("", re.sub(r"^\s*\[[^\]]*\]\s*", "", html.unescape(c.text)))
+        text = _NOTICE.sub("", text)  # 머리말 뒤 개정 안내 "<...>"
+        for line in text.split("\n"):
+            m = _HEAD.match(line.strip())
+            if not m:
+                break
+            num, title = m.group(1), m.group(2).strip()
+            for i in range(4, len(title) // 2 + 1):  # 제목이 그대로 한 번 더 반복되면 앞쪽만
+                if title[i:].lstrip().startswith(title[:i].rstrip()):
+                    title = title[:i].rstrip()
+                    break
+            if len(title) > 40:
+                title = title[:40].rstrip() + "…"
+            if num not in seen:
+                seen.add(num)
+                out.append((tuple(int(x) for x in num.split("-")), f"{num}. {title}"))
+    return [t for _, t in sorted(out)]  # 청크 순서가 번호 순서와 다를 수 있어 번호로 정렬
+
+
 def build_scope(chunks: list) -> str:
     """라우팅 프롬프트에 넣는 약관 구성 목록(섹션별 한 줄). 청크의 contract 값에서 만든다. 사람이 쓰지 않는다."""
     from pipeline import run_grid
@@ -58,6 +89,9 @@ def build_scope(chunks: list) -> str:
         lines.append(f"특약 {len(riders)}개: " + ", ".join(riders))
     if annex:
         lines.append(f"별첨 {len(annex)}개: " + ", ".join(annex))
+    titles = _annex1_titles(chunks)
+    if titles:
+        lines.append("별첨1 수록 법령: " + "; ".join(titles))
     return "\n".join(lines)
 
 

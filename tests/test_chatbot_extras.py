@@ -60,3 +60,30 @@ def test_llm_sets_thinking_env_only_for_answer(monkeypatch):
     l.call("03-04 route", "s", "u", {})
     assert seen[0]["MAX_THINKING_TOKENS"] == "0"
     assert seen[1] is None or "MAX_THINKING_TOKENS" not in seen[1]
+
+
+def test_llm_retries_once_on_runtime_error(monkeypatch):
+    import pytest
+    from chatbot import llm as llm_mod
+    n = {"c": 0}
+
+    def flaky(system, user, model, schema, extra_args, env):
+        n["c"] += 1
+        if n["c"] == 1:
+            raise RuntimeError("boom")
+        return {"structured_output": {"a": 1}, "usage": {}}
+
+    monkeypatch.setattr(llm_mod, "_run_claude", flaky)
+    l = llm_mod.Llm()
+    assert l.call("03-04 route", "s", "u", {}) == {"a": 1} and n["c"] == 2 and len(l.ledger) == 1
+
+    n["c"] = 0
+
+    def bad(*a, **k):
+        n["c"] += 1
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(llm_mod, "_run_claude", bad)
+    with pytest.raises(RuntimeError):
+        llm_mod.Llm().call("x", "s", "u", {})
+    assert n["c"] == 2

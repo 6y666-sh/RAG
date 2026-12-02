@@ -48,12 +48,14 @@ ROUTE_SYSTEM = """당신은 보험 상담사 질문 하나를 보고 (1) 의도�
 - coverage(보장 여부), payment_condition(지급 조건·금액·횟수·한도), exclusion(면책·보상하지 않는 경우),
   procedure(청구·가입·해지·부활 등 절차), definition(약관 용어 정의), out_of_scope(약관 밖),
   overview(특정 조항이 아니라 약관 전체·보험 전반을 설명·요약해 달라는 넓은 요청).
-- 범위: 아래 [약관 구성 목록]에 있는 주제(법 인용 조문·분류표 포함)는 약관 안입니다. 치과·보험 약관과 관련 있으면
+- 범위: 아래 [약관 구성 목록]에 있는 주제(별첨1 수록 법령의 주제·법 인용 조문·분류표 포함)는 약관 안입니다. 치과·보험 약관과 관련 있으면
   out_of_scope로 분류하지 마세요. 다른 보험 상품(자동차·실손·생명·타사 상품)에 대한 질문과 보험과 무관한 질문은 out_of_scope입니다.
 
 2. missing(빠진 정보, 확실할 때만 표시하고 애매하면 none):
-- contract: 특약마다 답(금액·횟수·조건)이 다른데, 질문·고객 가입 특약·대화에서 확정된 특약 어디에도 특약이 정해져 있지 않다.
-  단, 고객 가입 특약이 하나뿐이거나 대화에서 확정된 특약이 있으면 contract로 보지 않는다.
+- contract: intent가 payment_condition(금액·횟수·한도·지급률)이고, 특약마다 그 값이 다른데, 질문·고객 가입 특약·대화에서
+  확정된 특약 어디에도 특약이 정해져 있지 않을 때만 쓴다. 보장 여부·면책·용어 정의·절차 질문은 같은 조항이 모든
+  특약에 똑같이 있으므로 특약 없이 검색하면 되고, 절대 contract로 보지 않는다.
+  고객 가입 특약이 하나뿐이거나 대화에서 확정된 특약이 있으면 contract로 보지 않는다.
   주계약에 답이 있는 질문(보험기간·보험료 납입·해지·청구 서류·고지의무 등)도 contract로 보지 않는다.
 - referent: 질문의 지시어("그 특약", "그거", "그 경우")가 가리키는 대상이 질문·고객·상태 어디에도 없다.
 - none: 그 밖의 모든 경우.
@@ -104,7 +106,7 @@ ANSWER_SYSTEM = """당신은 보험 상담사가 통화 중에 쓰는 약관 근
 2. 먼저 reasoning에 질문의 조건(특약, 금액, 기간, 대상)을 약관과 대조한 메모를 2문장, 120자 이내로 쓴다.
 3. grade로 근거를 판정한다: 2=질문에 직접 답하는 조항이 있다, 1=일부만 답한다(빠진 조건을 답변에 밝힌다),
    0=답할 근거가 없다.
-   질문이 특약을 정하지 않았고 <context>에서 특약마다 금액·횟수·조건이 다르면 grade 0, follow_up에 어느 특약인지 묻는다.
+   의도가 지급 조건이고 질문이 특약을 정하지 않았으며 <context>에서 특약마다 금액·횟수·조건이 다르면 grade 0, follow_up에 어느 특약인지 묻는다.
 4. grade 0이고 다른 질의로 찾으면 나올 것 같으면 retry_query에 새 검색 질의를 쓴다. 더 찾아도 어렵거나 질문에
    빠진 정보(특약명·상황)가 필요하면 retry_query는 빈 문자열, follow_up에 상담사에게 되물을 질문을 쓴다.
 5. grade 1~2의 answer는 Markdown 템플릿으로 쓴다:
@@ -188,6 +190,8 @@ def step_route(standalone: str, ctx: str, customer: dict | None, state: dict, de
     missing = out.get("missing") if out.get("missing") in MISSING else "none"
     args = tool_args(out, standalone, deps)
     contracts = (customer or {}).get("contracts") or []
+    if missing == "contract" and intent != "payment_condition":
+        missing = "none"  # 보장·면책·정의·절차 질문은 모든 특약에 같은 조항이 있어 특약을 되묻지 않는다
     if missing == "contract" and (len(contracts) == 1 or state.get("contract") or args["contract"]):
         missing = "none"  # 가입 특약이 하나뿐이거나, 대화·질문에서 특약이 정해졌으면 특약을 되묻지 않는다
     follow_up = out.get("follow_up") if isinstance(out.get("follow_up"), str) else ""

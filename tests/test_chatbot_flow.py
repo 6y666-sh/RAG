@@ -190,3 +190,40 @@ def test_overview_intent_returns_outline_without_search_or_answer_call():
 def test_answer_system_has_contract_rubric():
     s = flow.ANSWER_SYSTEM
     assert "특약마다" in s and "grade 0" in s and "120자" in s
+    rule = next(l for l in s.splitlines() if "특약마다" in l and "grade 0" in l)
+    assert "지급 조건" in rule
+
+
+def test_route_prompt_contract_only_for_payment_condition():
+    s = flow.ROUTE_SYSTEM
+    assert "payment_condition" in s[s.index("- contract:"):s.index("- referent:")]
+    assert "별첨1" in s
+
+
+def test_missing_contract_coerced_for_non_payment_intent():
+    d = deps(FakeLlm([GOOD], route={**ASK, "intent": "coverage"}), [[C1]])
+    r = run_turn("이가 닳아도 보장되나요?", [], None, {}, d)
+    assert r["status"] == "answered" and r["missing"] == "none" and len(d.calls) == 1
+
+
+def test_missing_contract_kept_for_payment_condition():
+    d = deps(FakeLlm([], route={**ASK, "intent": "payment_condition"}), [[C1]])
+    r = run_turn("보험금은?", [], None, {}, d)
+    assert r["status"] == "needs_info" and r["missing"] == "contract" and d.calls == []
+
+
+def test_build_scope_lists_annex1_titles():
+    a = "별첨1 약관 내용 중 법 관련 인용 조문"
+    notice = "<향후 관련법령이 개정된 경우 개정된 내용을 적용합니다.>"
+    chunks = [
+        Chunk("a4", "[%s]\n9. 「호스피스·완화의료 및 임종과정에 있는 환자의 연명의료 결정에 관한 법률」 「연명의료중단등결정 및 그 이행」\n"
+                    "10. 보험업법 제108조(특별계정의 설정·운용)" % a, 4, a, "", ""),
+        Chunk("a1", "[%s]\n1. 의료법 제3조(의료기관)\n2. 의료법 제3조의3(종합병원)" % a, 1, a, "", ""),
+        Chunk("a2", "[%s] %s 3. 의료법 제3조의4(상급종합병원 지정) 의료법 제3조의4(상급종합병원 지정)\n① 본문" % (a, notice), 2, a, "", ""),
+        Chunk("a3", "[%s] %s 3. 의료법 제3조의4(상급종합병원 지정) 의료법 제3조의4(상급종합병원 지정)\n② 본문" % (a, notice), 3, a, "", ""),
+        Chunk("m", "1. 보험기간", 5, "주계약", "", ""),
+    ]
+    line = next(l for l in build_scope(chunks).splitlines() if l.startswith("별첨1 수록 법령: "))
+    assert line.count("3. 의료법 제3조의4(상급종합병원 지정)") == 1 and "향후" not in line and "<" not in line
+    assert line.index("1. 의료법 제3조(의료기관)") < line.index("2. ") < line.index("3. ") < line.index("9. ") < line.index("10. 보험업법")
+    assert "연명의료" in line and "보험기간" not in line
