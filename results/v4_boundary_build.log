@@ -1,0 +1,83 @@
+[submit] v4 (answer-centred rank-1 window) questions=250
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[v4] quote calls 250, 0 uncached, est $0.00; spent 57.09 / cap 66.94
+[boundary] candidates 4 (cov(unit, old) < 0.85); judge calls 0 uncached, est $0.00; spent 57.09 / cap 66.94
+[v4] records ready in 4s; spent 57.09
+[submit] backed up submission_v4_boundary.json -> submission_v4_boundary_v1_backup.json
+[submit] wrote /Users/Master/rag/submission_v4_boundary.json in 4s
+[v4_boundary] changed vs submission_v4_safe_plus.json: [] (rescues: ['q102', 'q107', 'q117', 'q162', 'q172', 'q217'])
+[v4_boundary] status={'ok': 247, 'not_found': 3} changed=238 rescues=2 eval v3=1.0000 v4=1.0000 moved={} drops={} cost=$0.15 build=4s
+OK

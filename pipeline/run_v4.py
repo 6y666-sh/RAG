@@ -116,6 +116,25 @@ def write_report(recs: list[dict], text: dict[str, str], ev: dict, cost: float, 
             L += [f"### {r['id']} — {r['question']}", "", f"Quote: {r['quote']}", "",
                   f"Old v3 rank-1 `{r['v3_ids'][0]}`:", "", "```", text[r["v3_ids"][0]], "```", "",
                   "New window:", "", "```", r["window"], "```", ""]
+    if any("boundary_candidate" in r for r in recs):
+        bc = [r for r in recs if r.get("boundary_candidate")]
+        yes = [r for r in bc if r["boundary_verdict"] and r["boundary_verdict"]["needs_outside"]]
+        L += ["## Boundary diagnostic (answer unit vs v3 rank-1 chunk)", "",
+              f"- Answer units computed: {sum(r.get('answer_unit') is not None for r in recs)}; candidates "
+              f"(coverage(unit, old first 500) < threshold): {len(bc)}; LLM needs_outside=yes: {len(yes)}"
+              + (f" ({', '.join(r['id'] for r in yes)})" if yes else ""),
+              f"- Added to the window set by the boundary rule (not already rescues): "
+              f"{', '.join(r['id'] for r in recs if r.get('boundary_add')) or 'none'}", ""]
+        if bc:
+            L += ["| id | cov(unit, old) | cov(unit, window) | already rescue | LLM | why | answer unit |",
+                  "|---|---|---|---|---|---|---|"]
+            for r in bc:
+                v = r["boundary_verdict"] or {}
+                L.append(f"| {r['id']} | {r['cov_unit_old']:.2f} | "
+                         f"{'-' if r['cov_unit_win'] is None else format(r['cov_unit_win'], '.2f')} | "
+                         f"{not r.get('boundary_add') and r['rescue']} | {'yes' if v.get('needs_outside') else 'no'} | "
+                         f"{_md(_short(v.get('why', ''), 160))} | {_md(_short(r['answer_unit'], 160))} |")
+            L.append("")
     L += ["## Regression guard (data/eval_v2.json, official rule)", "",
           f"- v3 MRR@5 {ev['v3']['mrr5']:.4f} / Hit@1 {ev['v3']['hit1']:.4f} / Hit@5 {ev['v3']['hit5']:.4f}",
           f"- v4 MRR@5 {ev['v4']['mrr5']:.4f} / Hit@1 {ev['v4']['hit1']:.4f} / Hit@5 {ev['v4']['hit5']:.4f}",

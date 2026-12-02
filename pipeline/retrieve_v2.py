@@ -94,7 +94,7 @@ _LOCK = threading.Lock()
 
 
 def _cache_dirs() -> list[Path]:
-    return [REWRITE_CACHE, LLM_RERANK_CACHE, CACHE / "llm_quote"]  # llm_quote: v4 답 문장 추출
+    return [REWRITE_CACHE, LLM_RERANK_CACHE, CACHE / "llm_quote", CACHE / "llm_boundary"]  # v4 답 문장·경계 판정
 
 
 def cached_cost(dirs: list[Path] | None = None) -> float:

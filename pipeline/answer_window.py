@@ -474,6 +474,25 @@ def question_record(it: dict, base: dict, chunks: list[Chunk], by_id: dict[str, 
     return rec
 
 
+def apply_boundary(recs: list[dict], cfg: dict, base: dict, by_id: dict[str, Chunk], doc: Document,
+                   log: Callable[[str], None]) -> None:
+    """경계 진단(boundary_v4.annotate) 뒤, 창이 있고 LLM이 needs_outside=true라 한 후보를 구제 집합에 더한다
+    (safe 모드: safe_contexts로 바꿈)."""
+    from pipeline import boundary_v4
+    boundary_v4.annotate(recs, doc, {k: c.text for k, c in by_id.items()},
+                         {k: c.page for k, c in by_id.items()}, cfg, log)
+    for r in recs:
+        v = r.get("boundary_verdict")
+        r["boundary_add"] = bool(v and v["needs_outside"] and r.get("window") and not r["rescue"])
+        if r["boundary_add"]:
+            r["rescue"] = True
+            if r["mode"] == "safe":
+                b = base[r["id"]]
+                v3 = [by_id[i] for i in r["v3_ids"]]
+                extra = [by_id[i] for i in refill_order(b)[len(v3):] if i in by_id]
+                r["contexts"] = safe_contexts(r["window"], v3, extra)
+
+
 def build_records(items: list[dict], sel: dict, log: Callable[[str], None] | None = _log,
                   workers: int = 6) -> list[dict]:
     """selection_v4({"pipeline": "v4", base_records, parser, model, spend_baseline_usd, spend_cap_usd})로
@@ -525,5 +544,7 @@ def build_records(items: list[dict], sel: dict, log: Callable[[str], None] | Non
         q = extract_quote(*job, model=model)
         recs.append(question_record(it, base[it["id"]], chunks, by_id, doc, q, mode,
                                     sel.get("rescue_rules", DEFAULT_RESCUE_RULES)))
+    if sel.get("boundary"):
+        apply_boundary(recs, sel["boundary"], base, by_id, doc, log)
     log(f"[v4] records ready in {time.perf_counter() - t0:.0f}s; spent {retrieve_v2.spent_usd():.2f}")
     return recs
