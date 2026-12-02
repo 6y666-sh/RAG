@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>v5 rank-1 review</title>
+<style>
+:root { --bg:#fff; --fg:#1d1d1f; --muted:#666; --card:#f5f5f7; --line:#ddd; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#eee; --muted:#aaa; --card:#1f1f1f; --line:#333; } }
+body { background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; margin:0 auto; max-width:1200px; padding:16px; }
+.q { border-top:1px solid var(--line); padding:12px 0; } h2 { font-size:17px; margin:0 0 4px; }
+h3 { font-size:14px; margin:0 0 6px; } .meta { color:var(--muted); font-size:13px; margin:0 0 8px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:700px) { .pair { grid-template-columns:1fr; } }
+.col { background:var(--card); border-radius:8px; padding:10px; min-width:0; }
+pre { white-space:pre-wrap; word-break:break-word; margin:0; font:13px/1.5 ui-monospace, monospace; }
+</style></head><body><h1>v5 rank-1 changes (2)</h1>
+<p class="meta">Each section: question, the old top-1 passage from submission_v4_safe_plus.json (left) and the v5 top-1 passage
+(right). Judge which passage directly answers the question.</p>
+<section class="q"><h2>q164 — 발작이 한 달에 5번 이상 심하게 오는 경우가 반년 넘게 이어지면 어느 정도의 뇌전증 장해로 분류되나요?</h2>
+<p class="meta">contract: None · new top-1 <code>docling-00759</code> · bge rank
+1 · in v3 pool: True · window question: False</p>
+<div class="pair"><div class="col"><h3>old top-1 (submission_v4_safe_plus.json)</h3><pre>[별첨2 표 3. 장해분류표] 4) 뇌전증
+- 라) &quot;뚜렷한 뇌전증 발작&quot;이라 함은 월 5회 이상의 중증발작 또는 월 10회 이상의 경증발작이 연 6개월 이상의 기간에 걸쳐 발생하는 상태를 말한다.
+- 마) &quot;약간의 뇌전증 발작&quot;이라 함은 월 1회 이상의 중증발작 또는 월 2회 이상의 경증발작이 연 6개월 이상의 기간에 걸쳐 발생하는 상태를 말한다.
+- 바) &quot;중증발작&quot;이라 함은 전신경련을 동반하는 발작으로써 신체의 균형을 유지하지 못하고 쓰러
+지는 발작 또는 의식장해가 3분 이상 지속되는 발작을 말한다.
+- 사) &quot;경증발작&quot;이라 함은 운동장해가 발생하나 스스로 신체의 균형을 유지할 수 있는 발작 또는 3분 이내에 정상으로 회복되는 발작을 말한다.</pre></div>
+<div class="col"><h3>v5 top-1</h3><pre>[별첨2 표 3. 장해분류표] 4) 뇌전증
+- 가) &quot;뇌전증&quot;이라 함은 돌발적 뇌파이상을 나타내는 뇌질환으로 발작(경련, 의식장해 등)을 반복 하는 것을 말한다.
+- 나) 뇌전증 발작의 빈도 및 양상은 지속적인 항뇌전증제(항경련제) 약물로도 조절되지 않는 뇌전 증을 말하며, 진료기록에 기재되어 객관적으로 확인되는 뇌전증 발작의 빈도 및 양상을 기준 으로 한다.
+- 다) &quot;심한 뇌전증 발작&quot;이라 함은 월 8회 이상의 중증발작이 연 6개월 이상의 기간에 걸쳐 발생 하고, 발작할 때 유발된 호흡장애, 흡인성 폐렴, 심한 탈진, 구역질, 두통, 인지장해 등으로 요 양관리가 필요한 상태를 말한다.
+- 라) &quot;뚜렷한 뇌전증 발작&quot;이라 함은 월 5회 이상의 중증발작 또는 월 10회 이상의 경증발작이 연 6개월 이상의 기간에 걸쳐 발생하는 상태를 말한다.</pre></div></div></section>
+<section class="q"><h2>q188 — 특약은 다 들어야 하는 건가요, 아니면 골라서 들어도 되나요? 안 든 특약 보장도 받을 수 있어요?</h2>
+<p class="meta">contract: None · new top-1 <code>docling-00250</code> · bge rank
+1 · in v3 pool: True · window question: False</p>
+<div class="pair"><div class="col"><h3>old top-1 (submission_v4_safe_plus.json)</h3><pre>[주계약] 5. 약관을 쉽게 이용 할 수 있는 꿀팁
+아래 7가지 꿀팁을 활용하시면 약관을 보다 쉽고 편리하게 이용할 수 있습니다.
+1 &#x27;약관 요약서&#x27;에서 계약 일반사항, 가입시 유의사항, 민원사례 등을 쉽게 이해하실 수 있습니다. ➡ 약관 요약서 P15
+2 &#x27;약관의 핵심 체크항목 쉽게 찾기&#x27;를 이용하시면 약관내용 중 핵심적인 권리 및 의무관계를 보다 쉽게 찾을 수 있습니다. ➡ 핵심 체크항목 P13
+3 &#x27;약관 목차&#x27;를 활용하시면 본인이 실제 가입한 특약 약관을 쉽게 찾을 수 있습니다. * 주계약에 부가된 특약은 자유롭게 선택, 가입(의무특약 제외)할 수 있고 가입특약에 한해 보장받을 수 있음 ➡ 약관 목차 P7
+4 약관 내용 중 어려운 보험용어는 &#x27;용어해설&#x27;을 참고하시면 약관 이해에 도움이 됩니다. ➡ 용어 해설 P29
+5 스마트폰으로 &#x27;QR코드&#x27;를 인식하면 약관해설 동영상, 보험금 지급절차, 전국 지점 등을 쉽게 안내받을 수 있습니다. ➡ QR코드 P12</pre></div>
+<div class="col"><h3>v5 top-1</h3><pre>[보철치료보장특약A10] 제13조(특약의 성립)
+① 이 특약은 주계약을 체결할 때 계약자의 청약과 회사의 승낙으로 주계 약에 부가하여 이루어집니다.
+② 회사는 피보험자가 특약에 적합하지 않은 경우에는 승낙을 거절하거나 별도의 조건(보험가입금액 제한, 일부보장 제외, 보험금 삭감, 보험료 할증 등)을 붙여 승낙할 수 있습니다.
+③ 회사는 특약의 청약을 받고 제1회 보험료를 받은 경우에 건강진단을 받지 않는 특약은 청약일, 진단계약은 진단일(재진단의 경우에는 최종 진단일)부터 30일 이내에 승낙 또는 거절하여야 하며, 승낙한 때에는 보험증권을 드립니다. 그러나 30일 이내에 승낙 또는 거절의 통지가 없 으면 승낙된 것으로 봅니다.</pre></div></div></section></body></html>
