@@ -37,6 +37,7 @@ REWRITE_CACHE = CACHE / "llm_rewrite"
 LLM_RERANK_CACHE = CACHE / "llm_rerank"
 DELIBERATE_CACHE = CACHE / "llm_deliberate"  # v7 숙고 재선택
 PATCH_CACHE = CACHE / "llm_patch"  # v9 패치 문단 판정
+ANSWERABLE_CACHE = CACHE / "llm_answerable"  # v10 답 포함 여부 판정 · 넓은 재검색 고르기
 
 SONNET = "claude-sonnet-5-5"
 OPUS = "claude-opus-5-5"
@@ -97,7 +98,7 @@ _LOCK = threading.Lock()
 
 def _cache_dirs() -> list[Path]:
     return [REWRITE_CACHE, LLM_RERANK_CACHE, CACHE / "llm_quote", CACHE / "llm_boundary",  # v4 답 문장·경계 판정
-            DELIBERATE_CACHE, PATCH_CACHE]  # v7, v9
+            DELIBERATE_CACHE, PATCH_CACHE, ANSWERABLE_CACHE]  # v7, v9, v10
 
 
 def cached_cost(dirs: list[Path] | None = None) -> float:
