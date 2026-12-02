@@ -1,0 +1,4 @@
+[v11] sonnet check (250 calls, 250 uncached; Opus-priced estimate): est $6.13; spent 107.41 / cap 122.41
+[v11] sonnet flags 11; sonnet-only ['q001', 'q034', 'q153', 'q218']; v11 cost so far 3.62 (204s)
+SONNET
+EXIT 0

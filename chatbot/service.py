@@ -1,0 +1,66 @@
+"""서비스용 검색 설정과 Deps 조립.
+
+순위 제출용 최종 설정(results/selection_v2.json: 질의 재작성 + Opus 재정렬, 질문당 ~25초)은 실시간 상담에
+느려서, 서비스는 재작성·LLM 재정렬을 끄고(02단계가 대화 반영 재작성을 맡는다) pool을 줄인다.
+환경변수 CHATBOT_POOL로 pool을 바꿀 수 있다.
+"""
+from __future__ import annotations
+
+import os
+import re
+import threading
+from collections import OrderedDict
+
+from chatbot.flow import Deps
+from chatbot.llm import Llm
+from pipeline.evalset import question_contract
+from pipeline.retrieve_v2 import V2Config, V2Pipeline
+
+_LOCK = threading.Lock()
+_TITLE = re.compile(r"(제\d+조(?:의\d+)?)\s*[\(（]?\s*([^\n\)）]{2,40}?)\s*[\)）]?\s*$", re.M)
+
+
+def build_outline(chunks: list) -> str:
+    """약관 전체 구조(주계약 조항 제목, 특약·별첨의 쪽 범위)를 문서 구조에서 직접 만든 안내문. LLM·검색을 쓰지 않는다."""
+    by: OrderedDict = OrderedDict()
+    for c in chunks:
+        d = by.setdefault(c.contract or "주계약", {"min": c.page, "max": c.page, "titles": OrderedDict()})
+        d["min"], d["max"] = min(d["min"], c.page), max(d["max"], c.page)
+        if c.article and "의" not in c.article and c.article not in d["titles"]:
+            m = next((m for m in _TITLE.finditer(c.text) if m.group(1) == c.article), None)
+            d["titles"][c.article] = (m.group(2).strip() if m else "", c.page)
+    main = by.pop("주계약", None)
+    lines = ["**약관 전체 구성**: 주계약 약관 1개와 특약 " + str(sum("특약" in k for k in by)) + "개, 별첨(법 조문·분류표)으로 이뤄져 있습니다. "
+             "특약은 고객이 가입한 것만 적용됩니다."]
+    if main:
+        lines += ["", f"**주계약** ({main['min']}~{main['max']}쪽) 주요 조항"]
+        lines += [f"- {a} {t} ({p}쪽)".replace("  ", " ") for a, (t, p) in main["titles"].items()]
+    lines += ["", "**특약·별첨**"]
+    for k, d in by.items():
+        name = re.sub(r"\(.*?\)", "", k).strip()
+        lines.append(f"- {name} ({d['min']}~{d['max']}쪽)")
+    lines += ["", "어느 부분이 궁금하신가요? 예: 보장 범위, 보험금 지급 조건, 면책(지급하지 않는 경우), 청구·해지 절차, "
+                  "특정 특약의 내용. 특약명이나 상황을 알려 주시면 해당 조항을 찾아 안내합니다."]
+    return "\n".join(lines)
+
+
+def build_deps(llm: Llm | None = None) -> tuple[Deps, Llm, V2Pipeline]:
+    from pipeline import run_grid
+    chunks = run_grid.get_chunks("docling")
+    names = [n for n in run_grid.contract_names(chunks) if "특약" in n]
+    # rewrite=True는 "추가 질의를 RRF로 융합"하는 스위치다. 추가 질의는 LLM 재작성 대신 flow가 넘기는
+    # 독립 질문(also)이다. 캐시된 평가에서 +qr은 작은 pool의 검색 누락을 크게 줄였다.
+    cfg = V2Config(first_stage="hybrid", pool=int(os.environ.get("CHATBOT_POOL", "10")),
+                   rewrite=True, llm=None, contract_filter=True)
+    extra: dict = {"also": []}
+    pipe = V2Pipeline(chunks, cfg, rewriter=lambda q: list(extra["also"]))
+    llm = llm or Llm()
+
+    def search(query: str, k: int, contract: str | None, also: list[str] | None = None):
+        with _LOCK:  # 파이프라인은 직전 질의 상태(self.last)를 쓰므로 한 번에 하나씩
+            extra["also"] = list(also or [])
+            return pipe.search(query, k, contract)
+
+    outline = build_outline(chunks)
+    return Deps(llm=llm.call, search=search, contract_names=names, overview=lambda: outline,
+                detect_contract=lambda q: question_contract(q, names)), llm, pipe

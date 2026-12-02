@@ -1,0 +1,45 @@
+import json
+
+from chatbot import extras
+
+
+def test_script_strips_citation_markers_before_llm():
+    seen = {}
+
+    def llm(step, system, user, schema):
+        seen["user"] = user
+        return {"script": " 안녕하세요. "}
+    assert extras.customer_script("**결론**: 20만원 [1][2]", llm) == "안녕하세요."
+    assert "[1]" not in seen["user"] and "20만원" in seen["user"]
+
+
+def test_summarize_includes_citations_and_skips_empty():
+    seen = {}
+
+    def llm(step, system, user, schema):
+        seen["user"] = user
+        return {"topics": ["크라운"], "confirmed": [], "guided": [], "open_items": []}
+    hist = [{"role": "user", "content": "크라운 보험금?"}, {"role": "assistant", "content": "1%입니다"}]
+    cites = [[{"clause": "제3조", "page": 123}]]
+    out = extras.summarize(hist, {"name": "홍길동"}, llm, cites)
+    assert out["topics"] == ["크라운"] and "제3조 123쪽" in seen["user"] and "홍길동" in seen["user"]
+    assert extras.summarize([], None, llm)["confirmed"] == []
+
+
+def test_save_summary_appends_jsonl(tmp_path):
+    p = tmp_path / "s.jsonl"
+    extras.save_summary("s1", {"name": "a"}, {"topics": ["x"]}, p)
+    extras.save_summary("s2", None, {"topics": []}, p)
+    rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
+    assert [r["session_id"] for r in rows] == ["s1", "s2"] and rows[0]["topics"] == ["x"]
+
+
+def test_cache_report_hit_ratio():
+    from chatbot import cache_report as cr
+    calls = [{"step": "a", "sec": 4, "cost": 0.002, "input_tokens": 2, "cache_read": 0, "cache_create": 998,
+              "output_tokens": 100},
+             {"step": "a", "sec": 3, "cost": 0.001, "input_tokens": 2, "cache_read": 800, "cache_create": 198,
+              "output_tokens": 100}]
+    assert abs(cr._hit(calls[1:]) - 0.8) < 1e-9
+    out = cr.report(calls)
+    assert "| a | 2 |" in out and "40.0%" in out

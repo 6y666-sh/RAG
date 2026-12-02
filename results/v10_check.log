@@ -1,0 +1,7 @@
+[v10] answerability check (250 calls, 250 uncached): est $6.12; spent 96.42 / cap 111.42
+[v10] none: 0 []
+[v10] incomplete: 5 ['q037', 'q123', 'q209', 'q224', 'q236']
+[v10] below: 11 ['q020', 'q056', 'q060', 'q087', 'q097', 'q107', 'q108', 'q138', 'q216', 'q222', 'q231']
+[v10] flagged 16; spent 7.78 (269s)
+CHECK
+EXIT 0

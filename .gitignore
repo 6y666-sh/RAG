@@ -6,3 +6,4 @@ baseline_chroma/
 .superpowers/
 data/cache/
 results/submission_build.log
+data/chat_logs/

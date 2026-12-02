@@ -1,0 +1,117 @@
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[v12] index ready (2s)
+[v12] windows: targets with >= 0.6: 31 / 36; to judge 67 (9s)
+  q020 v10_leftover n=27 best=docling p59 table 1.00 in_rank1=False judge=[(59, 1.0), (59, 0.71)]
+  q056 v10_leftover n=0 best=- judge=[]
+  q087 v10_leftover n=0 best=- judge=[]
+  q097 v10_leftover n=27 best=docling p59 table 1.00 in_rank1=False judge=[(59, 1.0), (59, 0.71)]
+  q107 v10_leftover n=18 best=docling p207 table 1.00 in_rank1=False judge=[(207, 1.0)]
+  q108 v10_leftover n=20 best=docling p26 guide/summary 1.00 in_rank1=False judge=[(26, 1.0), (26, 1.0)]
+  q209 v10_leftover n=60 best=docling p53 clause 1.00 in_rank1=False judge=[(53, 1.0), (132, 0.64)]
+  q216 v10_leftover n=33 best=docling p49 clause 0.66 in_rank1=False judge=[(49, 0.66), (49, 0.62)]
+  q224 v10_leftover n=109 best=docling p43 table 1.00 in_rank1=False judge=[(43, 1.0), (43, 1.0), (125, 0.85)]
+  q231 v10_leftover n=57 best=docling p71 table 1.00 in_rank1=True judge=[(71, 1.0), (247, 0.82), (72, 0.71)]
+  q236 v10_leftover n=0 best=- judge=[]
+  q001 sonnet_only n=26 best=pymupdf p179 clause 0.69 in_rank1=False judge=[(179, 0.69), (160, 0.61)]
+  q034 sonnet_only n=27 best=docling p277 table 1.00 in_rank1=False judge=[(277, 1.0), (276, 1.0)]
+  q153 sonnet_only n=129 best=docling p91 table 1.00 in_rank1=False judge=[(91, 1.0), (41, 0.79), (94, 0.67)]
+  q218 sonnet_only n=26 best=docling p261 clause 1.00 in_rank1=False judge=[(261, 1.0), (261, 1.0)]
+  q006 multi_part n=26 best=docling p156 clause 1.00 in_rank1=False judge=[(156, 1.0)]
+  q032 multi_part n=99 best=docling p17 guide/summary 1.00 in_rank1=False judge=[(17, 1.0), (41, 0.81), (17, 0.74)]
+  q042 multi_part n=78 best=docling p45 clause 1.00 in_rank1=False judge=[(45, 1.0), (160, 0.7)]
+  q061 multi_part n=26 best=docling p225 clause 1.00 in_rank1=False judge=[(225, 1.0), (225, 1.0)]
+  q068 multi_part n=31 best=pymupdf p209 clause 1.00 in_rank1=False judge=[(209, 1.0), (211, 0.62), (208, 0.61)]
+  q077 multi_part n=34 best=docling p93 clause 1.00 in_rank1=False judge=[(93, 1.0), (94, 0.75)]
+  q123 multi_part n=13 best=docling p123 table 1.00 in_rank1=False judge=[(123, 1.0)]
+  q128 multi_part n=31 best=docling p278 clause 1.00 in_rank1=False judge=[(278, 1.0), (278, 0.81)]
+  q132 multi_part n=23 best=docling p195 clause 1.00 in_rank1=False judge=[(195, 1.0), (195, 1.0)]
+  q133 multi_part n=190 best=docling p63 clause 1.00 in_rank1=False judge=[(63, 1.0), (64, 0.74), (104, 0.74)]
+  q135 multi_part n=390 best=docling p40 table 1.00 in_rank1=False judge=[(40, 1.0), (40, 1.0), (16, 0.99)]
+  q147 multi_part n=92 best=docling p79 clause 0.85 in_rank1=False judge=[(79, 0.85), (41, 0.85)]
+  q177 multi_part n=112 best=docling p270 table 1.00 in_rank1=False judge=[(270, 1.0), (270, 0.69), (279, 0.67)]
+  q180 multi_part n=24 best=docling p187 clause 1.00 in_rank1=False judge=[(187, 1.0), (188, 1.0)]
+  q184 multi_part n=0 best=- judge=[]
+  q187 multi_part n=21 best=docling p245 clause 1.00 in_rank1=False judge=[(245, 1.0), (246, 1.0)]
+  q192 multi_part n=18 best=docling p206 table 1.00 in_rank1=False judge=[(206, 1.0), (207, 0.94)]
+  q217 multi_part n=0 best=- judge=[]
+  q221 multi_part n=37 best=docling p190 clause 1.00 in_rank1=False judge=[(190, 1.0), (190, 0.7)]
+  q228 multi_part n=25 best=docling p188 clause 1.00 in_rank1=False judge=[(188, 1.0)]
+  q233 multi_part n=104 best=pymupdf p17 guide/summary 1.00 in_rank1=False judge=[(17, 1.0), (17, 0.9), (41, 0.85)]
+[v12] judge rank-1-first (67): est $1.27; spent 116.33 / cap 126.33
+[v12] judge window-first (5): est $0.09; spent 118.03 / cap 126.33
+[v12] accepted ['q107', 'q209', 'q224', 'q231']; eval 1.0000->1.0000; cost $1.84 (98s)
+OK
+EXIT 0

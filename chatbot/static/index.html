@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>약관 상담 챗봇</title>
+<style>
+:root{--bg:#f6f9fa;--card:#fff;--ink:#1f2d3a;--sub:#5d6b78;--teal:#2f7a76;--tealbg:#edf5f5;--org:#c4622d;--orgbg:#fdf0e6;--line:#dbe4e8}
+@media (prefers-color-scheme:dark){:root{--bg:#14191d;--card:#1c2329;--ink:#e6edf1;--sub:#93a1ac;--teal:#5fb7b1;--tealbg:#1f2d2e;--org:#e8935f;--orgbg:#33261c;--line:#2d373f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.app{display:grid;grid-template-columns:260px 1fr 380px;height:100vh}
+aside,main,section{padding:16px;overflow:auto}
+aside,section{background:var(--card);border-right:1px solid var(--line)}section{border-right:0;border-left:1px solid var(--line)}
+h2{font-size:14px;margin:0 0 8px;color:var(--teal)}
+label{display:block;font-size:13px;margin:4px 0}input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font:inherit}
+button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}button:disabled{opacity:.5}
+#log{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.msg{max-width:86%;padding:10px 14px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+.user{align-self:flex-end;background:var(--teal);color:#fff}.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.bot.needs_info{background:var(--orgbg);border-color:var(--org)}.bot.out_of_scope{background:var(--tealbg)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--tealbg);color:var(--teal);margin-right:4px}.tag.o{background:var(--orgbg);color:var(--org)}
+.cite{cursor:pointer;color:var(--org);font-weight:700;border:0;background:none;padding:0 1px;font:inherit}
+.steps{font-size:12px;color:var(--sub);margin-top:8px}.steps div::before{content:"✓ ";color:var(--teal)}
+.ev{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px}.ev.on{border-color:var(--org);background:var(--orgbg)}
+.ev b{display:block;color:var(--teal);margin-bottom:4px}mark{background:#ffe27a;color:#000}.ev pre{white-space:pre-wrap;margin:0;font:inherit}
+.bar{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--card)}
+.wrap{display:flex;flex-direction:column;height:100vh}.wrap main{flex:1}.bar textarea{resize:none;height:44px}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside,section{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h2>고객 계약 정보</h2>
+    <label>고객명<input type="text" id="cname" placeholder="예: 홍길동"></label>
+    <div style="margin-top:8px;font-size:13px;color:var(--sub)">가입 특약</div>
+    <div id="contracts"></div>
+    <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap"><button class="ghost" id="reset">새 상담 시작</button><button class="ghost" id="summ">상담 종료·요약</button></div>
+    <div id="summary" style="margin-top:10px;font-size:13px"></div>
+    <p style="font-size:12px;color:var(--sub)" id="model"></p>
+  </aside>
+  <div class="wrap">
+    <main><div id="log"></div></main>
+    <div class="bar"><textarea id="q" placeholder="약관 질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)"></textarea><button id="send">전송</button></div>
+  </div>
+  <section><h2>근거 조항</h2><div id="ev" style="color:var(--sub);font-size:13px">답변을 받으면 근거 원문이 여기에 표시됩니다.</div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id), sid=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+let sessionId=sid;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d+)\]/g,'<button class="cite" data-n="$1">[$1]</button>')}
+fetch('/api/meta').then(r=>r.json()).then(m=>{
+  $('model').textContent='모델: '+m.model;
+  $('contracts').innerHTML=m.contracts.map(c=>`<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+});
+const customer=()=>({name:$('cname').value.trim(),contracts:[...document.querySelectorAll('#contracts input:checked')].map(i=>i.value)});
+function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('log').appendChild(d);d.scrollIntoView({block:'end'});return d}
+function showEvidence(cites,focus){
+  $('ev').innerHTML=cites.length?cites.map(c=>{
+    const t=esc(c.text), qv=esc(c.quote);
+    const body=t.includes(qv)?t.replace(qv,'<mark>'+qv+'</mark>'):t;
+    return `<div class="ev ${c.number===focus?'on':''}" id="ev${c.number}"><b>[${c.number}] ${esc(c.contract||'주계약')} · ${esc(c.clause||'-')} · ${c.page}쪽</b><pre>${body}</pre></div>`}).join(''):'표시할 근거가 없습니다.';
+}
+const LABEL={overview:'약관 개요',answered:'답변',needs_info:'되묻기',out_of_scope:'약관 외'};
+async function send(){
+  const text=$('q').value.trim(); if(!text) return;
+  $('q').value=''; $('send').disabled=true; add('user',esc(text));
+  const bot=add('bot','<span style="color:var(--sub)">처리 중…</span>'); const steps=[];
+  const upd=()=>{bot.innerHTML='<span style="color:var(--sub)">처리 중…</span><div class="steps">'+steps.map(s=>`<div>${esc(s)}</div>`).join('')+'</div>'};
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,message:text,customer:customer()})});
+    const rd=r.body.getReader(), dec=new TextDecoder(); let buf='';
+    while(true){const {value,done}=await rd.read(); if(done)break; buf+=dec.decode(value,{stream:true});
+      let i; while((i=buf.indexOf('\n\n'))>=0){const blk=buf.slice(0,i); buf=buf.slice(i+2);
+        const ev=/event: (\w+)/.exec(blk)[1], data=JSON.parse(/data: (.*)/s.exec(blk)[1]);
+        if(ev==='step'){steps.push(`${data.step} (${data.sec}s)`+(data.detail?` · ${data.detail}`:''));upd()}
+        else if(ev==='error'){bot.className='msg bot needs_info';bot.textContent='오류: '+data.error}
+        else if(ev==='result'){
+          bot.className='msg bot '+data.status;
+          bot.innerHTML=`<span class="tag ${data.status==='answered'?'':'o'}">${LABEL[data.status]}</span><span class="tag">${esc(data.intent)}</span><div>${md(data.answer)}</div>`+
+            `<div class="steps" style="margin-top:8px">재작성: ${esc(data.standalone)} · ${data.sec}s · $${data.cost}</div>`;
+          if(data.status==='answered'){const b=document.createElement('button');b.className='ghost';b.style.cssText='margin-top:8px;padding:4px 10px;font-size:12px';b.textContent='고객 안내 멘트';
+            b.onclick=async()=>{b.disabled=true;b.textContent='변환 중…';const r=await (await fetch('/api/script',{method:'POST',body:JSON.stringify({answer:data.answer})})).json();
+              const d=document.createElement('div');d.style.cssText='margin-top:8px;padding:8px;border-radius:8px;background:var(--tealbg)';d.textContent=r.script||('오류: '+r.error);b.replaceWith(d)};bot.appendChild(b)}
+          showEvidence(data.citations,0);
+          bot.querySelectorAll('.cite').forEach(b=>b.onclick=()=>{showEvidence(data.citations,+b.dataset.n);const e=$('ev'+b.dataset.n);if(e)e.scrollIntoView({block:'center'})});
+        }}}
+  }catch(e){bot.textContent='연결 오류: '+e}
+  $('send').disabled=false; $('q').focus();
+}
+$('send').onclick=send;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
+$('summ').onclick=async()=>{$('summary').textContent='요약 중…';const r=await (await fetch('/api/summary',{method:'POST',body:JSON.stringify({session_id:sessionId})})).json();
+  if(r.error){$('summary').textContent='오류: '+r.error;return}
+  const L=(t,a)=>a&&a.length?`<b>${t}</b><ul style="margin:2px 0 8px 16px;padding:0">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  $('summary').innerHTML=L('주제',r.topics)+L('확인한 내용',r.confirmed)+L('고객 안내 사항',r.guided)+L('확인 필요',r.open_items)||'요약할 대화가 없습니다.'};
+$('reset').onclick=async()=>{$('summary').innerHTML='';await fetch('/api/reset',{method:'POST',body:JSON.stringify({session_id:sessionId})});sessionId=String(Date.now());$('log').innerHTML='';$('ev').textContent='답변을 받으면 근거 원문이 여기에 표시됩니다.'};
+</script>
+</body>
+</html>
