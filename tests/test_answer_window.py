@@ -76,7 +76,7 @@ def test_window_contains_quote_is_short_and_starts_at_line_boundary():
 
 
 def test_window_starts_at_sentence_end_when_no_line_boundary():
-    raw = (LONG_BEFORE + "앞 문장은 여기서 끝납니다. 회사는 보험료를 돌려드립니다. 계약자가 청약을 철회한 경우 "
+    raw = (LONG_BEFORE * 2 + "앞 문장은 여기서 끝납니다. 회사는 보험료를 돌려드립니다. 계약자가 청약을 철회한 경우 "
            "회사는 보험료를 3일 이내에 돌려드립니다." + " 뒤 문장입니다." * 80)
     quote = "계약자가 청약을 철회한 경우 회사는 보험료를 3일 이내에 돌려드립니다"
     s, e = locate_quote(raw, quote)
@@ -101,6 +101,25 @@ def test_locate_quote_ignores_table_pipes_from_chunk_rows():
     raw = "| 구분 | 보장한도 |\n|---|---|\n| 임플란트 | 연간 3개 |"
     s, e = locate_quote(raw, "임플란트 연간 3개")
     assert raw[s:e] == "임플란트 | 연간 3개"
+
+
+def test_window_reaches_back_to_start_of_long_clause_when_quote_fits():
+    clause = "③ " + "회사가 약관을 전달하지 않은 때 " * 14 + "계약자는 3개월 이내에 계약을 취소할 수 있습니다."
+    raw = "앞 줄입니다.\n" + clause + "\n④ 다음 항입니다. " + "뒤 본문 " * 80
+    quote = "계약자는 3개월 이내에 계약을 취소할 수 있습니다"
+    s, e = locate_quote(raw, quote)
+    assert s - raw.index("③") > 150
+    w = make_window(raw, s, e)
+    assert w.startswith("③ 회사가") and _normalize(quote) in _normalize(w) and len(w) <= 500
+
+
+def test_window_far_boundary_not_used_when_quote_would_not_fit():
+    raw = "\n" + "가나다라 " * 60 + "정답문장 " * 70  # 줄 머리가 300자 앞, 인용 약 350자
+    quote = ("정답문장 " * 70).strip()
+    s, e = locate_quote(raw, quote)
+    w = make_window(raw, s, e)
+    assert aw.window_span(raw, s, e)[1] > 1  # 줄 머리(1)까지 가면 인용이 500자를 넘으므로 쓰지 않음
+    assert _normalize(quote) in _normalize(w) and len(w) <= 500
 
 
 def test_window_strips_markdown_and_trims_to_500():

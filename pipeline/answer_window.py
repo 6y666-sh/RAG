@@ -10,7 +10,9 @@ v3 순서(results/v3_records.json의 final_ids)가 어떤 문단이 1위인지 �
    제거) 형태로 찾고 원문 offset으로 되돌린다. 찾는 범위는 이웃 청크가 걸친 쪽(앞 청크 쪽 ~ 뒤 청크 쪽+1),
    여러 번 나오면 1위 청크 본문 위치에 가장 가까운 것. 못 찾으면 v3 1위 청크를 그대로 쓴다.
 3. 창: 인용 시작 앞 150자 안에서 가장 가까운 구조 경계(줄 머리, 항 ①…, 호 "1.")에서 시작하고, 없으면
-   가장 가까운 문장 끝, 그것도 없으면 80자 앞(단어 중간이면 다음 단어 머리)에서 시작한다. 마크다운 기호
+   인용을 담은 항·표 행의 머리(인용이 500자 안에 들어가는 거리까지의 가장 가까운 구조 경계; 계획에서 넓힘 —
+   긴 항의 끝부분만 인용되면 150자 제한이 항 머리를 잘라 gold 커버리지가 떨어졌다), 그다음 가장 가까운
+   문장 끝, 그것도 없으면 80자 앞(단어 중간이면 다음 단어 머리)에서 시작한다. 마크다운 기호
    (#, |, **, 목록 기호, 표 구분 줄)를 걷어내고 500자로 자른다. 인용 전체가 500자 안에 들지 않으면 인용에
    더 가까운 경계로 옮긴다. 특약을 말하는 질문은 1위 쪽이 속한 그 특약의 연속 쪽 범위 밖으로 나가지 않는다.
 4. 2~5위: v3 2~5위 순서, 창과 bigram 커버리지가 어느 방향이든 >= 0.8인 것은 빼고 v3 후보 순서
@@ -39,6 +41,7 @@ QUOTE_MODEL = OPUS
 QUOTE_MAX = 400
 BACK_MAX = 150
 BACK_FALLBACK = 80
+UNIT_MARGIN = 20  # 먼 구조 경계를 찾을 때 남겨 둘 여유(원문 마크업이 걷히며 줄어드는 몫과 별개)
 MATERIAL_CHANGE = 0.9
 # 호출 1회 비용 추정(청크 3개 프롬프트). 실행 전 한도 점검에만 쓴다.
 EST_QUOTE_USD = 0.06
@@ -147,14 +150,20 @@ def _word_start(raw: str, p: int, lo: int, limit: int) -> int:
 
 
 def start_candidates(raw: str, qs: int, lo: int = 0, back: int = BACK_MAX,
-                     fallback_back: int = BACK_FALLBACK) -> list[int]:
-    """창 시작 후보(선호 순). 첫 번째: 가장 가까운 구조 경계 → 가장 가까운 문장 끝 → 80자 앞 단어 머리.
-    뒤따르는 것들: 인용에 더 가까운 경계들(멀리서 가까이 순), 마지막은 인용 시작."""
+                     fallback_back: int = BACK_FALLBACK, unit_back: int = 0) -> list[int]:
+    """창 시작 후보(선호 순). 첫 번째: back(150)자 안의 가장 가까운 구조 경계 → (없으면) unit_back자 안의
+    가장 가까운 구조 경계(인용을 담은 항·호·표 행의 머리; 인용이 창에 들어갈 거리까지만) → 150자 안의
+    가장 가까운 문장 끝 → 80자 앞 단어 머리. 뒤따르는 것들: 인용에 더 가까운 경계들, 마지막은 인용 시작."""
     rng = range(max(lo, qs - back), qs + 1)
     struct = [p for p in rng if _is_struct(raw, p, lo)]
     sent = [p for p in rng if _is_sent_start(raw, p, lo)]
+    far = []
+    if not struct and unit_back > back:
+        far = [p for p in range(max(lo, qs - unit_back), max(lo, qs - back)) if _is_struct(raw, p, lo)]
     if struct:
         first = struct[-1]
+    elif far:
+        first = far[-1]
     elif sent:
         first = sent[-1]
     else:
@@ -171,7 +180,8 @@ def window_span(raw: str, qs: int, qe: int, lo: int = 0, hi: int | None = None,
     """(창 텍스트, 원문 시작, 원문 끝) 또는 인용이 들어갈 수 없으면 None."""
     hi = len(raw) if hi is None else hi
     target = loose_normalize(raw[qs:qe])
-    for b in start_candidates(raw, qs, lo):
+    unit_back = max_chars - len(strip_markup(raw[qs:qe])) - UNIT_MARGIN
+    for b in start_candidates(raw, qs, lo, unit_back=unit_back):
         e = min(hi, b + 4 * max_chars)
         w = strip_markup(raw[b:e])[:max_chars].rstrip()
         if target and target in loose_normalize(w):
