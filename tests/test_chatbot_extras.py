@@ -92,6 +92,21 @@ def test_llm_retries_once_on_runtime_error(monkeypatch):
     assert n["c"] == 2
 
 
+def test_llm_retries_once_on_timeout(monkeypatch):
+    import subprocess
+    from chatbot import llm as llm_mod
+    n = {"c": 0}
+
+    def fake(system, user, model, schema, extra_args, env):
+        n["c"] += 1
+        if n["c"] == 1:
+            raise subprocess.TimeoutExpired("claude", 1)
+        return {"structured_output": {"a": 1}, "usage": {}}
+
+    monkeypatch.setattr(llm_mod, "_run_claude", fake)
+    assert llm_mod.Llm().call("x", "s", "u", {}) == {"a": 1} and n["c"] == 2
+
+
 def test_llm_retries_once_when_structured_output_missing(monkeypatch):
     from chatbot import llm as llm_mod
     resps = [{"result": "x"}, {"structured_output": {"a": 2}, "usage": {}}]

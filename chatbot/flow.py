@@ -79,7 +79,7 @@ Q: 가입하고 얼마 안 돼서 치료받으면 보험금이 줄어드나요? 
    → intent=payment_condition, missing=contract, follow_up="어느 특약의 감액 기준을 확인할까요?"
 Q: 가입하고 얼마 안 돼서 치료받으면 보험금이 줄어드나요? [가입 특약 1개] → intent=payment_condition, missing=none,
    contract=그 가입 특약
-Q: 이사해서 주소가 바뀌면 회사에 알려야 하나요? → intent=procedure, missing=none (주계약에 답이 있음)
+Q: 보험증권을 잃어버렸는데 다시 받을 수 있나요? → intent=procedure, missing=none (주계약에 답이 있음)
 Q: 전쟁이나 폭동 중에 다친 경우도 보상하나요? → intent=exclusion, missing=none
 Q: 이 약관 전체를 한눈에 정리해 줘 → intent=overview, missing=none"""
 TOOL_SCHEMA = {
