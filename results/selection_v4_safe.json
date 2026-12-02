@@ -1,0 +1,23 @@
+{
+  "pipeline": "v4",
+  "base_records": "results/v3_records.json",
+  "base_submission": "submission_v3.json",
+  "parser": "docling",
+  "model": "claude-opus-5-5",
+  "quote": "shortest verbatim answer span (<=400 chars) from v3 rank-1 chunk + same-contract prev/next neighbours",
+  "window": {
+    "max_chars": 500,
+    "back_max": 150,
+    "back_fallback": 80,
+    "boundaries": "line start / hang marker / ho '1.' (nearest), else sentence end, else word start",
+    "strip": "#, |, **, list markers, table separator lines"
+  },
+  "ranks_2_5": {
+    "near_duplicate_threshold": 0.8,
+    "refill": "borda top-10 -> v2 top-5 -> bge top-30 (contract-filtered)"
+  },
+  "spend_baseline_usd": 48.4457,
+  "spend_cap_usd": 40.0,
+  "mode": "safe",
+  "safe": "v3 contexts unchanged except rescues (coverage(quote, v3 rank-1 first 500) < 0.7 <= coverage(quote, window)): rank 1 = window, rank 2 = old v3 rank-1 unless near-duplicate (>= 0.8), then v3 list and refill order, distinct, 5 total; cached quotes only"
+}

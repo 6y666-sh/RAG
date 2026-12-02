@@ -1,0 +1,103 @@
+[submit] v4 (answer-centred rank-1 window) questions=250
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[parse] page 1: docling gave 43 chars < 50; fallback markitdown (35 chars), kept original (not longer)
+[parse] page 2: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 2: empty text from all parsers
+[parse] page 6: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 6: empty text from all parsers
+[parse] page 10: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 10: empty text from all parsers
+[parse] page 11: docling gave 45 chars < 50; fallback pymupdf4llm (45 chars), kept original (not longer)
+[parse] page 27: docling gave 47 chars < 50; fallback pymupdf4llm (47 chars), kept original (not longer)
+[parse] page 83: docling gave 24 chars < 50; fallback markitdown (44 chars)
+[parse] page 116: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 116: empty text from all parsers
+[parse] page 117: docling gave 25 chars < 50; fallback markitdown (46 chars)
+[parse] page 148: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 148: empty text from all parsers
+[parse] page 149: docling gave 35 chars < 50; fallback markitdown (64 chars)
+[parse] page 178: docling gave 39 chars < 50; fallback markitdown (121 chars)
+[parse] page 184: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 184: empty text from all parsers
+[parse] page 185: docling gave 20 chars < 50; fallback markitdown (77 chars)
+[parse] page 192: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 192: empty text from all parsers
+[parse] page 193: docling gave 17 chars < 50; fallback markitdown (30 chars)
+[parse] page 197: docling gave 14 chars < 50; fallback markitdown (24 chars)
+[parse] page 204: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 204: empty text from all parsers
+[parse] page 205: docling gave 22 chars < 50; fallback markitdown (40 chars)
+[parse] page 220: docling gave 12 chars < 50; fallback markitdown (21 chars)
+[parse] page 221: docling gave 11 chars < 50; fallback markitdown (18 chars)
+[parse] page 230: docling gave 25 chars < 50; fallback markitdown (21 chars), kept original (not longer)
+[parse] page 231: docling gave 33 chars < 50; fallback markitdown (191 chars)
+[parse] page 264: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 264: empty text from all parsers
+[parse] page 292: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 292: empty text from all parsers
+[parse] page 294: docling gave 0 chars < 50; fallback pymupdf4llm (0 chars), kept original (not longer)
+[parse] page 294: empty text from all parsers
+[v4] quote calls 250, 0 uncached, est $0.00; spent 56.94 / cap 88.45
+[v4] records ready in 4s; spent 56.94
+[submit] wrote /Users/Master/rag/submission_v4_safe.json in 4s
+[v4_safe] changed vs v3: ['q107', 'q162'] (rescues: ['q107', 'q162'])
+[v4_safe] q107 특정신체부위·질병보장제한부 인수특약에서 면책기간, 특정신체부위, 특정질병은 각각 무슨 뜻인가요?
+  1 old: [특정신체부위·질병보장제한부 인수특약] 제2조(용어의 정의) 이 특약에서 사용되는 용어의 정의는, 이 특약의 다른 조항에서 달리 정의되지 않는 …
+    new: 3. 면책기간 : 이 특약에 따라 특정신체부위 또는 특정질병에 대한 보험금을 지급하지 않는 기간을 말합니다. 4. 특정신체부위 : &lt;부표1…
+  2 old: [특정신체부위·질병보장제한부 인수특약] 제2조(용어의 정의) 4. 특정신체부위 : &lt;부표1&gt; "특정신체부위분류표" 중에서 회사가 지정…
+    new: [특정신체부위·질병보장제한부 인수특약] 제2조(용어의 정의) 이 특약에서 사용되는 용어의 정의는, 이 특약의 다른 조항에서 달리 정의되지 않는 …
+  3 old: [특정신체부위·질병보장제한부 인수특약] 제3조(면책(보장제한) 조건의 내용) 3. ③ 제2항의 면책기간은 특정신체부위 또는 특정질병의 상태에 따…
+    new: [특정신체부위·질병보장제한부 인수특약] 제2조(용어의 정의) 4. 특정신체부위 : &lt;부표1&gt; "특정신체부위분류표" 중에서 회사가 지정…
+  4 old: [특정신체부위·질병보장제한부 인수특약] 제3조(면책(보장제한) 조건의 내용) ① 주계약에 이 특약을 부가할 때 피보험자의 건강상태에 따라서 1종…
+    new: [특정신체부위·질병보장제한부 인수특약] 제3조(면책(보장제한) 조건의 내용) 3. ③ 제2항의 면책기간은 특정신체부위 또는 특정질병의 상태에 따…
+  5 old: [특정신체부위·질병보장제한부 인수특약] 부표2 특정질병분류표 약관에 규정하는 "특정질병"으로 분류되는 질병은 제9차 개정 한국표준질병·사인분류(…
+    new: [특정신체부위·질병보장제한부 인수특약] 제3조(면책(보장제한) 조건의 내용) ① 주계약에 이 특약을 부가할 때 피보험자의 건강상태에 따라서 1종…
+[v4_safe] q162 보험료를 계속 안 내면 회사가 먼저 뭐라고 알려주고, 언제 계약이 끝나요?
+  1 old: [주계약] 제27조(보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지) ① 계약자가 제2회 이후의 보험료를 납입기일까지 납입하지 않아…
+    new: 1. 납입최고(독촉)기간 내에 연체보험료를 납입하여야 한다는 내용 2. 납입최고(독촉)기간이 끝나는 날까지 보험료를 납입하지 않을 경우 납입최고…
+  2 old: [주계약] 제27조(보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지) 2. 납입최고(독촉)기간이 끝나는 날까지 보험료를 납입하지 않…
+    new: [주계약] 제27조(보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지) ① 계약자가 제2회 이후의 보험료를 납입기일까지 납입하지 않아…
+  3 old: [주계약] (5) 보험료 납입연체 및 보험계약의 해지 주계약 약관 참조 보험료 납입이 연체 중인 경우 보험회사는 납입을 독촉하는 안내를 하며, …
+    new: [주계약] 제27조(보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지) 2. 납입최고(독촉)기간이 끝나는 날까지 보험료를 납입하지 않…
+  4 old: [주계약] 제27조(보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지) ④ 제1항에 따라 계약이 해지된 경우에는 제33조(해약환급금)…
+    new: [주계약] (5) 보험료 납입연체 및 보험계약의 해지 주계약 약관 참조 보험료 납입이 연체 중인 경우 보험회사는 납입을 독촉하는 안내를 하며, …
+  5 old: [주계약] 4. 약관의 핵심 체크항목 쉽게 찾기(주계약 약관 기준) 보험약관 핵심사항 등과 관련된 해당 조문, 쪽수 및 영상자료 등을 안내드리오…
+    new: [주계약] 제27조(보험료의 납입이 연체되는 경우 납입최고(독촉)와 계약의 해지) ④ 제1항에 따라 계약이 해지된 경우에는 제33조(해약환급금)…
+[v4_safe] status={'ok': 247, 'not_found': 3} changed=238 rescues=2 eval v3=1.0000 v4=1.0000 moved={} drops={} cost=$8.49 build=4s
+OK

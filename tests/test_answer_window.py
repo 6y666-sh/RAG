@@ -297,3 +297,46 @@ def test_build_submission_from_selection_v4(tmp_path, monkeypatch):
     make_submission.validate_submission(str(out), tpl)
     got = json.loads(out.read_text(encoding="utf-8"))["results"]
     assert got[1]["contexts"][0] == "q002 창" and len(recs) == 2
+
+
+# ---------- safe 변형 ----------
+
+def _safe_fixture():
+    p1 = ("① 회사는 피보험자가 충전치료를 받은 경우 보험금을 지급합니다.\n"
+          "② 면책기간은 이 특약에 따라 보험금을 지급하지 않는 기간을 말합니다.")
+    p2 = ("③ 특정신체부위는 회사가 지정한 부위를 말합니다.\n④ 특정질병은 회사가 지정한 질병을 말합니다.\n"
+          + "기타 조항입니다. " * 30)
+    doc = Document([(1, p1), (2, p2)], {1: "주계약", 2: "주계약"})
+    chunks = [_c("k0", p1, page=1), _c("k1", p2[:60], page=2),
+              _c("k2", "계약자는 청약할 때 사실대로 알려야 합니다", page=2),
+              _c("k3", "보험료 납입이 연체되면 납입최고를 합니다", page=2),
+              _c("k4", "계약이 해지되면 해지환급금을 드립니다", page=2),
+              _c("k5", "고의로 자신을 해친 경우는 제외합니다", page=2)]
+    by_id = {c.chunk_id: c for c in chunks}
+    base = {"final_ids": ["k0", "k2", "k3", "k4", "k5"], "contract": None, "bge_ids": ["k1"]}
+    return doc, chunks, by_id, base
+
+
+def test_safe_mode_non_rescue_contexts_are_byte_identical_to_v3():
+    doc, chunks, by_id, base = _safe_fixture()
+    q = {"quote": "회사는 피보험자가 충전치료를 받은 경우 보험금을 지급합니다", "source_ids": ["k0"],
+         "answer_in_rank1": True}
+    it = {"id": "q1", "question": "질문"}
+    full = aw.question_record(it, base, chunks, by_id, doc, q)
+    safe = aw.question_record(it, base, chunks, by_id, doc, q, mode="safe")
+    assert not safe["rescue"] and full["contexts"][0] != by_id["k0"].text  # full 모드는 창으로 바꿈
+    assert safe["contexts"] == [by_id[i].text for i in base["final_ids"]]
+
+
+def test_safe_mode_rescue_puts_window_then_old_rank1_then_v3():
+    doc, chunks, by_id, base = _safe_fixture()
+    q = {"quote": "면책기간은 이 특약에 따라 보험금을 지급하지 않는 기간을 말합니다. ③ 특정신체부위는 회사가 지정한 "
+                  "부위를 말합니다. ④ 특정질병은 회사가 지정한 질병을 말합니다.",
+         "source_ids": ["k0", "k1"], "answer_in_rank1": True}
+    by_id["k0"] = chunks[0] = _c("k0", "① 회사는 피보험자가 충전치료를 받은 경우 보험금을 지급합니다.\n② 면책기간은",
+                                 page=1)
+    rec = aw.question_record({"id": "q1", "question": "질문"}, base, chunks, by_id, doc, q, mode="safe")
+    assert rec["rescue"]
+    ctx = rec["contexts"]
+    assert ctx[0] == rec["window"] and ctx[1] == by_id["k0"].text
+    assert ctx[2:] == [by_id[i].text for i in ("k2", "k3", "k4")] and len(set(ctx)) == 5

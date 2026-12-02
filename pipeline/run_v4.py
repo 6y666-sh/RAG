@@ -4,6 +4,8 @@
   results/v4_report.md, results/v4_review.html.
 - 라벨 없는 진단: coverage(quote, v3 1위 앞 500자) < 0.7 이면서 coverage(quote, 창) >= 0.7 인 문항(잠재 구제).
 - 회귀 점검: data/eval_v2.json 문항의 v3/v4 순위(공식 규칙)와 1위 gold 커버리지 하락. v4 MRR@5 < 1.000 이면 실패 표시.
+- safe 변형: --selection results/selection_v4_safe.json ({"mode": "safe"}) → submission_v4_safe.json,
+  results/v4_safe_*.json/md/html. 구제 문항만 바꾸고 나머지는 v3 contexts 그대로(캐시된 인용만 씀).
 - CLI: python -m pipeline.run_v4 [--selection results/selection_v4.json] [--out submission_v4.json]
 """
 from __future__ import annotations
@@ -171,12 +173,15 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--selection", default=str(SELECTION))
     ap.add_argument("--template", default=str(make_submission.TEMPLATE))
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
-    out = Path(args.out)
-    if any(out.resolve() == p.resolve() for p in PROTECTED):
-        raise SystemExit(f"refusing to overwrite {out.name}")
     sel = json.loads(Path(args.selection).read_text(encoding="utf-8"))
+    safe = sel.get("mode") == "safe"
+    tag = "v4_safe" if safe else "v4"
+    out = Path(args.out) if args.out else (ROOT / "submission_v4_safe.json" if safe else OUT)
+    protected = PROTECTED + ((OUT,) if safe else ())
+    if any(out.resolve() == p.resolve() for p in protected):
+        raise SystemExit(f"refusing to overwrite {out.name}")
     t0 = time.perf_counter()
     recs = make_submission.build_submission(args.template, str(out), args.selection)
     build_sec = time.perf_counter() - t0
@@ -185,12 +190,20 @@ def main(argv: list[str] | None = None) -> None:
 
     text = {c.chunk_id: c.text for c in get_chunks(sel.get("parser", "docling"))}
     ev = eval_check(V3_SUB, out)
-    (RESULTS / "v4_records.json").write_text(json.dumps(recs, ensure_ascii=False, indent=1) + "\n",
+    (RESULTS / f"{tag}_records.json").write_text(json.dumps(recs, ensure_ascii=False, indent=1) + "\n",
                                              encoding="utf-8")
-    write_report(recs, text, ev, cost, build_sec, RESULTS / "v4_report.md")
-    write_review(recs, text, RESULTS / "v4_review.html")
+    write_report(recs, text, ev, cost, build_sec, RESULTS / f"{tag}_report.md")
+    write_review(recs, text, RESULTS / f"{tag}_review.html")
+    if safe:
+        v3 = {r["id"]: r["contexts"] for r in json.loads(V3_SUB.read_text(encoding="utf-8"))["results"]}
+        diff = [r for r in recs if r["contexts"] != v3[r["id"]]]
+        _log(f"[{tag}] changed vs v3: {[r['id'] for r in diff]} (rescues: {[r['id'] for r in recs if r['rescue']]})")
+        for r in diff:
+            _log(f"[{tag}] {r['id']} {r['question']}")
+            for j, (a, b) in enumerate(zip(v3[r["id"]], r["contexts"]), 1):
+                _log(f"  {j} old: {_short(a, 80)}\n    new: {_short(b, 80)}")
     st = Counter(r["status"] for r in recs)
-    _log(f"[v4] status={dict(st)} changed={sum(r['changed'] for r in recs)} rescues={len(rescues(recs))} "
+    _log(f"[{tag}] status={dict(st)} changed={sum(r['changed'] for r in recs)} rescues={len(rescues(recs))} "
          f"eval v3={ev['v3']['mrr5']:.4f} v4={ev['v4']['mrr5']:.4f} moved={ev['moved']} drops={ev['drops']} "
          f"cost=${cost:.2f} build={build_sec:.0f}s")
     if ev["v4"]["mrr5"] < 1.0:

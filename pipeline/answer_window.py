@@ -410,8 +410,31 @@ def _resolve(path: str) -> Path:
     return p if p.is_absolute() else ROOT / p
 
 
+def is_rescue(cov_quote_old: float | None, cov_quote_win: float | None, threshold: float = 0.7) -> bool:
+    """v3 1위 앞 500자가 인용을 덮지 못하는데(< 0.7) 창은 덮는(>= 0.7) 문항."""
+    return cov_quote_old is not None and cov_quote_win is not None and \
+        cov_quote_old < threshold <= cov_quote_win
+
+
+def safe_contexts(window: str, v3: list[Chunk], extra: list[Chunk], k: int = 5,
+                  threshold: float = DUP_THRESHOLD) -> list[str]:
+    """safe 변형의 구제 문항: 1위 창, 2위 옛 v3 1위(창의 근접 중복이면 뺌), 이어서 v3 나머지와 보충 후보 순서로
+    같은 전문 없이 k개."""
+    out = [window]
+    if not dup_of_window(window, v3[0], threshold):
+        out.append(v3[0].text)
+    for c in [*v3[1:], *extra]:
+        if len(out) >= k:
+            break
+        if c.text not in out:
+            out.append(c.text)
+    return out
+
+
 def question_record(it: dict, base: dict, chunks: list[Chunk], by_id: dict[str, Chunk], doc: Document,
-                    q: dict) -> dict:
+                    q: dict, mode: str = "full") -> dict:
+    """mode="full": 모든 문항 1위를 창으로(v4). mode="safe": 구제 문항(is_rescue)만 safe_contexts, 나머지는
+    v3 contexts 그대로."""
     ids = base["final_ids"]
     v3 = [by_id[i] for i in ids]
     r1 = v3[0]
@@ -435,6 +458,10 @@ def question_record(it: dict, base: dict, chunks: list[Chunk], by_id: dict[str, 
     else:
         rec.update(cov_win_by_old=1.0, changed=False, old_rank1_dup=True, rank25_ids=ids[1:])
     rec["ranks25_changed"] = rec["rank25_ids"] != ids[1:]
+    rec["rescue"] = out["status"] == "ok" and is_rescue(rec["cov_quote_old"], rec["cov_quote_win"])
+    rec["mode"] = mode
+    if mode == "safe":
+        rec["contexts"] = safe_contexts(out["window"], v3, extra) if rec["rescue"] else [c.text for c in v3]
     return rec
 
 
@@ -466,6 +493,9 @@ def build_records(items: list[dict], sel: dict, log: Callable[[str], None] | Non
     est = EST_QUOTE_USD * len(todo)
     log(f"[v4] quote calls {len(jobs)}, {len(todo)} uncached, est ${est:.2f}; "
         f"spent {retrieve_v2.spent_usd():.2f} / cap {cap:.2f}")
+    mode = sel.get("mode", "full")
+    if mode == "safe" and todo:
+        raise RuntimeError(f"safe mode uses cached quotes only; {len(todo)} quotes are not cached")
     if retrieve_v2.spent_usd() + est > cap:
         raise retrieve_v2.BudgetExceeded(
             f"v4 quotes would exceed cap: spent {retrieve_v2.spent_usd():.2f} + est {est:.2f} > {cap:.2f}")
@@ -484,6 +514,6 @@ def build_records(items: list[dict], sel: dict, log: Callable[[str], None] | Non
     recs = []
     for it, job in zip(items, jobs):
         q = extract_quote(*job, model=model)
-        recs.append(question_record(it, base[it["id"]], chunks, by_id, doc, q))
+        recs.append(question_record(it, base[it["id"]], chunks, by_id, doc, q, mode))
     log(f"[v4] records ready in {time.perf_counter() - t0:.0f}s; spent {retrieve_v2.spent_usd():.2f}")
     return recs
