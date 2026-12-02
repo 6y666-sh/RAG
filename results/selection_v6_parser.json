@@ -1,0 +1,15 @@
+{
+  "pipeline": "v6_parser",
+  "tag": "v6_parser",
+  "base_submission": "submission_v4_safe_plus.json",
+  "base_records": "results/v4_safe_plus_records.json",
+  "parser": "docling",
+  "alt_parsers": ["pymupdf4llm", "markitdown"],
+  "window": {"max_chars": 500, "step": 20, "line_start_tolerance": 0.01,
+             "strip": "#, |, **, __, <br>, rule lines (---), list markers, empty-header ColN placeholders; NUL / \\x01 / U+FFFD extraction junk -> space"},
+  "pages": "rank-1 page (docling chunk page, or v4 window start page) and +/-1; named-rider questions: only pages whose page_contract_names equals the rider",
+  "min_alt_cov": 0.5,
+  "material_threshold": 0.8,
+  "insert": "rank 2 = alt when max(coverage(rank1 body, alt), coverage(alt, rank1 body)) < 0.8 and alt not already in contexts; then old ranks 2-4 (old rank 5 drops); rank 1 untouched",
+  "llm_calls": 0
+}
