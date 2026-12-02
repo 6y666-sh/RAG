@@ -74,8 +74,11 @@ def test_llm_retries_once_on_runtime_error(monkeypatch):
         return {"structured_output": {"a": 1}, "usage": {}}
 
     monkeypatch.setattr(llm_mod, "_run_claude", flaky)
+    ticks = iter([0.0, 7.0, 0.0, 1.0, 2.0])
+    monkeypatch.setattr(llm_mod.time, "perf_counter", lambda: next(ticks))
     l = llm_mod.Llm()
     assert l.call("03-04 route", "s", "u", {}) == {"a": 1} and n["c"] == 2 and len(l.ledger) == 1
+    assert l.ledger[0]["sec"] == 7.0  # 두 시도 전체 시간
 
     n["c"] = 0
 
@@ -87,3 +90,16 @@ def test_llm_retries_once_on_runtime_error(monkeypatch):
     with pytest.raises(RuntimeError):
         llm_mod.Llm().call("x", "s", "u", {})
     assert n["c"] == 2
+
+
+def test_llm_retries_once_when_structured_output_missing(monkeypatch):
+    from chatbot import llm as llm_mod
+    resps = [{"result": "x"}, {"structured_output": {"a": 2}, "usage": {}}]
+    calls = []
+
+    def fake(*a, **k):
+        calls.append(1)
+        return resps[len(calls) - 1]
+
+    monkeypatch.setattr(llm_mod, "_run_claude", fake)
+    assert llm_mod.Llm().call("s", "s", "u", {}) == {"a": 2} and len(calls) == 2

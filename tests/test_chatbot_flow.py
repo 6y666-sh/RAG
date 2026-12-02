@@ -191,7 +191,7 @@ def test_answer_system_has_contract_rubric():
     s = flow.ANSWER_SYSTEM
     assert "특약마다" in s and "grade 0" in s and "120자" in s
     rule = next(l for l in s.splitlines() if "특약마다" in l and "grade 0" in l)
-    assert "지급 조건" in rule
+    assert "금액·횟수·한도·지급률을 묻고" in rule
 
 
 def test_route_prompt_contract_only_for_payment_condition():
@@ -202,7 +202,7 @@ def test_route_prompt_contract_only_for_payment_condition():
 
 def test_missing_contract_coerced_for_non_payment_intent():
     d = deps(FakeLlm([GOOD], route={**ASK, "intent": "coverage"}), [[C1]])
-    r = run_turn("이가 닳아도 보장되나요?", [], None, {}, d)
+    r = run_turn("임플란트 전에 받은 검사도 보장되나요?", [], None, {}, d)
     assert r["status"] == "answered" and r["missing"] == "none" and len(d.calls) == 1
 
 
