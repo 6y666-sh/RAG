@@ -43,3 +43,20 @@ def test_cache_report_hit_ratio():
     assert abs(cr._hit(calls[1:]) - 0.8) < 1e-9
     out = cr.report(calls)
     assert "| a | 2 |" in out and "40.0%" in out
+
+
+def test_llm_sets_thinking_env_only_for_answer(monkeypatch):
+    from chatbot import llm as llm_mod
+    seen = []
+
+    def fake(system, user, model, schema, extra_args, env):
+        seen.append(env)
+        return {"structured_output": {}, "usage": {}}
+
+    monkeypatch.setattr(llm_mod, "_run_claude", fake)
+    monkeypatch.delenv("MAX_THINKING_TOKENS", raising=False)
+    l = llm_mod.Llm(answer_thinking=0)
+    l.call("05-07 answer", "s", "u", {})
+    l.call("03-04 route", "s", "u", {})
+    assert seen[0]["MAX_THINKING_TOKENS"] == "0"
+    assert seen[1] is None or "MAX_THINKING_TOKENS" not in seen[1]

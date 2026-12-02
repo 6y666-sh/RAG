@@ -185,3 +185,8 @@ def test_overview_intent_returns_outline_without_search_or_answer_call():
     r = run_turn("전체약관에 대해 설명해줘", [], None, {}, d)
     assert r["status"] == "overview" and r["answer"] == "약관 구성 안내" and d.calls == []
     assert all(c[0] != "05-07 answer" for c in llm.calls)
+
+
+def test_answer_system_has_contract_rubric():
+    s = flow.ANSWER_SYSTEM
+    assert "특약마다" in s and "grade 0" in s and "120자" in s

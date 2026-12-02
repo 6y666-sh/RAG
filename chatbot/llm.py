@@ -5,26 +5,56 @@
 """
 from __future__ import annotations
 
+import json
 import os
+import subprocess
 import time
 
-from pipeline.evalset import call_claude
+from pipeline.evalset import CLAUDE_BIN, CLAUDE_TIMEOUT_S, MAX_BUDGET_USD
 from pipeline.retrieve_v2 import CLI_ISOLATION
 
 DEFAULT_MODEL = "claude-haiku-5-5"
+ANSWER_STEP = "05-07 answer"
+
+
+def _run_claude(system: str, user: str, model: str, schema: dict, extra_args: tuple, env: dict | None) -> dict:
+    """pipeline.evalset.call_claude와 같은 명령을 만들되 자식 프로세스 환경(env)을 지정할 수 있다."""
+    cmd = [
+        CLAUDE_BIN, "-p", user,
+        "--model", model,
+        "--output-format", "json",
+        "--json-schema", json.dumps(schema, ensure_ascii=False),
+        "--system-prompt", system,
+        "--tools", "",
+        "--no-session-persistence",
+        "--max-budget-usd", str(MAX_BUDGET_USD),
+        *extra_args,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=CLAUDE_TIMEOUT_S, env=env)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"claude -p 실패 (exit {proc.returncode}): {proc.stderr.strip()[:300]} {proc.stdout[:300]}"
+        )
+    return json.loads(proc.stdout)
 
 
 class Llm:
     """call(step, system, user, schema) -> dict. self.ledger에 호출 기록이 쌓인다."""
 
-    def __init__(self, model: str | None = None):
+    def __init__(self, model: str | None = None, answer_thinking: int | None = None):
         self.model = model or os.environ.get("CHATBOT_MODEL") or DEFAULT_MODEL
         self.effort = os.environ.get("CHATBOT_EFFORT", "low")  # 추론 토큰을 줄여 응답을 빠르게
+        if answer_thinking is None and os.environ.get("CHATBOT_ANSWER_THINKING"):
+            answer_thinking = int(os.environ["CHATBOT_ANSWER_THINKING"])
+        self.answer_thinking = answer_thinking  # 답변 단계만 추론 토큰 상한(MAX_THINKING_TOKENS)을 건다
         self.ledger: list[dict] = []
 
     def call(self, step: str, system: str, user: str, schema: dict) -> dict:
         t0 = time.perf_counter()
-        resp = call_claude(system, user, model=self.model, schema=schema, extra_args=CLI_ISOLATION + (("--effort", self.effort) if self.effort else ()))
+        env = None
+        if step == ANSWER_STEP and self.answer_thinking is not None:
+            env = {**os.environ, "MAX_THINKING_TOKENS": str(self.answer_thinking)}
+        resp = _run_claude(system, user, self.model, schema, env=env, extra_args=CLI_ISOLATION + (("--effort", self.effort) if self.effort else ()))
         sec = time.perf_counter() - t0
         out = resp.get("structured_output")
         if not isinstance(out, dict):
