@@ -9,11 +9,12 @@ from __future__ import annotations
 import html
 import json
 import re
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Callable
 
 INTENTS = ["coverage", "payment_condition", "exclusion", "procedure", "definition", "overview", "out_of_scope"]
+MISSING = ["none", "contract", "referent"]
+FOLLOW_UP_DEFAULT = "답변하려면 정보가 더 필요합니다. 어느 특약(또는 어떤 치료·상황)에 대한 질문인지 알려 주세요."
 INTENT_KO = {"coverage": "보장 여부", "payment_condition": "지급 조건", "exclusion": "면책",
              "procedure": "절차", "definition": "용어 정의", "overview": "약관 전체 개요", "out_of_scope": "약관 외"}
 MAX_SEARCHES = 2
@@ -30,6 +31,7 @@ class Deps:
     contract_names: list[str] = field(default_factory=list)
     detect_contract: Callable[[str], str | None] = lambda q: None
     overview: Callable[[], str] | None = None             # 약관 전체 구조 안내문(문서 구조에서 생성)
+    scope: str = ""                                       # 약관 구성 목록(주계약·특약·별첨 이름, 청크에서 생성)
 
 
 # ---------- 프롬프트·스키마 ----------
@@ -39,32 +41,43 @@ REWRITE_SYSTEM = """당신은 보험 상담사와 AI의 대화를 보고, 마지
 특약명·금액·기간·조건은 유지하세요. 새로운 조건을 지어내지 마세요. 고객 이름·가입 정보는 질문에 넣지 마세요(검색용 질문은 약관 용어만). 이미 독립된 질문이면 그대로 두세요."""
 REWRITE_SCHEMA = {"type": "object", "properties": {"standalone": {"type": "string"}}, "required": ["standalone"]}
 
-CLASSIFY_SYSTEM = """당신은 보험 상담사 질문의 의도를 분류합니다. 분류:
+ROUTE_SYSTEM = """당신은 보험 상담사 질문 하나를 보고 (1) 의도를 분류하고 (2) 답하는 데 빠진 정보가 있는지 확인하고
+(3) 약관 검색 도구 호출 인자를 정하는 도우미입니다. 질문은 앞선 대화를 반영해 이미 독립된 문장으로 바꾼 것입니다.
+
+1. intent 분류:
 - coverage(보장 여부), payment_condition(지급 조건·금액·횟수·한도), exclusion(면책·보상하지 않는 경우),
   procedure(청구·가입·해지·부활 등 절차), definition(약관 용어 정의), out_of_scope(약관 밖),
   overview(특정 조항이 아니라 약관 전체·보험 전반을 설명·요약해 달라는 넓은 요청).
-예시
-Q: 임플란트는 보장되나요? → coverage
-Q: 크라운 치료 보험금은 연 몇 회까지 지급하나요? → payment_condition
-Q: 고의로 치아를 다친 경우에도 지급하나요? → exclusion
-Q: 보험금 청구에 필요한 서류가 뭔가요? → procedure
-Q: 스케일링의 정의가 뭐예요? → definition
-Q: 전체 약관에 대해 설명해줘 → overview
-Q: 이 보험이 어떤 보험인지 요약해 줘 → overview
-Q: 오늘 점심 뭐 먹을까요? → out_of_scope
-Q: 다른 보험사 상품이랑 비교해 줘 → out_of_scope
-치과·보험 약관과 관련 있으면 out_of_scope로 분류하지 마세요."""
-CLASSIFY_SCHEMA = {"type": "object", "properties": {"intent": {"type": "string", "enum": INTENTS}},
-                   "required": ["intent"]}
+- 범위: 아래 [약관 구성 목록]에 있는 주제(법 인용 조문·분류표 포함)는 약관 안입니다. 치과·보험 약관과 관련 있으면
+  out_of_scope로 분류하지 마세요. 다른 보험 상품(자동차·실손·생명·타사 상품)에 대한 질문과 보험과 무관한 질문은 out_of_scope입니다.
 
-TOOL_SYSTEM = """당신은 약관 검색 도구를 호출할지 정하는 도우미입니다. 사용할 수 있는 도구는 하나입니다.
+2. missing(빠진 정보, 확실할 때만 표시하고 애매하면 none):
+- contract: 특약마다 답(금액·횟수·조건)이 다른데, 질문·고객 가입 특약·대화에서 확정된 특약 어디에도 특약이 정해져 있지 않다.
+  단, 고객 가입 특약이 하나뿐이거나 대화에서 확정된 특약이 있으면 contract로 보지 않는다.
+  주계약에 답이 있는 질문(보험기간·보험료 납입·해지·청구 서류·고지의무 등)도 contract로 보지 않는다.
+- referent: 질문의 지시어("그 특약", "그거", "그 경우")가 가리키는 대상이 질문·고객·상태 어디에도 없다.
+- none: 그 밖의 모든 경우.
+- follow_up: missing이 none이 아니면 상담사에게 되물을 한 문장(무엇이 필요한지 구체적으로). none이면 빈 문자열.
 
-도구 search_policy(query, k, contract)
+3. 도구 search_policy(query, k, contract) — missing과 관계없이 항상 인자를 채운다.
 - 약관(주계약·특약·별표)에서 조항을 찾아 조항·페이지·원문을 돌려줍니다.
 - query: 약관 용어로 쓴 검색 질의 한 문장. 질문의 조건을 바꾸거나 지어내지 마세요.
 - k: 가져올 조항 수(3~8). 단순 정의는 3, 여러 조건을 비교하면 6~8.
-- contract: 질문이 특정 특약을 가리키면 아래 특약 목록의 이름 그대로, 아니면 null.
-반드시 search_policy를 호출하세요."""
+- contract: 질문이 특정 특약을 가리키면 아래 [특약 목록]의 이름 그대로, 아니면 null.
+- tool은 "search_policy"로 둔다.
+
+예시
+Q: 실손보험 청구는 어떻게 해요? → intent=out_of_scope, missing=none
+Q: 장해분류표에서 손가락 장해는 어떻게 판정하나요? → intent=definition, missing=none (별첨 분류표는 약관 안)
+Q: 그 특약 해지하면요? [앞선 대화 없음, 확정된 특약 없음] → intent=procedure, missing=referent,
+   follow_up="어느 특약을 해지하시려는 건지 알려 주세요."
+Q: 가입하고 얼마 안 돼서 치료받으면 보험금이 줄어드나요? [가입 특약 여러 개, 확정된 특약 없음]
+   → intent=payment_condition, missing=contract, follow_up="어느 특약의 감액 기준을 확인할까요?"
+Q: 가입하고 얼마 안 돼서 치료받으면 보험금이 줄어드나요? [가입 특약 1개] → intent=payment_condition, missing=none,
+   contract=그 가입 특약
+Q: 이사해서 주소가 바뀌면 회사에 알려야 하나요? → intent=procedure, missing=none (주계약에 답이 있음)
+Q: 전쟁이나 폭동 중에 다친 경우도 보상하나요? → intent=exclusion, missing=none
+Q: 이 약관 전체를 한눈에 정리해 줘 → intent=overview, missing=none"""
 TOOL_SCHEMA = {
     "type": "object",
     "properties": {
@@ -74,6 +87,16 @@ TOOL_SCHEMA = {
             "contract": {"type": ["string", "null"]}}, "required": ["query", "k", "contract"]},
     },
     "required": ["tool", "arguments"],
+}
+ROUTE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "intent": {"type": "string", "enum": INTENTS},
+        "missing": {"type": "string", "enum": MISSING},
+        "follow_up": {"type": "string"},
+        "tool": TOOL_SCHEMA,
+    },
+    "required": ["intent", "missing", "follow_up", "tool"],
 }
 
 ANSWER_SYSTEM = """당신은 보험 상담사가 통화 중에 쓰는 약관 근거 답변기입니다. 규칙을 반드시 지키세요.
@@ -136,17 +159,11 @@ def step_rewrite(question: str, history: list[dict], ctx: str, deps: Deps) -> st
     return (out.get("standalone") or "").strip() or question
 
 
-def step_classify(standalone: str, deps: Deps) -> str:
-    out = deps.llm("03 classify", CLASSIFY_SYSTEM, f"질문: {standalone}", CLASSIFY_SCHEMA)
-    return out.get("intent") if out.get("intent") in INTENTS else "coverage"
-
-
-def step_tool_call(standalone: str, ctx: str, deps: Deps) -> dict:
-    """LLM이 고른 search_policy 인자를 검증해 돌려준다(특약명은 목록에 있는 것만)."""
-    names = "\n".join(f"- {n}" for n in deps.contract_names) or "(없음)"
-    user = f"질문: {standalone}\n\n[고객·상태]\n{ctx}\n\n[특약 목록]\n{names}"
-    out = deps.llm("04 tool_call", TOOL_SYSTEM, user, TOOL_SCHEMA)
-    args = out.get("arguments") or {}
+def tool_args(out: dict, standalone: str, deps: Deps) -> dict:
+    """LLM이 고른 search_policy 인자를 검증한다(특약명은 목록에 있는 것만, k는 3~8, 빈 질의는 독립 질문)."""
+    tool = out.get("tool") if isinstance(out, dict) else None
+    args = tool.get("arguments") if isinstance(tool, dict) else None
+    args = args if isinstance(args, dict) else {}
     contract = args.get("contract")
     if contract not in deps.contract_names:
         contract = None
@@ -155,7 +172,27 @@ def step_tool_call(standalone: str, ctx: str, deps: Deps) -> dict:
         k = max(3, min(8, int(args.get("k") or 5)))
     except (TypeError, ValueError):
         k = 5
-    return {"query": (args.get("query") or "").strip() or standalone, "k": k, "contract": contract}
+    query = args.get("query") if isinstance(args.get("query"), str) else ""
+    return {"query": query.strip() or standalone, "k": k, "contract": contract}
+
+
+def step_route(standalone: str, ctx: str, customer: dict | None, state: dict, deps: Deps) -> dict:
+    """의도 분류 + 빠진 정보 확인 + 검색 도구 인자 결정을 LLM 한 번으로 한다. 결과는 코드에서 검증한다."""
+    names = "\n".join(f"- {n}" for n in deps.contract_names) or "(없음)"
+    user = (f"질문: {standalone}\n\n[고객·상태]\n{ctx}\n\n[특약 목록]\n{names}"
+            f"\n\n[약관 구성 목록]\n{deps.scope or '(없음)'}")
+    out = deps.llm("03-04 route", ROUTE_SYSTEM, user, ROUTE_SCHEMA)
+    out = out if isinstance(out, dict) else {}
+    intent = out.get("intent") if out.get("intent") in INTENTS else "coverage"
+    missing = out.get("missing") if out.get("missing") in MISSING else "none"
+    contracts = (customer or {}).get("contracts") or []
+    if missing == "contract" and (len(contracts) == 1 or state.get("contract")):
+        missing = "none"  # 가입 특약이 하나뿐이거나 대화에서 특약이 정해졌으면 특약을 되묻지 않는다
+    follow_up = out.get("follow_up") if isinstance(out.get("follow_up"), str) else ""
+    follow_up = follow_up.strip()
+    if missing != "none" and not follow_up:
+        follow_up = FOLLOW_UP_DEFAULT
+    return {"intent": intent, "missing": missing, "follow_up": follow_up, "args": tool_args(out, standalone, deps)}
 
 
 def run_search(args: dict, standalone: str, deps: Deps) -> list:
@@ -214,11 +251,9 @@ def verify_citations(cites: list[dict], chunks: list) -> list[dict]:
 def run_turn(question: str, history: list[dict], customer: dict | None, state: dict, deps: Deps) -> dict:
     ctx = customer_text(customer, state)
     standalone = step_rewrite(question, history, ctx, deps)
-    with ThreadPoolExecutor(2) as ex:  # 의도 분류와 도구 호출 결정은 서로 독립이라 동시에 돌린다
-        f_intent = ex.submit(step_classify, standalone, deps)
-        f_args = ex.submit(step_tool_call, standalone, ctx, deps)
-        intent, args = f_intent.result(), f_args.result()
-    res = {"standalone": standalone, "intent": intent, "searches": [], "citations": [], "follow_up": "",
+    route = step_route(standalone, ctx, customer, state, deps)
+    intent, args = route["intent"], route["args"]
+    res = {"standalone": standalone, "intent": intent, "missing": route["missing"], "searches": [], "citations": [], "follow_up": "",
            "grade": None, "answer": "", "status": "answered", "chunks": []}
     new_state = dict(state)
     if intent == "out_of_scope":
@@ -226,6 +261,9 @@ def run_turn(question: str, history: list[dict], customer: dict | None, state: d
         return {**res, "state": new_state}
     if intent == "overview" and deps.overview:  # 조항 몇 개로 답할 수 없는 넓은 질문: 구조를 보여 주고 범위를 좁힌다
         res.update(status="overview", answer=deps.overview())
+        return {**res, "state": new_state}
+    if route["missing"] != "none":  # 특약·지시 대상이 빠졌다: 검색·답변 없이 상담사에게 되묻는다
+        res.update(status="needs_info", answer=route["follow_up"], follow_up=route["follow_up"])
         return {**res, "state": new_state}
 
     chunks: list = []

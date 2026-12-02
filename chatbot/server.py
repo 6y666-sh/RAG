@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 LOG_DIR = ROOT.parent / "data" / "chat_logs"
 import os
 HOST, PORT = "127.0.0.1", int(os.environ.get("CHATBOT_PORT", "8001"))
-STEP_KO = {"02 rewrite": "질문 재작성", "03 classify": "의도 분류", "04 tool_call": "검색 도구 호출 결정",
+STEP_KO = {"02 rewrite": "질문 재작성", "03-04 route": "의도 분류·검색 결정",
            "search": "약관 검색", "05-07 answer": "근거 판정·답변 생성"}
 
 SESSIONS: dict[str, dict] = {}

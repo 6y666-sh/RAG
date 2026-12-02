@@ -44,6 +44,23 @@ def build_outline(chunks: list) -> str:
     return "\n".join(lines)
 
 
+def build_scope(chunks: list) -> str:
+    """라우팅 프롬프트에 넣는 약관 구성 목록(섹션별 한 줄). 청크의 contract 값에서 만든다. 사람이 쓰지 않는다."""
+    from pipeline import run_grid
+    names = run_grid.contract_names(chunks)
+    main = [n for n in names if n == "주계약"]
+    riders = [n for n in names if "특약" in n and not n.startswith("별첨")]
+    annex = [n for n in names if n.startswith("별첨")]
+    lines = []
+    if main:
+        lines.append("주계약: 주계약(보험기간·보험료 납입·청구·해지·고지의무 등 계약 공통 조항)")
+    if riders:
+        lines.append(f"특약 {len(riders)}개: " + ", ".join(riders))
+    if annex:
+        lines.append(f"별첨 {len(annex)}개: " + ", ".join(annex))
+    return "\n".join(lines)
+
+
 def build_deps(llm: Llm | None = None) -> tuple[Deps, Llm, V2Pipeline]:
     from pipeline import run_grid
     chunks = run_grid.get_chunks("docling")
@@ -62,5 +79,5 @@ def build_deps(llm: Llm | None = None) -> tuple[Deps, Llm, V2Pipeline]:
             return pipe.search(query, k, contract)
 
     outline = build_outline(chunks)
-    return Deps(llm=llm.call, search=search, contract_names=names, overview=lambda: outline,
+    return Deps(llm=llm.call, search=search, contract_names=names, overview=lambda: outline, scope=build_scope(chunks),
                 detect_contract=lambda q: question_contract(q, names)), llm, pipe

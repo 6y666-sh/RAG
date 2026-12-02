@@ -1,24 +1,28 @@
 from pipeline.chunk import Chunk
 from chatbot import flow
 from chatbot.flow import Deps, run_turn, verify_citations
+from chatbot.service import build_scope
 
 C1 = Chunk("c1", "[치아보철치료보장특약] 제3조 보험금 지급\n- ① 크라운치료를 받은 경우 1치아당 20만원을 지급합니다.", 120, "치아보철치료보장특약", "제3조", "")
 C2 = Chunk("c2", "제5조 보상하지 않는 사항\n- 고의로 입은 손해는 보상하지 않습니다.", 130, "치아보철치료보장특약", "제5조", "")
 NAMES = ["치아보철치료보장특약"]
 
 
+ROUTE = {"intent": "payment_condition", "missing": "none", "follow_up": "",
+         "tool": {"tool": "search_policy", "arguments": {"query": "크라운치료 보험금", "k": 99, "contract": "없는특약"}}}
+
+
 class FakeLlm:
-    def __init__(self, answers):
+    def __init__(self, answers, route=None):
         self.calls, self.answers = [], list(answers)
+        self.route = ROUTE if route is None else route
 
     def __call__(self, step, system, user, schema):
         self.calls.append((step, user))
         if step == "02 rewrite":
             return {"standalone": "치아보철치료보장특약에서 크라운치료 보험금은 얼마인가요?"}
-        if step == "03 classify":
-            return {"intent": "payment_condition"}
-        if step == "04 tool_call":
-            return {"tool": "search_policy", "arguments": {"query": "크라운치료 보험금", "k": 99, "contract": "없는특약"}}
+        if step == "03-04 route":
+            return self.route
         return self.answers.pop(0)
 
 
@@ -48,22 +52,90 @@ def test_answered_with_verified_citation_and_state():
     assert d.calls[0] == ("크라운치료 보험금", 8, NAMES[0])
 
 
-def test_first_turn_skips_rewrite_call():
+def test_first_turn_calls():
     llm = FakeLlm([GOOD])
     run_turn("크라운 보험금?", [], None, {}, deps(llm, [[C1]]))
-    assert sorted(c[0] for c in llm.calls) == ["03 classify", "04 tool_call", "05-07 answer"]
+    assert sorted(c[0] for c in llm.calls) == ["03-04 route", "05-07 answer"]
 
 
 def test_out_of_scope_skips_search():
-    llm = FakeLlm([])
-    llm.__class__.__call__  # noqa
-    orig = llm.__call__
-
-    def call(step, *a):
-        return {"intent": "out_of_scope"} if step == "03 classify" else orig(step, *a)
-    d = deps(call, [])
+    llm = FakeLlm([], route={**ROUTE, "intent": "out_of_scope"})
+    d = deps(llm, [])
     r = run_turn("점심 뭐 먹지", [], None, {}, d)
     assert r["status"] == "out_of_scope" and d.calls == []
+
+
+ASK = {**ROUTE, "missing": "contract", "follow_up": "어느 특약인가요?"}
+
+
+def test_missing_contract_asks_without_search():
+    llm = FakeLlm([], route=ASK)
+    d = deps(llm, [[C1]])
+    r = run_turn("보험금은?", [], None, {}, d)
+    assert r["status"] == "needs_info" and r["answer"] == "어느 특약인가요?" and r["missing"] == "contract"
+    assert d.calls == [] and all(c[0] != "05-07 answer" for c in llm.calls)
+    assert r["state"] == {}
+
+
+def test_missing_contract_ignored_when_single_customer_contract():
+    d = deps(FakeLlm([GOOD], route=ASK), [[C1]])
+    r = run_turn("보험금은?", [], {"name": "a", "contracts": [NAMES[0]]}, {}, d)
+    assert r["status"] == "answered" and len(d.calls) == 1 and r["missing"] == "none"
+    d = deps(FakeLlm([GOOD], route=ASK), [[C1]])
+    r = run_turn("보험금은?", [], None, {"contract": NAMES[0]}, d)
+    assert r["status"] == "answered" and len(d.calls) == 1
+
+
+def test_missing_contract_kept_when_customer_has_several_contracts():
+    d = deps(FakeLlm([], route=ASK), [[C1]])
+    r = run_turn("보험금은?", [], {"name": "a", "contracts": [NAMES[0], "다른특약"]}, {}, d)
+    assert r["status"] == "needs_info" and d.calls == []
+
+
+def test_missing_without_follow_up_uses_default():
+    d = deps(FakeLlm([], route={**ROUTE, "missing": "referent", "follow_up": ""}), [[C1]])
+    r = run_turn("그 특약 해지하면요?", [], None, {}, d)
+    assert r["status"] == "needs_info" and r["answer"] == flow.FOLLOW_UP_DEFAULT and d.calls == []
+    d = deps(FakeLlm([], route={**ROUTE, "missing": "referent", "follow_up": " "}), [[C1]])
+    r = run_turn("그 특약 해지하면요?", [], None, {"contract": NAMES[0]}, d)
+    assert r["status"] == "needs_info" and r["state"] == {"contract": NAMES[0]} and d.calls == []
+
+
+def test_invalid_route_output_falls_back():
+    llm = FakeLlm([GOOD], route={"intent": "???", "missing": "x"})
+    d = deps(llm, [[C1]])
+    r = run_turn("치아보철 크라운 보험금?", [], None, {}, d)
+    assert r["intent"] == "coverage" and r["missing"] == "none" and r["status"] == "answered"
+    assert d.calls[0] == ("치아보철 크라운 보험금?", 5, NAMES[0])
+
+
+def test_route_tool_args_tolerate_bad_types():
+    llm = FakeLlm([GOOD], route={**ROUTE, "tool": {"arguments": {"query": "  ", "k": "abc", "contract": None}}})
+    d = deps(llm, [[C1]])
+    run_turn("크라운 보험금?", [], None, {}, d)
+    assert d.calls[0] == ("크라운 보험금?", 5, None)
+
+
+def test_out_of_scope_beats_missing():
+    d = deps(FakeLlm([], route={**ROUTE, "intent": "out_of_scope", "missing": "contract"}), [])
+    r = run_turn("실손보험 청구는?", [], None, {}, d)
+    assert r["status"] == "out_of_scope" and d.calls == []
+
+
+def test_build_scope_lists_sections():
+    names = ["주계약", "크라운치료보장특약A10", "별첨1 약관 내용 중 법 관련 인용 조문"]
+    chunks = [Chunk(f"x{i}", "t", 1, n, "", "") for i, n in enumerate(names)]
+    out = build_scope(chunks)
+    assert all(n in out for n in names) and "특약 1개" in out and "별첨 1개" in out
+    assert len(out.splitlines()) == 3
+
+
+def test_route_prompt_contains_scope():
+    llm = FakeLlm([GOOD])
+    d = deps(llm, [[C1]])
+    d.scope = "SCOPE-TEXT"
+    run_turn("크라운 보험금?", [], None, {}, d)
+    assert "SCOPE-TEXT" in next(u for s, u in llm.calls if s == "03-04 route")
 
 
 def test_grade0_retries_once_then_asks_for_info():
@@ -100,12 +172,8 @@ def test_unverified_markers_removed_from_answer():
 
 
 def test_overview_intent_returns_outline_without_search_or_answer_call():
-    llm = FakeLlm([])
-    orig = llm.__call__
-
-    def call(step, *a):
-        return {"intent": "overview"} if step == "03 classify" else orig(step, *a)
-    d = deps(call, [])
+    llm = FakeLlm([], route={**ROUTE, "intent": "overview", "missing": "contract"})
+    d = deps(llm, [])
     d.overview = lambda: "약관 구성 안내"
     r = run_turn("전체약관에 대해 설명해줘", [], None, {}, d)
     assert r["status"] == "overview" and r["answer"] == "약관 구성 안내" and d.calls == []
