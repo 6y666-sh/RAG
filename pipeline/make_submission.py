@@ -10,6 +10,8 @@
   만든다(LLM 호출은 data/cache/llm_*/ 캐시; 먼저 병렬로 채운다). 다른 selection은 v1 경로 그대로.
 - v3: --selection results/selection_v3.json ({"pipeline": "v3", "base": {...v2...}}) 이면 retrieve_v3로
   불확실 문항만 투표로 다시 고르고 2~5위를 다양화한다(출력은 --out, 예: submission_v3.json).
+- v4: --selection results/selection_v4.json ({"pipeline": "v4", "base_records": ...}) 이면 answer_window로
+  v3 1위를 답 문장 중심 원문 창으로 바꾼다(출력은 --out, 예: submission_v4.json).
 - CLI: python -m pipeline.make_submission [--template ...] [--out ...] [--selection ...]
 """
 from __future__ import annotations
@@ -151,8 +153,29 @@ def build_submission_v3(template_path: str, out_path: str, sel: dict) -> list[di
     return recs
 
 
+def build_submission_v4(template_path: str, out_path: str, sel: dict) -> list[dict]:
+    """selection_v4.json({"pipeline": "v4", "base_records": v3 기록, ...})로 만든다. 1위를 답 문장 중심 창으로 바꾼다."""
+    from pipeline import answer_window
+    template = _load(template_path)
+    items = template["results"]
+    _log(f"[submit] v4 (answer-centred rank-1 window) questions={len(items)}")
+    t0 = time.perf_counter()
+    recs = answer_window.build_records(items, sel, log=_log)
+    results = [{"id": it["id"], "question": it["question"], "contexts": list(r["contexts"])}
+               for it, r in zip(items, recs)]
+    sub = {"results": results}
+    check_submission(sub, template)
+    out = Path(out_path)
+    _backup(out)
+    _write_atomic(out, sub)
+    _log(f"[submit] wrote {out} in {time.perf_counter() - t0:.0f}s")
+    return recs
+
+
 def build_submission(template_path: str, out_path: str, selection_path: str = str(SELECTION)):
     sel = _load(selection_path)
+    if sel.get("pipeline") == "v4":
+        return build_submission_v4(template_path, out_path, sel)
     if sel.get("pipeline") == "v2":
         return build_submission_v2(template_path, out_path, sel)
     if sel.get("pipeline") == "v3":
