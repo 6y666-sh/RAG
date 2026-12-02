@@ -340,3 +340,16 @@ def test_safe_mode_rescue_puts_window_then_old_rank1_then_v3():
     ctx = rec["contexts"]
     assert ctx[0] == rec["window"] and ctx[1] == by_id["k0"].text
     assert ctx[2:] == [by_id[i].text for i in ("k2", "k3", "k4")] and len(set(ctx)) == 5
+
+
+def test_rescue_rules_threshold_parameter():
+    assert aw.is_rescue(0.5, 0.8) and not aw.is_rescue(0.9, 1.0)
+    plus = [(0.7, 0.7), (1.0, 0.95)]
+    assert aw.is_rescue(0.9, 0.96, rules=plus) and not aw.is_rescue(0.9, 0.94, rules=plus)
+    assert not aw.is_rescue(1.0, 1.0, rules=plus) and aw.is_rescue(0.5, 0.75, rules=plus)
+    doc, chunks, by_id, base = _safe_fixture()
+    q = {"quote": "회사는 피보험자가 충전치료를 받은 경우 보험금을 지급합니다", "source_ids": ["k0"],
+         "answer_in_rank1": True}
+    rec = aw.question_record({"id": "q1", "question": "질문"}, base, chunks, by_id, doc, q, mode="safe",
+                             rescue_rules=[(1.01, 0.95)])
+    assert rec["rescue"] and rec["contexts"][0] == rec["window"]

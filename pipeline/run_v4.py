@@ -6,6 +6,8 @@
 - 회귀 점검: data/eval_v2.json 문항의 v3/v4 순위(공식 규칙)와 1위 gold 커버리지 하락. v4 MRR@5 < 1.000 이면 실패 표시.
 - safe 변형: --selection results/selection_v4_safe.json ({"mode": "safe"}) → submission_v4_safe.json,
   results/v4_safe_*.json/md/html. 구제 문항만 바꾸고 나머지는 v3 contexts 그대로(캐시된 인용만 씀).
+  selection의 "tag"(출력 이름), "rescue_rules"([[old_lt, win_ge], ...]), "diff_against"(비교 제출 파일)로
+  safe-plus 등 다른 변형을 만든다.
 - CLI: python -m pipeline.run_v4 [--selection results/selection_v4.json] [--out submission_v4.json]
 """
 from __future__ import annotations
@@ -177,9 +179,10 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     sel = json.loads(Path(args.selection).read_text(encoding="utf-8"))
     safe = sel.get("mode") == "safe"
-    tag = "v4_safe" if safe else "v4"
-    out = Path(args.out) if args.out else (ROOT / "submission_v4_safe.json" if safe else OUT)
-    protected = PROTECTED + ((OUT,) if safe else ())
+    tag = sel.get("tag") or ("v4_safe" if safe else "v4")
+    out = Path(args.out) if args.out else (ROOT / f"submission_{tag}.json" if safe else OUT)
+    # 다른 변형의 제출 파일은 덮어쓰지 않는다(자기 tag 파일만 쓴다).
+    protected = PROTECTED + tuple(p for p in ROOT.glob("submission_v4*.json") if p.name != f"submission_{tag}.json")
     if any(out.resolve() == p.resolve() for p in protected):
         raise SystemExit(f"refusing to overwrite {out.name}")
     t0 = time.perf_counter()
@@ -195,9 +198,11 @@ def main(argv: list[str] | None = None) -> None:
     write_report(recs, text, ev, cost, build_sec, RESULTS / f"{tag}_report.md")
     write_review(recs, text, RESULTS / f"{tag}_review.html")
     if safe:
-        v3 = {r["id"]: r["contexts"] for r in json.loads(V3_SUB.read_text(encoding="utf-8"))["results"]}
+        ref_path = ROOT / sel.get("diff_against", V3_SUB.name)
+        v3 = {r["id"]: r["contexts"] for r in json.loads(ref_path.read_text(encoding="utf-8"))["results"]}
         diff = [r for r in recs if r["contexts"] != v3[r["id"]]]
-        _log(f"[{tag}] changed vs v3: {[r['id'] for r in diff]} (rescues: {[r['id'] for r in recs if r['rescue']]})")
+        _log(f"[{tag}] changed vs {ref_path.name}: {[r['id'] for r in diff]} "
+             f"(rescues: {[r['id'] for r in recs if r['rescue']]})")
         for r in diff:
             _log(f"[{tag}] {r['id']} {r['question']}")
             for j, (a, b) in enumerate(zip(v3[r["id"]], r["contexts"]), 1):

@@ -410,10 +410,18 @@ def _resolve(path: str) -> Path:
     return p if p.is_absolute() else ROOT / p
 
 
-def is_rescue(cov_quote_old: float | None, cov_quote_win: float | None, threshold: float = 0.7) -> bool:
-    """v3 1위 앞 500자가 인용을 덮지 못하는데(< 0.7) 창은 덮는(>= 0.7) 문항."""
-    return cov_quote_old is not None and cov_quote_win is not None and \
-        cov_quote_old < threshold <= cov_quote_win
+DEFAULT_RESCUE_RULES = ((0.7, 0.7),)
+
+
+def is_rescue(cov_quote_old: float | None, cov_quote_win: float | None, threshold: float = 0.7,
+              rules: tuple | list | None = None) -> bool:
+    """창으로 바꿀 문항. rules = [(old_lt, win_ge), ...] 중 하나라도 coverage(quote, v3 1위 앞 500자) < old_lt
+    이고 coverage(quote, 창) >= win_ge 이면 참. 기본은 (threshold, threshold) 하나(v3 1위가 인용을 덮지 못하는데
+    창은 덮는 문항). safe-plus는 (1.0, 0.95)를 더한다."""
+    if cov_quote_old is None or cov_quote_win is None:
+        return False
+    rules = rules if rules is not None else ((threshold, threshold),)
+    return any(cov_quote_old < float(o) and cov_quote_win >= float(w) for o, w in rules)
 
 
 def safe_contexts(window: str, v3: list[Chunk], extra: list[Chunk], k: int = 5,
@@ -432,7 +440,7 @@ def safe_contexts(window: str, v3: list[Chunk], extra: list[Chunk], k: int = 5,
 
 
 def question_record(it: dict, base: dict, chunks: list[Chunk], by_id: dict[str, Chunk], doc: Document,
-                    q: dict, mode: str = "full") -> dict:
+                    q: dict, mode: str = "full", rescue_rules=None) -> dict:
     """mode="full": 모든 문항 1위를 창으로(v4). mode="safe": 구제 문항(is_rescue)만 safe_contexts, 나머지는
     v3 contexts 그대로."""
     ids = base["final_ids"]
@@ -458,7 +466,8 @@ def question_record(it: dict, base: dict, chunks: list[Chunk], by_id: dict[str, 
     else:
         rec.update(cov_win_by_old=1.0, changed=False, old_rank1_dup=True, rank25_ids=ids[1:])
     rec["ranks25_changed"] = rec["rank25_ids"] != ids[1:]
-    rec["rescue"] = out["status"] == "ok" and is_rescue(rec["cov_quote_old"], rec["cov_quote_win"])
+    rec["rescue"] = out["status"] == "ok" and is_rescue(rec["cov_quote_old"], rec["cov_quote_win"],
+                                                                rules=rescue_rules)
     rec["mode"] = mode
     if mode == "safe":
         rec["contexts"] = safe_contexts(out["window"], v3, extra) if rec["rescue"] else [c.text for c in v3]
@@ -514,6 +523,7 @@ def build_records(items: list[dict], sel: dict, log: Callable[[str], None] | Non
     recs = []
     for it, job in zip(items, jobs):
         q = extract_quote(*job, model=model)
-        recs.append(question_record(it, base[it["id"]], chunks, by_id, doc, q, mode))
+        recs.append(question_record(it, base[it["id"]], chunks, by_id, doc, q, mode,
+                                    sel.get("rescue_rules", DEFAULT_RESCUE_RULES)))
     log(f"[v4] records ready in {time.perf_counter() - t0:.0f}s; spent {retrieve_v2.spent_usd():.2f}")
     return recs
